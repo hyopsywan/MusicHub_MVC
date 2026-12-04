@@ -59,29 +59,9 @@
 
             <span class="divisor"></span>
 
-            <div class="perfil-wrapper">
-                <button type="button" class="perfil" id="botao-perfil" aria-haspopup="true" aria-expanded="false">
-                    <!-- Trocar "Patrick" por @User futuramente -->
-                    <span class="nome-usuario">Patrick</span>
-                    <img src="~/imgs/global/login.png" alt="Foto de perfil" class="avatar">
-                </button>
-
-                <!-- POPUP -->
-                <div class="menu-perfil" id="menu-perfil" hidden>
-                    <a asp-controller="Conta" asp-action="Perfil" class="item-menu item-claro">
-                        Meu perfil <i class="fa-solid fa-chevron-right"></i>
-                    </a>
-                    <a asp-controller="Conta" asp-action="Configuracoes" class="item-menu item-claro">
-                        Configurações <i class="fa-solid fa-chevron-right"></i>
-                    </a>
-                    
-                    <!-- Sair como POST -->
-                    <form asp-controller="Login" asp-action="Logout" method="post">
-                        <button type="submit" class="item-menu item-sair">
-                            Sair <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </form>
-                </div>
+            <div class="auth-botoes">
+                <a asp-controller="Login" asp-action="Index" class="btn-header-login">Login</a>
+                <a asp-controller="Conta" asp-action="Cadastro" class="btn-header-cadastro">Cadastre-se</a>
             </div>
         </div>
 
