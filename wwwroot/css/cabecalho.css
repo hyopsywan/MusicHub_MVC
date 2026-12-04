@@ -158,3 +158,45 @@ button.item-menu {
 }
 .btn-cadastrar { padding: 20px 40px; }
 .btn-login:hover, .btn-cadastrar:hover { transform: translateY(-1px); }
+
+/* Botões de Login e Cadastre-se no Cabeçalho */
+.auth-botoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-header-login,
+.btn-header-cadastro {
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+}
+
+/* Botão Login (contorno sutil) */
+.btn-header-login {
+    color: var(--cor-texto);
+    border: 1.5px solid var(--laranja-destaque);
+    background-color: transparent;
+}
+
+.btn-header-login:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+/* Botão Cadastre-se (destaque preenchido, igual ao botão Começar) */
+.btn-header-cadastro {
+    background-color: var(--cor-botao);
+    color: var(--cor-fundo);
+    border: 1.5px solid var(--cor-botao);
+}
+
+.btn-header-cadastro:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
