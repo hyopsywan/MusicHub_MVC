@@ -1,0 +1,207 @@
+@model Musica
+
+@{
+    ViewData["Title"] = "Review Musica";
+}
+
+
+
+@section Styles 
+{
+    <link rel="stylesheet" href="~/css/avaliacao-musicas.css">
+}
+
+<main class="conteudo">
+    <!-- COLUNA ESQUERDA -->
+    <section class="coluna-esquerda">
+        <img class="card-album" src="../../imgs/musicas/californication-foto.png" alt="Foto do album">
+        <div class="estatisticas">
+            <span> <img src="../../imgs/musicas/favorite2.png" alt=""> 547.8M</span>
+            <span> <img src="../../imgs/musicas/views.png" alt=""> 3.5B</span>
+        </div>
+
+        <div class="card-apps">
+            <h3>Onde escutar?</h3>
+            <ul class="lista-streaming">
+                <li class="item-streaming">
+                    <div class="servico-info">
+                        <img src="../../imgs/musicas/spotify.png" alt="Spotify" class="icone-servico">
+                        <span>Spotify</span>
+                    </div>
+                    <button class="botao-play">
+                        <img src="../../imgs/musicas/play.png" alt="Redirecionar para o spotify">
+                    </button>
+                </li>
+
+                <li class="item-streaming">
+                    <div class="servico-info">
+                        <img src="../../imgs/musicas/deezer.png" alt="Deezer" class="icone-servico">
+                        <span>Deezer</span>
+                    </div>
+                    <button class="botao-play">
+                        <img src="../../imgs/musicas/play.png" alt="Redirecionar para o Deezer">
+                    </button>
+                </li>
+
+                <li class="item-streaming">
+                    <div class="servico-info">
+                        <img src="../../imgs/musicas/apple.png" alt="Apple Music" class="icone-servico">
+                        <span>Apple Music</span>
+                    </div>
+                    <button class="botao-play">
+                        <img src="../../imgs/musicas/play.png" alt="Redirecionar para o apple music">
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Coluna direita-->
+    <section class="coluna-direita">
+        <div class="cabecalho-coluna-direita">
+            <h1>@Model.NomeMusica</h1>
+            <p class="info-musica">
+                <span>@Model.IdArtistaNavigation.NomeArtista</span>
+                <span>@Model.IdAlbumNavigation?.NomeAlbum</span>
+                <span>@Model.IdAlbumNavigation?.DataLancamento</span>
+            </p>
+        </div>
+        <p>@Model.Descricao</p>
+        <div class="btn-acoes">
+            <button class="btn-curtir">
+                <i class="fa-regular fa-heart"></i>
+                <span>Curtir</span>
+                <i class="fa-solid fa-angle-down"></i>
+            </button>
+
+            <button class="btn-avaliar">
+                <i class="fa-regular fa-star"></i>
+                <span>Avaliar</span>
+            </button>
+            <p>150.2M avaliações</p>
+        </div>
+
+        <span id="linha"></span>
+
+        <div class="lista-comentarios">
+            <div class="comentario">
+                <img src="../../imgs/musicas/usuario.png" alt="Foto de perfil de Usuario273" class="avatar-comentario">
+                <div class="comentario-texto">
+                    <div class="comentario-cabecalho">
+                        <h3>Usuario273</h3>
+                        <span class="estrelas">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                    </div>
+                    <p>Musica muito top, gostei demais recomendo!</p>
+                </div>
+            </div>
+
+            <span class="linha-comentario"></span>
+
+            <div class="comentario">
+                <img src="../../imgs/musicas/usuario.png" alt="Foto de perfil de Usuario542" class="avatar-comentario">
+                <div class="comentario-texto">
+                    <div class="comentario-cabecalho">
+                        <h3>Usuario542</h3>
+                        <span class="estrelas">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                    </div>
+                    <p>Ótima música, traz boas lembranças.</p>
+                </div>
+            </div>
+
+            <span class="linha-comentario"></span>
+
+            <div class="comentario">
+                <img src="../../imgs/musicas/usuario.png" alt="Foto de perfil de Usuario542" class="avatar-comentario">
+                <div class="comentario-texto">
+                    <div class="comentario-cabecalho">
+                        <h3>Usuario542</h3>
+                        <span class="estrelas">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                    </div>
+                    <p>Ótima música, traz boas lembranças.</p>
+                </div>
+            </div>
+
+            <span class="linha-comentario"></span>
+
+            <button class="mais-comentarios">Mais comentários</button>
+        </div>
+    </section>
+</main>
+
+<!-- footer-->
+<footer class="rodape">
+    <div class="rodape-esquerda">
+        <div class="rodape-redes">
+            <a href="#"><img src="../../imgs/global/instagram.png" alt="Instagram"></a>
+            <a href="#"><img src="../../imgs/global/x.png" alt="X (Twitter)"></a>
+            <a href="#"><img src="../../imgs/global/fb.png" alt="Facebook"></a>
+        </div>
+        <p class="rodape-copyright">MusicHub © 2026. Todos os direitos reservados.</p>
+    </div>
+
+    <div class="rodape-direita">
+        <div class="rodape-icones">
+            <a href="#"><img src="../../imgs/global/itunes.png" alt="Apple Music"></a>
+            <a href="#"><img src="../../imgs/global/deezer.png" alt="Deezer"></a>
+            <a href="#"><img src="../../imgs/global/youtube.png" alt="Youtube"></a>
+            <a href="#"><img src="../../imgs/global/spotify.png" alt="Spotify"></a>
+        </div>
+        <img src="../../imgs/global/logofooter.png" alt="Logo MusicHub" class="rodape-logo">
+        <nav class="rodape-links">
+            <a href="#">Sobre</a>
+            <a href="#">Notícias</a>
+            <a href="#">Eventos</a>
+            <a href="#">API</a>
+            <a href="#">Contate-nos</a>
+        </nav>
+    </div>
+</footer>
+
+<dialog id="pop-up-avaliar">
+    <div class="pop-up-cabecalho">
+        <div class="cabecalho-X">
+            <h2>Avaliar</h2>
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+        <span class="estrelas-pop-up"> <!-- Mudei o nome aqui para não herdar estilos da página -->
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </span>
+
+        <span class="divisoria-pop-up"></span>
+
+        <form id="form-avaliacao">
+            <div class="campo-comentario"> <!-- Mudado de .comentario para .campo-comentario -->
+                <label for="input-comentario">Deixe seu Comentario (opcional)</label>
+                <textarea id="input-comentario" placeholder="Escreva o que achou."></textarea>
+            </div>
+            <button type="submit" class="btn-enviar-avaliacao">Avaliar</button>
+        </form>
+    </div>
+</dialog>
+
+@section Scripts
+{
+    <script src="~/js/avaliacao-musicas.js"></script>
+}

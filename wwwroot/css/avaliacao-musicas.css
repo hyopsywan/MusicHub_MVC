@@ -1,0 +1,186 @@
+/* avaliacao-musicas.css */
+
+a:hover {
+  color: var(--cor-botao);
+}
+
+.conteudo {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 80px;
+  margin: 100px 120px;
+  align-items: start;
+  min-height: 80vh;
+}
+
+/* Lado esquerdo do grid */
+
+.coluna-esquerda {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-album {
+  width: 100%;
+  height: 400px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px dashed var(--cor-botao);
+}
+
+.estatisticas {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.estatisticas span {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 0.8em;
+}
+
+.card-apps {
+  background-color: #2C2841;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-apps h3 {
+  font-size: 1.2em;
+  background-color: var(--cor-fundo);
+  border-radius: 0 0 5px 5px;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+.lista-streaming {
+  list-style: none;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.item-streaming {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.servico-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.botao-play {
+  width: 28px;
+  height: 28px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.botao-play img {
+  background-color: #2C2841;
+}
+
+/* Lado direito do grid */
+
+.coluna-direita {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.coluna-direita h1 {
+  font-size: 2em;
+}
+
+.cabecalho-coluna-direita {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-musica {
+  display: flex;
+  gap: 10px;
+}
+
+.info-musica span:not(:last-child) {
+  padding-right: 12px;
+  border-right: 1px solid var(--amarelo-destaque);
+}
+
+.coluna-direita > p {
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.btn-acoes {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.btn-acoes > p {
+  font-weight: 200;
+  font-size: 0.8em;
+}
+
+.btn-curtir {
+  width: 220px;
+  height: 50px;
+  border: none;
+  border-radius: 30px;
+  background-color: var(--cor-botao);
+  color: var(--cor-texto);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  cursor: pointer;
+  font-size: 1.1em;
+  transition: 0.2s ease;
+}
+
+.btn-curtir:hover {
+  background-color: #6FA189;
+}
+
+.btn-curtir i.fa-heart {
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+}
+
+.btn-curtir span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.4);
+  font-weight: 700;
+}
+
+.btn-curtir i.fa-angle-down {
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-avaliar {
+  background-color: var(--amarelo-destaque);
+  width: 168px;
+  height: 50px;
+  border: none
+}
