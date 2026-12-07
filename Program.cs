@@ -1,6 +1,9 @@
 using DotNetEnv;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MusicHub_MVC.Data;
+using MusicHub_MVC.Models;
 
 
 // Carrega as variáveis de ambiente.
@@ -18,6 +21,31 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         builder.Configuration.GetConnectionString("ConexaoPadrao")
     )
 );
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        // Página para qual o usuário será direcionado caso não esteja autenticado.
+        options.LoginPath = "/Login/Index";
+
+        // Página para qual o usuário será direcionado caso não tenha permissão
+        options.AccessDeniedPath = "/Login/AcessoNegado";
+
+        // Define o tempo de validade da autenticação
+        options.ExpireTimeSpan = TimeSpan.FromHours(2);
+
+        // Renova a validade da autenticação conforme a atividade do usuário
+        options.SlidingExpiration = true;
+    });
+
+// Registra os recursos de autorização.
+builder.Services.AddAuthorization();
+
+// Registra o serviço responsável pela geração e validação de hash de senhas
+builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+
+
+
 
 var app = builder.Build();
 

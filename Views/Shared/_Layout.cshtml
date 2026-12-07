@@ -4,8 +4,7 @@
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
 }
 
-<!DOCTYPE html>
-<html lang="pt-br">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -47,6 +46,8 @@
 
         <!-- Lado Direito -->
         <div class="cabecalho-direita">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
             <!-- Formulário de Busca integrado ao MVC -->
             <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca">
                 <input type="search" name="q" class="busca-input" id="busca-input" 
@@ -59,10 +60,38 @@
 
             <span class="divisor"></span>
 
-            <div class="auth-botoes">
-                <a asp-controller="Login" asp-action="Index" class="btn-header-login">Login</a>
-                <a asp-controller="Conta" asp-action="Cadastro" class="btn-header-cadastro">Cadastre-se</a>
+            <div class="perfil-wrapper">
+                <button type="button" class="perfil" id="botao-perfil" aria-haspopup="true" aria-expanded="false">
+                    <!-- Se usar autenticação real no futuro, troque "Patrick" por @User.Identity?.Name -->
+                    <span class="nome-usuario">@User.Identity?.Name</span>
+                    <img src="~/imgs/global/login.png" alt="Foto de perfil" class="avatar">
+                </button>
+
+                <!-- POP-UP -->
+                <div class="menu-perfil" id="menu-perfil" hidden>
+                    <a asp-controller="Conta" asp-action="Perfil" class="item-menu item-claro">
+                        Meu perfil <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <a asp-controller="Conta" asp-action="Configuracoes" class="item-menu item-claro">
+                        Configurações <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    
+                    <!-- Sair como POST (usando a classe button.item-menu que você já preparou no CSS!) -->
+                    <form asp-controller="Login" asp-action="Logout" method="post">
+                        <button type="submit" class="item-menu item-sair">
+                            Sair <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </form>
+                </div>
             </div>
+            }
+            else
+            {
+                <div class="botoes">
+                    <a class="btn-login" asp-controller="Login" asp-action="Index">Login</a>
+                    <a class="btn-cadastrar" asp-controller="Cadastro" asp-action="Index">Cadastrar-se</a>
+                </div>
+            }
         </div>
 
         <!-- Responsividade  -->
