@@ -1,0 +1,44 @@
+@using MusicHub_MVC.ViewModels
+@model CadastroViewModel
+@{ ViewData["Title"] = "Cadastro"; }
+@section Styles {
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+}
+<div class="auth-conteudo">
+    <form class="auth-form" asp-controller="Cadastro" asp-action="Index" method="post">
+        <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+        <div class="campo">
+            <label asp-for="NomeUsuario">Usuário</label>
+            <input asp-for="NomeUsuario" type="text" autocomplete="username" placeholder="joaozinhosilva1" required />
+            <span asp-validation-for="NomeUsuario" class="mensagem-erro"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Email">E-mail</label>
+            <input asp-for="Email" type="email" autocomplete="email" placeholder="joaosilva@gmail.com" required />
+            <span asp-validation-for="Email" class="mensagem-erro"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Senha">Senha</label>
+            <div class="campo-senha">
+            <input asp-for="Senha" type="password" autocomplete="new-password" placeholder="********" required />
+                <button type="button" class="botao-olho" data-senha="Senha" aria-label="Mostrar senha" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+            </div>
+            <span asp-validation-for="Senha" class="mensagem-erro"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="ConfirmarSenha">Confirme sua senha</label>
+            <div class="campo-senha">
+            <input asp-for="ConfirmarSenha" type="password" autocomplete="new-password" placeholder="********" required />
+                <button type="button" class="botao-olho" data-senha="ConfirmarSenha" aria-label="Mostrar senha" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+            </div>
+            <span asp-validation-for="ConfirmarSenha" class="mensagem-erro"></span>
+        </div>
+        <div class="redefinir">Já possui conta? <a asp-controller="Login" asp-action="Index">Entrar</a></div>
+        <button type="submit" id="btn-enviar">Cadastrar</button>
+    </form>
+</div>
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/login.js" asp-append-version="true"></script>
+}
