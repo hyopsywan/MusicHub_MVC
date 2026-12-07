@@ -1,0 +1,16 @@
+using System.ComponentModel.DataAnnotations;
+using MusicHub_MVC.Models;
+
+namespace MusicHub_MVC.ViewModels;
+public class ExibirMusicaViewModel
+{
+    public Musica? Musica { get; set; }
+
+    public List<Avaliacao> Avaliacao { get; set; } = new List<Avaliacao>(); 
+
+    public int IdMusica { get; set; }
+    [Range(1, 5, ErrorMessage = "Selecione de 1 a 5 estrelas para avaliar.")]
+    public int Nota { get; set; }
+    [Required(ErrorMessage = "O comentário é obrigatório.")]
+    public string Comentario { get; set; } = null!;
+}

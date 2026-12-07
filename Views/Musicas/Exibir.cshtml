@@ -1,4 +1,5 @@
-@model Musica
+@using MusicHub_MVC.ViewModels
+@model ExibirMusicaViewModel
 
 @{
     ViewData["Title"] = "Review Musica";
@@ -6,12 +7,22 @@
 
 
 
-@section Styles 
+@section Styles
 {
     <link rel="stylesheet" href="~/css/avaliacao-musicas.css">
 }
 
+    @if (TempData["MensagemSucesso"] != null)
+    {
+        <div class="mensagem-sucesso">
+            @TempData["MensagemSucesso"]
+        </div>
+
+        <span class="barra-progresso"></span>
+    }
+
 <main class="conteudo">
+
     <!-- COLUNA ESQUERDA -->
     <section class="coluna-esquerda">
         <img class="card-album" src="../../imgs/musicas/californication-foto.png" alt="Foto do album">
@@ -59,14 +70,14 @@
     <!-- Coluna direita-->
     <section class="coluna-direita">
         <div class="cabecalho-coluna-direita">
-            <h1>@Model.NomeMusica</h1>
+            <h1>@Model.Musica?.NomeMusica</h1>
             <p class="info-musica">
-                <span>@Model.IdArtistaNavigation.NomeArtista</span>
-                <span>@Model.IdAlbumNavigation?.NomeAlbum</span>
-                <span>@Model.IdAlbumNavigation?.DataLancamento</span>
+                <span>@Model.Musica?.IdArtistaNavigation?.NomeArtista</span>
+                <span>@Model.Musica?.IdAlbumNavigation?.NomeAlbum</span>
+                <span>@Model.Musica?.IdAlbumNavigation?.DataLancamento</span>
             </p>
         </div>
-        <p>@Model.Descricao</p>
+        <p>@Model.Musica?.Descricao</p>
         <div class="btn-acoes">
             <button class="btn-curtir">
                 <i class="fa-regular fa-heart"></i>
@@ -84,62 +95,40 @@
         <span id="linha"></span>
 
         <div class="lista-comentarios">
-            <div class="comentario">
-                <img src="../../imgs/musicas/usuario.png" alt="Foto de perfil de Usuario273" class="avatar-comentario">
-                <div class="comentario-texto">
-                    <div class="comentario-cabecalho">
-                        <h3>Usuario273</h3>
-                        <span class="estrelas">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </span>
+            @if (Model.Musica?.Avaliacao != null && Model.Musica.Avaliacao.Any())
+            {
+                @foreach (var item in Model.Musica.Avaliacao)
+                {
+                    <div class="comentario">
+                        <img src="~/imgs/musicas/usuario.png" alt="Foto de perfil" class="avatar-comentario">
+                        <div class="comentario-texto">
+                            <div class="comentario-cabecalho">
+                                <h3>@item.IdOuvinteNavigation?.IdOuvinteNavigation?.NomeUsuario</h3>
+                                <span class="estrelas">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        if (i <= item.Nota)
+                                        {
+                                            <i class="fa-solid fa-star"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-regular fa-star"></i>
+                                        }
+                                    }
+                                </span>
+                            </div>
+                            <p>@item.Comentario</p>
+                        </div>
                     </div>
-                    <p>Musica muito top, gostei demais recomendo!</p>
-                </div>
-            </div>
 
-            <span class="linha-comentario"></span>
-
-            <div class="comentario">
-                <img src="../../imgs/musicas/usuario.png" alt="Foto de perfil de Usuario542" class="avatar-comentario">
-                <div class="comentario-texto">
-                    <div class="comentario-cabecalho">
-                        <h3>Usuario542</h3>
-                        <span class="estrelas">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </span>
-                    </div>
-                    <p>Ótima música, traz boas lembranças.</p>
-                </div>
-            </div>
-
-            <span class="linha-comentario"></span>
-
-            <div class="comentario">
-                <img src="../../imgs/musicas/usuario.png" alt="Foto de perfil de Usuario542" class="avatar-comentario">
-                <div class="comentario-texto">
-                    <div class="comentario-cabecalho">
-                        <h3>Usuario542</h3>
-                        <span class="estrelas">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </span>
-                    </div>
-                    <p>Ótima música, traz boas lembranças.</p>
-                </div>
-            </div>
-
-            <span class="linha-comentario"></span>
+                    <span class="linha-comentario"></span>
+                }
+            }
+            else
+            {
+                <p>Nenhuma avaliação ainda. Seja o primeiro a avaliar!</p>
+            }
 
             <button class="mais-comentarios">Mais comentários</button>
         </div>
@@ -175,26 +164,35 @@
     </div>
 </footer>
 
+
 <dialog id="pop-up-avaliar">
     <div class="pop-up-cabecalho">
         <div class="cabecalho-X">
             <h2>Avaliar</h2>
             <i class="fa-solid fa-xmark"></i>
         </div>
-        <span class="estrelas-pop-up"> <!-- Mudei o nome aqui para não herdar estilos da página -->
-            <i class="fa-regular fa-star"></i>
-            <i class="fa-regular fa-star"></i>
-            <i class="fa-regular fa-star"></i>
-            <i class="fa-regular fa-star"></i>
-            <i class="fa-regular fa-star"></i>
+
+        <span class="estrelas-pop-up">
+            <i class="fa-regular fa-star" data-valor="1"></i>
+            <i class="fa-regular fa-star" data-valor="2"></i>
+            <i class="fa-regular fa-star" data-valor="3"></i>
+            <i class="fa-regular fa-star" data-valor="4"></i>
+            <i class="fa-regular fa-star" data-valor="5"></i>
         </span>
+
+        <span asp-validation-for="Nota" class="mensagem-erro erro-validacao"></span>
 
         <span class="divisoria-pop-up"></span>
 
-        <form id="form-avaliacao">
-            <div class="campo-comentario"> <!-- Mudado de .comentario para .campo-comentario -->
-                <label for="input-comentario">Deixe seu Comentario (opcional)</label>
-                <textarea id="input-comentario" placeholder="Escreva o que achou."></textarea>
+        <form id="form-avaliacao" asp-controller="Musicas" asp-action="Avaliar" method="post">
+            @* campo invisivel so pra salvar as info q o objeto precisa, mas n aparece na tela *@
+            <input type="hidden" asp-for="IdMusica" />
+            <input type="hidden" asp-for="Nota" id="input-nota" />
+
+            <div class="campo-comentario">
+                <label for="input-comentario">Deixe seu Comentario</label>
+                <textarea id="input-comentario" asp-for="Comentario" placeholder="Escreva o que achou."></textarea>
+                <span asp-validation-for="Comentario" class="mensagem-erro erro-validacao"></span>
             </div>
             <button type="submit" class="btn-enviar-avaliacao">Avaliar</button>
         </form>
@@ -204,4 +202,11 @@
 @section Scripts
 {
     <script src="~/js/avaliacao-musicas.js"></script>
+
+    @if (ViewBag.AbrirModal == true)
+    {
+        <script>
+            document.querySelector("#pop-up-avaliar").showModal();
+        </script>
+    }
 }
