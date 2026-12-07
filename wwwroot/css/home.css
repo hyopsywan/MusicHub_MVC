@@ -212,6 +212,85 @@
     font-weight: 600;
     color: var(--cor-texto);
 }
+/* Carrossel horizontal de Gêneros (7 visíveis por vez na mesma linha) */
+.carrossel-generos-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.grade-generos {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Oculta barra no Firefox */
+    width: 100%;
+}
+
+.grade-generos::-webkit-scrollbar {
+    display: none; /* Oculta barra no Chrome/Edge/Safari */
+}
+
+/* Cada card ocupa exatamente 1/7 da linha (descontando os 6 espaços de 14px) */
+.grade-generos .card-genero {
+    flex: 0 0 calc((100% - (6 * 14px)) / 7);
+}
+
+/* Botões laterais de navegação */
+.btn-carrossel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.btn-carrossel:hover {
+    transform: translateY(-50%) scale(1.08);
+    filter: brightness(1.15);
+}
+
+.btn-carrossel:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn-prev {
+    left: -20px;
+}
+
+.btn-next {
+    right: -20px;
+}
+
+/* Responsividade dos cards no carrossel */
+@media (max-width: 1024px) {
+    .grade-generos .card-genero {
+        flex: 0 0 calc((100% - (3 * 14px)) / 4);
+    }
+}
+
+@media (max-width: 768px) {
+    .grade-generos .card-genero {
+        flex: 0 0 calc((100% - 14px) / 2);
+    }
+
+    .btn-prev { left: -10px; }
+    .btn-next { right: -10px; }
+}
 
 /* RODAPÉ */
 .rodape {
