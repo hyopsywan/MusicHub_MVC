@@ -1,5 +1,5 @@
 ﻿@{
-    ViewData["Title"] = "MusicHub - Home";
+    ViewData["Title"] = "Início";
 }
 
 @section Styles {
@@ -38,9 +38,12 @@
         <div class="card-recurso">
             <p>Criar playlists das suas músicas favoritas e compartilhar com seus amigos</p>
         </div>
-    </div>
+    </div><div class="carrossel-generos-wrapper">
+    <button type="button" class="btn-carrossel btn-prev" id="btn-genero-prev" aria-label="Gêneros anteriores">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
 
-    <div class="grade-generos">
+    <div class="grade-generos" id="grade-generos">
         <a asp-controller="Busca" asp-action="Index" asp-route-genero="Eletrônica" class="card-genero">
             <img src="~/imgs/layout/eletronica.png" alt="Eletrônica" />
             <span>Eletrônica</span>
@@ -69,38 +72,29 @@
             <img src="~/imgs/layout/rnb.png" alt="RNB" />
             <span>RNB</span>
         </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Pop" class="card-genero">
+            <img src="~/imgs/layout/pop.png" alt="Pop" />
+            <span>Pop</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Hip-Hop" class="card-genero">
+            <img src="~/imgs/layout/hiphop.png" alt="Hip-Hop" />
+            <span>Hip-Hop</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Country" class="card-genero">
+            <img src="~/imgs/layout/country.png" alt="Country" />
+            <span>Country</span>
+        </a>
     </div>
+
+    <button type="button" class="btn-carrossel btn-next" id="btn-genero-next" aria-label="Próximos gêneros">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+</div>
 </section>
 
 <!-- Rodapé -->
-<footer class="rodape">
-    <div class="rodape-esquerda">
-        <div class="redes-sociais">
-            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-        </div>
-        <p class="copyright">MusicHub © @DateTime.Now.Year. Todos os direitos reservados.</p>
-    </div>
+<partial name="_Footer" />
 
-    <div class="rodape-direita">
-        <div class="plataformas-icons">
-            <a href="#" title="Apple Music"><i class="fa-solid fa-music"></i></a>
-            <a href="#" title="Deezer"><i class="fa-solid fa-chart-simple"></i></a>
-            <a href="#" title="YouTube Music"><i class="fa-brands fa-youtube"></i></a>
-            <a href="#" title="Spotify"><i class="fa-brands fa-spotify"></i></a>
-        </div>
-
-        <div class="rodape-logo">
-            <img src="~/imgs/global/logofooter.png" alt="MusicHUB" />
-        </div>
-
-        <div class="rodape-links">
-            <a asp-controller="Home" asp-action="Sobre">Sobre</a> |
-            <a asp-controller="Home" asp-action="Noticias">Notícias</a> |
-            <a asp-controller="Home" asp-action="Eventos">Eventos</a> |
-            <a asp-controller="Home" asp-action="Api">API</a> |
-            <a asp-controller="Home" asp-action="Contato">Contate-nos</a>
-        </div>
-    </div>
-</footer>
+@* Scripts específicos da página home *@
+@section Scripts { <script src="~/js/home.js" asp-append-version="true"></script> }
