@@ -4,21 +4,20 @@
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
 }
 
-<!DOCTYPE html>
-<html lang="pt-br">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Camaleão Music</title>
 
-    <!-- FontAwesome para os ícones (chevron, barras do menu mobile) -->
+    <!-- FontAwesome para os ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    <!-- Seus CSS Globais (asp-append-version evita cache antigo no navegador) -->
+    <!-- CSS -->
     <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/cabecalho.css" asp-append-version="true" />
 
-    <!-- Permite que páginas específicas carreguem seus próprios CSS extras -->
+    <!-- Permissão para CSS extra serem carregados -->
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
@@ -41,8 +40,7 @@
                 <a asp-controller="Playlists" asp-action="Index" 
                    class="@(currentController == "Playlists" ? "ativo" : "")">Playlists</a>
 
-                <a asp-controller="Estatisticas" asp-action="Index" 
-                   class="@(currentController == "Estatisticas" ? "ativo" : "")">Estatísticas</a>
+
             </nav>
         </div>
 
@@ -96,13 +94,13 @@
             }
         </div>
 
-        <!-- RESPONSIVIDADE (MENU MOBILE) -->
+        <!-- Responsividade  -->
         <button type="button" class="botao-menu" id="menu">
             <i class="fa-solid fa-bars"></i>
         </button>
     </header>
 
-    <!-- ONDE O CONTEÚDO DE CADA PÁGINA SERÁ RENDERIZADO -->
+    <!-- Renderização -->
     <main role="main">
         @RenderBody()
     </main>
@@ -110,7 +108,7 @@
     <!-- JS Global do Cabeçalho -->
     <script src="~/js/cabecalho.js" asp-append-version="true"></script>
 
-    <!-- Permite que páginas específicas carreguem seus próprios JS extras -->
+    <!-- Permite que páginas específicas carreguem seus JS extras -->
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

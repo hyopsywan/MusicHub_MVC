@@ -1,8 +1,106 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "MusicHub - Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<!-- Banner Hero-->
+<section class="hero">
+    <div class="hero-conteudo">
+        <h1>Encontre suas músicas preferidas e descubra novas.</h1>
+        <p>Estamos te esperando para explorar seus artistas e gêneros preferidos.</p>
+        <a asp-controller="Playlists" asp-action="Index" class="btn-comecar">Começar</a>
+    </div>
+</section>
+
+<!-- Recursos + Gêneros -->
+<section class="secao-recursos">
+    <h2>Com o MusicHub você pode:</h2>
+
+    <div class="grade-cards">
+        <div class="card-recurso">
+            <p>Registrar todas as músicas que você escuta</p>
+        </div>
+        <div class="card-recurso">
+            <p>Organizar suas músicas por gênero, artista e álbum</p>
+        </div>
+        <div class="card-recurso">
+            <p>Conectar-se com pessoas com gostos similares</p>
+        </div>
+        <div class="card-recurso">
+            <p>Avaliar músicas e criar análises</p>
+        </div>
+        <div class="card-recurso">
+            <p>Encontrar músicas que você ainda não descobriu</p>
+        </div>
+        <div class="card-recurso">
+            <p>Criar playlists das suas músicas favoritas e compartilhar com seus amigos</p>
+        </div>
+    </div>
+
+    <div class="grade-generos">
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Eletrônica" class="card-genero">
+            <img src="~/imgs/layout/eletronica.png" alt="Eletrônica" />
+            <span>Eletrônica</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Rock" class="card-genero">
+            <img src="~/imgs/layout/rock.png" alt="Rock" />
+            <span>Rock</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Reggae" class="card-genero">
+            <img src="~/imgs/layout/reggae.png" alt="Reggae" />
+            <span>Reggae</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Jazz" class="card-genero">
+            <img src="~/imgs/layout/jazz.png" alt="Jazz" />
+            <span>Jazz</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Metal" class="card-genero">
+            <img src="~/imgs/layout/metal.png" alt="Metal" />
+            <span>Metal</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Punk" class="card-genero">
+            <img src="~/imgs/layout/punk.png" alt="Punk" />
+            <span>Punk</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="RNB" class="card-genero">
+            <img src="~/imgs/layout/rnb.png" alt="RNB" />
+            <span>RNB</span>
+        </a>
+    </div>
+</section>
+
+<!-- Rodapé -->
+<footer class="rodape">
+    <div class="rodape-esquerda">
+        <div class="redes-sociais">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+        <p class="copyright">MusicHub © @DateTime.Now.Year. Todos os direitos reservados.</p>
+    </div>
+
+    <div class="rodape-direita">
+        <div class="plataformas-icons">
+            <a href="#" title="Apple Music"><i class="fa-solid fa-music"></i></a>
+            <a href="#" title="Deezer"><i class="fa-solid fa-chart-simple"></i></a>
+            <a href="#" title="YouTube Music"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" title="Spotify"><i class="fa-brands fa-spotify"></i></a>
+        </div>
+
+        <div class="rodape-logo">
+            <img src="~/imgs/global/logofooter.png" alt="MusicHUB" />
+        </div>
+
+        <div class="rodape-links">
+            <a asp-controller="Home" asp-action="Sobre">Sobre</a> |
+            <a asp-controller="Home" asp-action="Noticias">Notícias</a> |
+            <a asp-controller="Home" asp-action="Eventos">Eventos</a> |
+            <a asp-controller="Home" asp-action="Api">API</a> |
+            <a asp-controller="Home" asp-action="Contato">Contate-nos</a>
+        </div>
+    </div>
+</footer>
