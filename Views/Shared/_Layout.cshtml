@@ -28,7 +28,7 @@
         <!-- Lado Esquerdo -->
         <div class="cabecalho-esquerda">
             <a asp-controller="Home" asp-action="Index" class="logo">
-                <img id="logo-cabecalho" src="~/imgs/global/Logo_camaleaov2.svg" alt="Logo do site">
+                <img id="logo-cabecalho" src="~/imgs/global/logo.svg" alt="Logo do site">
             </a>
 
             <span class="divisor"></span>
@@ -48,6 +48,8 @@
 
         <!-- Lado Direito -->
         <div class="cabecalho-direita">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
             <!-- Formulário de Busca integrado ao MVC -->
             <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca">
                 <input type="search" name="q" class="busca-input" id="busca-input" 
@@ -63,7 +65,7 @@
             <div class="perfil-wrapper">
                 <button type="button" class="perfil" id="botao-perfil" aria-haspopup="true" aria-expanded="false">
                     <!-- Se usar autenticação real no futuro, troque "Patrick" por @User.Identity?.Name -->
-                    <span class="nome-usuario">Patrick</span>
+                    <span class="nome-usuario">@User.Identity?.Name</span>
                     <img src="~/imgs/global/login.png" alt="Foto de perfil" class="avatar">
                 </button>
 
@@ -84,6 +86,14 @@
                     </form>
                 </div>
             </div>
+            }
+            else
+            {
+                <div class="botoes">
+                    <a class="btn-login" asp-controller="Login" asp-action="Index">Login</a>
+                    <a class="btn-cadastrar" asp-controller="Cadastro" asp-action="Index">Cadastrar-se</a>
+                </div>
+            }
         </div>
 
         <!-- RESPONSIVIDADE (MENU MOBILE) -->
