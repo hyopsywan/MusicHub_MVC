@@ -22,4 +22,6 @@ public class CadastrarMusicaViewModel
     [StringLength(100)]
     public string Genero {get; set;} = string.Empty;
 
+    public IFormFile? Foto { get; set;}
+
 }

@@ -1,0 +1,56 @@
+@using MusicHub_MVC.ViewModels
+@model CadastrarMusicaViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Música";
+    ViewData["BodyClass"] = "pagina-listagem-usuario";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/musica.css">
+}
+
+<main class="c-musica">
+
+    <section class="cabecalho-p">
+        <h1>Cadastrar música</h1>
+        <p>Preencha as informações para cadastrar uma nova música</p>
+    </section>
+
+    <section class="card-list">
+
+        <form asp-controller="Usuario" asp-action="Cadastar" method="post" enctype="multipart/form-data">
+            <div class="area-ft">
+            
+                <label for="foto" class="campo-foto" id="campo-foto">
+
+                    <i></i>
+                    <p>Adicionar foto</p>
+                    <span>Clique para selecionar uma imagem</span>
+
+                </label>
+
+                <input asp-for="Foto"" type=" file" id="foto" accept=".jpg, .jpeg, .png, .webp">
+            
+                <span asp-validation-for="Foto" class="mensagem-erro"></span>
+
+            </div>
+
+            @if (TempData["Sucesso"] != null)
+            {
+                <div class="mensagem-sucesso">
+                    <p>@TempData["Sucesso"]</p>
+                </div>
+            }
+
+            <div class="campo-form">
+
+                <label for="Titulo">Titulo</label>
+                <input asp-for="Titulo" placeholder="Ex.:">
+                <span asp-validation-for="Titulo" class="mensagem-erro"></span>
+           
+            </div>
+        </form>
+    </section>
+
+</main>
