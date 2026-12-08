@@ -1,0 +1,100 @@
+@using MusicHub_MVC.ViewModels
+@model CadastrarMusicaViewModel
+
+@* TERMINAR DE IMPLEMENTAR
+    COLOCAR A FOTO PRA APARECER DE PREVIEW
+    ESTILIZAR A MENSAGEM DE ERRO 
+    ARRUMAR A ESTILIZACAO DA DIV DE IMAGEM 
+    Perguntar pro grupo se o artista ainda vai ser um usuario criado ou a comunidade vai criando os artista enquanto poem uma musica no banco pq ta quebrando na hora de salvar um artista pq ele necessariamnte precisa ser um usuario.
+*@
+
+@{
+    ViewData["Title"] = "Criar Música"; 
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/criar-musica.css">
+}
+
+<partial name="_LayoutLogado" />
+
+<main class="conteudo-criar-musica">
+
+    <form class="formulario-musica" asp-action="Criar" asp-controller="Musicas" method="post" enctype="multipart/form-data">
+
+        <input asp-for="IdMusica" type="hidden">
+
+        <!-- Seleção da foto -->
+        <div class="area-foto">
+            <label for="foto-musica" class="seletor-foto">
+
+                        <i class="fa-solid fa-pencil"></i>
+                        <p>Adicionar foto</p>
+                        <span>Clique para selecionar uma imagem</span>
+
+            </label>
+
+            <input asp-for="Foto" type="file" id="foto-musica"  accept=".jpg,.jpeg,.png,.webp">
+        </div>
+
+        <!-- Campos do formulário -->
+        <div class="campos-musica">
+
+            <div class="campo">
+                <label asp-for="NomeMusica">Nome da música</label>
+                <input type="text" id="nome-musica" asp-for="NomeMusica">
+
+                <span asp-validation-for="NomeMusica" class="mensagem-erro"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="NomeArtista">Artista</label>
+                <input type="text" id="artista" asp-for="NomeArtista">
+                
+                <span asp-validation-for="NomeArtista" class="mensagem-erro"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="NomeAlbum">Nome do álbum</label>
+                <input type="text" id="nome-album" asp-for="NomeAlbum">
+
+                <span asp-validation-for="NomeAlbum" class="mensagem-erro"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="DataLancamento">Data de lançamento</label>
+                <input type="date" id="data-lancamento" asp-for="DataLancamento">
+                <span asp-validation-for="DataLancamento" class="mensagem-erro"></span>
+            </div>
+
+            <div class="campo campo-descricao">
+                <label asp-for="Descricao">Descrição</label>
+                <textarea id="descricao" asp-for="Descricao"></textarea>
+                <span asp-validation-for="Descricao" class="mensagem-erro"></span>
+            </div>
+
+             <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
+
+        </div>
+
+        <!-- Botões -->
+        <div class="botoes-formulario">
+
+            <a asp-controller="Musicas" asp-action="Criar" class="btn-cancelar">Cancelar</a>
+
+            <button type="submit" class="btn-criar">
+                Criar
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+@section Scripts
+{
+    <script src="~/js/.js"></script>
+
+}

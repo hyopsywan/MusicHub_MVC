@@ -12,9 +12,11 @@ using MusicHub_MVC.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using MusicHub_MVC.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 
 namespace MusicHub_MVC.Controllers
 {
+    [Authorize]
     public class MusicasController : Controller
     {
         private readonly AppDbContext _context;
@@ -31,14 +33,118 @@ namespace MusicHub_MVC.Controllers
         [HttpGet]
         public async Task<IActionResult> Criar()
         {
-            return View();
+            return View(new CadastrarMusicaViewModel());
         }
 
 
         [HttpPost]
-        public async Task<IActionResult> Criarr()
+        public async Task<IActionResult> Criar(CadastrarMusicaViewModel vm)
         {
-            return View();
+            bool musicaExiste = await _context.Musica.AnyAsync(m => m.NomeMusica == vm.NomeMusica);
+            bool artistaExiste = await _context.Artista.AnyAsync(a => a.NomeArtista == vm.NomeArtista);
+
+            if (musicaExiste && artistaExiste)
+            {
+                ModelState.AddModelError("NomeMusica", "Essa musica ja esta cadastrada");
+            }
+
+
+            if (vm.Foto != null)
+            {
+                // obtém a extensão do arquivo e converte para letras minúsculas
+                var extensao = Path.GetExtension(vm.Foto.FileName).ToLower();
+
+                string[] extensoesPermitidas =
+                {
+                ".jpg",
+                ".jpeg",
+                ".png",
+                ".webp"
+                };
+
+                // chechando se a extensao q foi mandada nao esta contida na nossas extensoes permitidas se estiver contida ou seja permitida, nao cai nesse if!!
+                if (!extensoesPermitidas.Contains(extensao))
+                {
+                    ModelState.AddModelError("Foto", "Formato de imagem inválido");
+                }
+            }
+
+            if (!ModelState.IsValid) return View(vm);
+
+            var artista = await _context.Artista.FirstOrDefaultAsync(a => a.NomeArtista == vm.NomeArtista);
+
+            if (artista is null)
+            {
+                Artista novoArtista = new Artista
+                {
+                    NomeArtista = vm.NomeArtista
+                };
+                _context.Artista.Add(novoArtista);
+                await _context.SaveChangesAsync();
+                artista = novoArtista;
+            }
+
+            var album = await _context.Album.FirstOrDefaultAsync(al => 
+            al.NomeAlbum == vm.NomeAlbum && 
+            al.IdArtista == artista.IdArtista);
+            if(album is null)
+            {
+                Album novoAlbum = new Album
+                {
+                    IdArtista = artista.IdArtista,
+                    NomeAlbum = vm.NomeAlbum,
+                    CapaAlbum = vm.CaminhoFoto
+                };
+                _context.Album.Add(novoAlbum);
+                await _context.SaveChangesAsync();
+                album = novoAlbum;
+            }
+
+
+            Musica musicaNova = new Musica
+            {
+                NomeMusica = vm.NomeMusica,
+                Descricao = vm.Descricao,
+                DataLancamento = vm.DataLancamento.HasValue ? DateOnly.FromDateTime(vm.DataLancamento.Value) : null,
+                IdArtista = artista.IdArtista,
+                IdAlbum = album.IdAlbum
+
+            };
+            if (vm.Foto != null)
+            {
+                //o primeiro paramentro entra na wwwroot, depois cria uma pasta "imgs" e dps uma "usuarios
+                // wwwroot/imgs/musicas
+                var pasta = Path.Combine(_environment.WebRootPath, "imgs", "musicas");
+
+                Directory.CreateDirectory(pasta);
+
+                var extensao = Path.GetExtension(vm.Foto.FileName).ToLower();
+
+                // esse guid ai gera uns numero aleatorio e dps coloca o .png ou .jpeg, depende da extensao (CONCATENACAO)
+                var nomeArquivo = Guid.NewGuid().ToString() + extensao;
+
+                // Monta o caminho completo 
+                var caminho = Path.Combine(pasta, nomeArquivo);
+
+                // salva imagem
+                // FileStream(): classe utulizada para realizar operações de leitura e escrita em arquivos
+                // FileMode.Create: cria um novo arquivo ou sobresecreve um arquivo existente
+                using (var stream = new FileStream(caminho, FileMode.Create))
+                {
+                    // CopyToAsync(stream): copia o conteúdo da foto que o usuário enviou(vm.Foto) enviando para o arquivo.
+                    await vm.Foto.CopyToAsync(stream);
+                }
+
+
+                // envia pro objeto usuario criado la em cima, aonde ta localizado o caminho da foto
+                album.CapaAlbum = "/imgs/albums/" + nomeArquivo;
+            }
+
+            await _context.Musica.AddAsync(musicaNova);
+            await _context.SaveChangesAsync();
+            TempData["Sucesso"] = "Usuário cadastrado com sucesso";
+
+            return RedirectToAction("Index", "Home");
         }
 
         public async Task<IActionResult> Exibir(int id)
@@ -60,13 +166,7 @@ namespace MusicHub_MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Avaliar(ExibirMusicaViewModel model)
         {
-            // usar qnd existir login e cadastro
-            // var idUsuarioLogado = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-
-            // Temporário: substituir pelo usuário autenticado futuramente.
-            int idUsuarioLogado = 3;
-
-            int idOuvinteLogado = 3;
+            var idOuvinteLogado = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
             var ouvinteExiste = await _context.Ouvinte
                 .AnyAsync(o => o.IdOuvinte == idOuvinteLogado);

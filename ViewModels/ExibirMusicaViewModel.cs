@@ -13,4 +13,8 @@ public class ExibirMusicaViewModel
     public int Nota { get; set; }
     [Required(ErrorMessage = "O comentário é obrigatório.")]
     public string Comentario { get; set; } = null!;
+
+    public string? CaminhoFoto { get; set; }
+
+    public IFormFile? Foto { get; set; }
 }

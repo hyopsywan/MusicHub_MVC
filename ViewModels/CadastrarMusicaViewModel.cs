@@ -8,7 +8,13 @@ namespace MusicHub_MVC.ViewModels
 {
     public class CadastrarMusicaViewModel
     {
-        [Required(ErrorMessage = "Informe o nome completo.")]
+        public int IdMusica { get; set; }
+        
+        public string CaminhoFoto {get; set;} = null!;
+
+        public IFormFile Foto { get; set; } = null!;    
+
+        [Required(ErrorMessage = "Informe o nome da música.")]
         [StringLength(100)]
         public string NomeMusica { get; set; } = null!;
 
@@ -16,7 +22,8 @@ namespace MusicHub_MVC.ViewModels
         [StringLength(100)]
         public string NomeArtista {get; set;} = null!;
 
-        public string? NomeAlbum {get; set;}
+        [Required(ErrorMessage = "Informe o nome do album.")]
+        public string NomeAlbum {get; set;} = null!;
 
         public DateTime? DataLancamento {get; set;}
 
