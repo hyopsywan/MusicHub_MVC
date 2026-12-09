@@ -9,7 +9,7 @@
 *@
 
 @{
-    ViewData["Title"] = "Criar Música"; 
+    ViewData["Title"] = "Criar Música";
 }
 
 @section Styles
@@ -21,21 +21,26 @@
 
 <main class="conteudo-criar-musica">
 
-    <form class="formulario-musica" asp-action="Criar" asp-controller="Musicas" method="post" enctype="multipart/form-data">
+    <form class="formulario-musica" asp-action="Criar" asp-controller="Musicas" method="post"
+          enctype="multipart/form-data">
 
         <input asp-for="IdMusica" type="hidden">
 
         <!-- Seleção da foto -->
         <div class="area-foto">
-            <label for="foto-musica" class="seletor-foto">
+            <input asp-for="Foto" type="file" id="Foto" accept=".jpg,.jpeg,.png,.webp">
+            <label for="Foto" class="seletor-foto">
+                
+                <div class="conteudo-seletor-foto">
+                    <i class="fa-solid fa-pencil"></i>
+                    <p>Adicionar foto</p>
+                    <span>Clique para selecionar uma imagem</span>
+                </div>
 
-                        <i class="fa-solid fa-pencil"></i>
-                        <p>Adicionar foto</p>
-                        <span>Clique para selecionar uma imagem</span>
-
+                <img id="preview-foto" alt="Prévia da capa selecionada" />
             </label>
 
-            <input asp-for="Foto" type="file" id="foto-musica"  accept=".jpg,.jpeg,.png,.webp">
+            <span asp-validation-for="Foto" class="mensagem-erro"></span>
         </div>
 
         <!-- Campos do formulário -->
@@ -74,7 +79,7 @@
                 <span asp-validation-for="Descricao" class="mensagem-erro"></span>
             </div>
 
-             <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
 
         </div>
 
@@ -95,6 +100,6 @@
 
 @section Scripts
 {
-    <script src="~/js/.js"></script>
+    <script src="~/js/criar-musica.js"></script>
 
 }

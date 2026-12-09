@@ -40,14 +40,15 @@ namespace MusicHub_MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Criar(CadastrarMusicaViewModel vm)
         {
-            bool musicaExiste = await _context.Musica.AnyAsync(m => m.NomeMusica == vm.NomeMusica);
-            bool artistaExiste = await _context.Artista.AnyAsync(a => a.NomeArtista == vm.NomeArtista);
+            bool musicaExiste = await _context.Musica.AnyAsync(m =>
+                m.NomeMusica == vm.NomeMusica &&
+                m.IdArtistaNavigation.NomeArtista == vm.NomeArtista
+            );
 
-            if (musicaExiste && artistaExiste)
+            if (musicaExiste)
             {
-                ModelState.AddModelError("NomeMusica", "Essa musica ja esta cadastrada");
+                ModelState.AddModelError("NomeMusica", "Essa música já está cadastrada para esse artista.");
             }
-
 
             if (vm.Foto != null)
             {
@@ -84,21 +85,29 @@ namespace MusicHub_MVC.Controllers
                 artista = novoArtista;
             }
 
-            var album = await _context.Album.FirstOrDefaultAsync(al => 
-            al.NomeAlbum == vm.NomeAlbum && 
+
+
+            var album = await _context.Album.FirstOrDefaultAsync(al =>
+            al.NomeAlbum == vm.NomeAlbum &&
             al.IdArtista == artista.IdArtista);
-            if(album is null)
+
+            if (album is null)
             {
-                Album novoAlbum = new Album
+                album = new Album
                 {
                     IdArtista = artista.IdArtista,
                     NomeAlbum = vm.NomeAlbum,
-                    CapaAlbum = vm.CaminhoFoto
+                    CapaAlbum = vm.CaminhoFoto,
+                    DataLancamento = vm.DataLancamento.HasValue ? DateOnly.FromDateTime(vm.DataLancamento.Value) : null
                 };
-                _context.Album.Add(novoAlbum);
-                await _context.SaveChangesAsync();
-                album = novoAlbum;
+                _context.Album.Add(album);
             }
+            else if (vm.CaminhoFoto != null)
+            {
+                // Atualiza a capa se o álbum já existir.
+                album.CapaAlbum = vm.CaminhoFoto;
+            }
+            await _context.SaveChangesAsync();
 
 
             Musica musicaNova = new Musica
@@ -107,14 +116,15 @@ namespace MusicHub_MVC.Controllers
                 Descricao = vm.Descricao,
                 DataLancamento = vm.DataLancamento.HasValue ? DateOnly.FromDateTime(vm.DataLancamento.Value) : null,
                 IdArtista = artista.IdArtista,
-                IdAlbum = album.IdAlbum
+                IdAlbum = album?.IdAlbum
 
             };
+            
             if (vm.Foto != null)
             {
                 //o primeiro paramentro entra na wwwroot, depois cria uma pasta "imgs" e dps uma "usuarios
-                // wwwroot/imgs/musicas
-                var pasta = Path.Combine(_environment.WebRootPath, "imgs", "musicas");
+                // wwwroot/imgs/albums  
+                var pasta = Path.Combine(_environment.WebRootPath, "imgs", "albums");
 
                 Directory.CreateDirectory(pasta);
 
@@ -128,7 +138,7 @@ namespace MusicHub_MVC.Controllers
 
                 // salva imagem
                 // FileStream(): classe utulizada para realizar operações de leitura e escrita em arquivos
-                // FileMode.Create: cria um novo arquivo ou sobresecreve um arquivo existente
+                // FileMode.Create: cria um novo arquivo    ou sobresecreve um arquivo existente
                 using (var stream = new FileStream(caminho, FileMode.Create))
                 {
                     // CopyToAsync(stream): copia o conteúdo da foto que o usuário enviou(vm.Foto) enviando para o arquivo.
@@ -140,9 +150,10 @@ namespace MusicHub_MVC.Controllers
                 album.CapaAlbum = "/imgs/albums/" + nomeArquivo;
             }
 
+
             await _context.Musica.AddAsync(musicaNova);
             await _context.SaveChangesAsync();
-            TempData["Sucesso"] = "Usuário cadastrado com sucesso";
+            TempData["Sucesso"] = "Música cadastrada com sucesso";
 
             return RedirectToAction("Index", "Home");
         }

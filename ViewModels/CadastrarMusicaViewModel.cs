@@ -10,9 +10,9 @@ namespace MusicHub_MVC.ViewModels
     {
         public int IdMusica { get; set; }
         
-        public string CaminhoFoto {get; set;} = null!;
+        public string? CaminhoFoto {get; set;}
 
-        public IFormFile Foto { get; set; } = null!;    
+        public IFormFile? Foto { get; set; }
 
         [Required(ErrorMessage = "Informe o nome da música.")]
         [StringLength(100)]
