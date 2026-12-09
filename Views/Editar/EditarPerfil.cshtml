@@ -1,0 +1,101 @@
+@{
+    Layout = "_LayoutLogado";
+    ViewData["Title"] = "Editar Perfil";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/Perfil/config.css">
+}
+
+<main class="configuracoes">
+
+        <h1 class="titulo-pagina">Editar perfil</h1>
+
+        <form class="form-config">
+
+            <!-- Foto e banner -->
+            <div class="imagens-perfil">
+                <div class="foto-config">
+                    <label for="inputFoto" class="foto-vazia" title="Escolher foto de perfil">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Clique para escolher um arquivo</span>
+                    </label>
+                    <input type="file" id="inputFoto" accept="image/*" hidden>
+                </div>
+
+                <div class="banner-config">
+                    <label for="inputBanner" class="banner-vazio" title="Escolher banner">
+                        <i class="fa-solid fa-image"></i>
+                        <span>Clique em qualquer lugar aqui para escolher um arquivo</span>
+                    </label>
+                    <input type="file" id="inputBanner" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <!-- Campos -->
+            <div class="campos">
+
+                <div class="campo">
+                    <label for="usuario">Nome de usuário</label>
+                    <div class="caixa-input">
+                        <input type="text" id="usuario" name="usuario" placeholder="Ex: joaosilva">
+                        <label for="usuario" class="botao-editar" title="Editar nome de usuário">
+                            <i class="fa-solid fa-pencil"></i>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="usuario">Nome civil</label>
+                    <div class="caixa-input">
+                        <input type="text" id="usuario" name="usuario" placeholder="Ex: joaosilva">
+                        <label for="usuario" class="botao-editar" title="Editar nome de civil">
+                            <i class="fa-solid fa-pencil"></i>
+                        </label>
+                    </div>
+                </div>
+
+                
+
+                <div class="linha">
+                    <div class="campo">
+                        <label for="localizacao">Localização</label>
+                        <div class="caixa-input">
+                            <input type="text" id="localizacao" name="localizacao" placeholder="Ex: São Paulo, Brasil">
+                            <label for="localizacao" class="botao-editar" title="Editar localização">
+                            <i class="fa-solid fa-pencil"></i>
+                        </label>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="pronomes">Pronomes</label>
+                        <div class="caixa-input">
+                            <input type="text" id="pronomes" name="pronomes" placeholder="Ex: Ele / Dele">
+                            <label for="pronomes" class="botao-editar" title="Editar pronomes">
+                            <i class="fa-solid fa-pencil"></i>
+                        </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="bio">Bio</label>
+                    <div class="caixa-input caixa-bio">
+                        <textarea id="bio" name="bio" rows="4" placeholder="Ex: Conte um pouco sobre você e os seus gostos musicais."></textarea>
+                        <label for="bio" class="botao-editar" title="Editar bio">
+                            <i class="fa-solid fa-pencil"></i>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="acoes">
+                    <button type="submit" class="botao-salvar">Salvar</button>
+                </div>
+
+            </div>
+        </form>
+
+    </main>
+    
+    @* Footer *@
+    <partial name="_Footer" />

@@ -7,6 +7,10 @@ namespace MusicHub_MVC.Data;
 
 public partial class AppDbContext : DbContext
 {
+    public AppDbContext()
+    {
+    }
+
     public AppDbContext(DbContextOptions<AppDbContext> options)
         : base(options)
     {
@@ -19,6 +23,8 @@ public partial class AppDbContext : DbContext
     public virtual DbSet<Amizade> Amizade { get; set; }
 
     public virtual DbSet<Artista> Artista { get; set; }
+
+    public virtual DbSet<ArtistaRedeSocial> ArtistaRedeSocial { get; set; }
 
     public virtual DbSet<Avaliacao> Avaliacao { get; set; }
 
@@ -41,6 +47,10 @@ public partial class AppDbContext : DbContext
     public virtual DbSet<SegueArtista> SegueArtista { get; set; }
 
     public virtual DbSet<Usuario> Usuario { get; set; }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=MusicHubDB;Trusted_Connection=True;TrustServerCertificate=True;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -103,6 +113,20 @@ public partial class AppDbContext : DbContext
                 .HasForeignKey<Artista>(d => d.IdArtista)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Artista_Usuario");
+        });
+
+        modelBuilder.Entity<ArtistaRedeSocial>(entity =>
+        {
+            entity.HasKey(e => e.IdRedeSocial).HasName("PK__ArtistaR__7DCA4B5D92EB8B4F");
+
+            entity.Property(e => e.UrlRede)
+                .HasMaxLength(255)
+                .IsUnicode(false);
+
+            entity.HasOne(d => d.IdArtistaNavigation).WithMany(p => p.ArtistaRedeSocial)
+                .HasForeignKey(d => d.IdArtista)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_ArtistaRedeSocial_Artista");
         });
 
         modelBuilder.Entity<Avaliacao>(entity =>
@@ -297,7 +321,13 @@ public partial class AppDbContext : DbContext
 
             entity.HasIndex(e => e.Email, "UQ_Usuario_Email").IsUnique();
 
-            entity.Property(e => e.CaminhoFoto)
+            entity.Property(e => e.Bio)
+                .HasMaxLength(500)
+                .IsUnicode(false);
+            entity.Property(e => e.CaminhoFotoBanner)
+                .HasMaxLength(255)
+                .IsUnicode(false);
+            entity.Property(e => e.CaminhoFotoPerfil)
                 .HasMaxLength(255)
                 .IsUnicode(false);
             entity.Property(e => e.DataCadastro)
@@ -306,8 +336,14 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Email)
                 .HasMaxLength(150)
                 .IsUnicode(false);
+            entity.Property(e => e.Localizacao)
+                .HasMaxLength(100)
+                .IsUnicode(false);
             entity.Property(e => e.NomeCivil).HasMaxLength(100);
             entity.Property(e => e.NomeUsuario).HasMaxLength(100);
+            entity.Property(e => e.Pronomes)
+                .HasMaxLength(30)
+                .IsUnicode(false);
             entity.Property(e => e.Senha)
                 .HasMaxLength(255)
                 .IsUnicode(false);

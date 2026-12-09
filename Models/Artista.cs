@@ -11,6 +11,8 @@ public partial class Artista
 
     public virtual ICollection<Album> Album { get; set; } = new List<Album>();
 
+    public virtual ICollection<ArtistaRedeSocial> ArtistaRedeSocial { get; set; } = new List<ArtistaRedeSocial>();
+
     public virtual Usuario IdArtistaNavigation { get; set; } = null!;
 
     public virtual ICollection<Musica> Musica { get; set; } = new List<Musica>();
