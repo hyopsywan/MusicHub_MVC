@@ -102,3 +102,136 @@ if (mensagemSucesso) {
     }, 5000);
 
 }
+
+// Busca os elementos do HTML.
+const comentarios = document.querySelectorAll(".comentario");
+
+const mensagemVazia = document.getElementById("mensagem-vazia");
+
+const botaoAnterior = document.getElementById("pagina-anterior");
+
+const botaoProximo = document.getElementById("proxima-pagina");
+
+const numeroPagina = document.getElementById("pagina-atual");
+
+const informacaoPaginacao = document.getElementById("informacao-paginacao");
+
+const divPaginacao = document.querySelectorAll(".controles-paginacao i")
+
+// Define a quantidade de comentários por página.
+const comentariosPorPagina = 3;
+
+// Define a página inicial.
+let paginaAtual = 1;
+
+// Converte a lista de comentários em um array.
+let comentariosFiltrados = Array.from(comentarios);
+
+// Armazena a quantidade total de páginas.
+let totalPaginas = 1;
+
+
+// PAGINAÇÃO
+
+// Atualiza os usuários apresentados na página.
+function atualizarPaginacao() {
+
+    // Calcula a quantidade total de páginas com base nos usuários filtrados.
+    totalPaginas = Math.max(
+        1,
+        Math.ceil(comentariosFiltrados.length / comentariosPorPagina)
+    );
+
+    // Calcula os limites da página atual.
+    const inicio = (paginaAtual - 1) * comentariosPorPagina;
+    const fim = inicio + comentariosPorPagina;
+
+    // Oculta todos os usuários da listagem.
+    comentarios.forEach(function (comentario) {
+
+        comentario.style.display = "none";
+        if (comentario.nextElementSibling && comentario.nextElementSibling.classList.contains("linha-comentario")) {
+            comentario.nextElementSibling.style.display = "none";
+        }
+
+    });
+
+    // Percorre os comentários filtrados.
+    comentariosFiltrados.forEach(function (comentario, indice) {
+        if (indice >= inicio && indice < fim) {
+            comentario.style.display = "flex";
+            if (comentario.nextElementSibling && comentario.nextElementSibling.classList.contains("linha-comentario")) {
+                comentario.nextElementSibling.style.display = "block";
+            }
+        }
+    });
+
+    // Calcula a quantidade de comentários apresentados.
+    const quantidadeExibida = Math.min(
+        comentariosPorPagina,
+        comentariosFiltrados.length - inicio
+    );
+
+    // Atualiza o número da página.
+    numeroPagina.textContent = paginaAtual;
+
+    if(comentariosFiltrados.length > 0) {
+        // Atualiza a informação da paginação.
+        informacaoPaginacao.textContent =
+            `Mostrando ${quantidadeExibida} de ${comentariosFiltrados.length} comentários`;
+        divPaginacao.style.display = "flex";
+    }
+
+    // Exibe a mensagem quando nenhum comentário for encontrado.
+    if (comentariosFiltrados.length === 0) {
+
+        mensagemVazia.style.display = "block";
+        numeroPagina.style.display = "none";
+        botaoAnterior.style.display = "none";
+        botaoProximo.style.display = "none";
+        
+    } else {
+        mensagemVazia.style.display = "none";
+
+    }
+
+    // Desabilita o botão anterior quando estiver na primeira página.
+    botaoAnterior.disabled = paginaAtual === 1;
+
+    // Desabilita o botão próximo quando estiver na última página.
+    botaoProximo.disabled = paginaAtual === totalPaginas;
+
+}
+
+
+
+// NAVEGAÇÃO ENTRE PÁGINAS
+
+// Avança para a próxima página.
+botaoProximo.addEventListener("click", function () {
+
+    if (paginaAtual < totalPaginas) {
+
+        paginaAtual++;
+
+        atualizarPaginacao();
+
+    }
+
+});
+
+// Retorna para a página anterior.
+botaoAnterior.addEventListener("click", function () {
+
+    if (paginaAtual > 1) {
+
+        paginaAtual--;
+
+        atualizarPaginacao();
+
+    }
+
+});
+
+// Apresenta a primeira página.
+atualizarPaginacao();

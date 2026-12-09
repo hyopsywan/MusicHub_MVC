@@ -13,6 +13,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using MusicHub_MVC.ViewModels;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.VisualBasic;
 
 namespace MusicHub_MVC.Controllers
 {
@@ -29,17 +30,21 @@ namespace MusicHub_MVC.Controllers
             _environment = environment;
         }
 
-        // ! TODO: FAZER ISSO AQUI
         [HttpGet]
         public async Task<IActionResult> Criar()
         {
             return View(new CadastrarMusicaViewModel());
         }
 
+        public async Task<IActionResult> Cancelar()
+        {
+            return RedirectToAction("Index", "Home");
+        }
 
         [HttpPost]
         public async Task<IActionResult> Criar(CadastrarMusicaViewModel vm)
         {
+            // variavelzinha pra ver se o artista ja tem essa musica com o mesmo nome se tiver cai no model state abaixo
             bool musicaExiste = await _context.Musica.AnyAsync(m =>
                 m.NomeMusica == vm.NomeMusica &&
                 m.IdArtistaNavigation.NomeArtista == vm.NomeArtista
@@ -70,10 +75,11 @@ namespace MusicHub_MVC.Controllers
                 }
             }
 
+            // retorna a view mostrando os erros na criacao da musica
             if (!ModelState.IsValid) return View(vm);
 
+            // esse bloco checa se existe artista se nao existir ele ja cria para a musica poder ser vinculada nele se nao existir o vinculo entre artista e musica a musica n cria
             var artista = await _context.Artista.FirstOrDefaultAsync(a => a.NomeArtista == vm.NomeArtista);
-
             if (artista is null)
             {
                 Artista novoArtista = new Artista
@@ -86,11 +92,10 @@ namespace MusicHub_MVC.Controllers
             }
 
 
-
+            // checa se tem algum album com esse nome e se ele é de algum artista, se nao existir ele cria o album e ja vincula pro artista
             var album = await _context.Album.FirstOrDefaultAsync(al =>
             al.NomeAlbum == vm.NomeAlbum &&
             al.IdArtista == artista.IdArtista);
-
             if (album is null)
             {
                 album = new Album
@@ -102,6 +107,7 @@ namespace MusicHub_MVC.Controllers
                 };
                 _context.Album.Add(album);
             }
+            // ! esse else if ve se ja tem foto nesse album ai se tiver ele ja atualiza, ACHO Q TEM Q TIRAR PQ ELE NAO TEM COMO ATUALZIAR SO CRIAR
             else if (vm.CaminhoFoto != null)
             {
                 // Atualiza a capa se o álbum já existir.
@@ -109,7 +115,7 @@ namespace MusicHub_MVC.Controllers
             }
             await _context.SaveChangesAsync();
 
-
+            // dps de validar se artista e album existem e se todos tem foto ou nao, aqui cria a musica em si
             Musica musicaNova = new Musica
             {
                 NomeMusica = vm.NomeMusica,
@@ -119,7 +125,8 @@ namespace MusicHub_MVC.Controllers
                 IdAlbum = album?.IdAlbum
 
             };
-            
+
+
             if (vm.Foto != null)
             {
                 //o primeiro paramentro entra na wwwroot, depois cria uma pasta "imgs" e dps uma "usuarios
@@ -153,21 +160,45 @@ namespace MusicHub_MVC.Controllers
 
             await _context.Musica.AddAsync(musicaNova);
             await _context.SaveChangesAsync();
-            TempData["Sucesso"] = "Música cadastrada com sucesso";
+            TempData["MusicaCriadaSucesso"] = "Música cadastrada com sucesso";
 
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Exibir", "Musicas", new { id = musicaNova.IdMusica });
         }
 
         public async Task<IActionResult> Exibir(int id)
         {
+            // puxa todos os include do banco q vai mostrar na tela de exibirMusica
             var musica = await BuscarMusicaCompleta(id);
+            // se nao exisitr musica nao aparece nada
+            // TODO: Criar tela de 404 q a musica n existe :)
             if (musica == null) return NotFound();
+
+            var idOuvinteLogado = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            // ve no banco se existe alguma curtida
+            var curtido = await _context.Favorito.AnyAsync(f =>
+                    f.IdMusica == id &&
+                    f.IdOuvinte == idOuvinteLogado);
+
+            // conta os like q a musica tem no banco pelo id
+            var totalCurtidas = await _context.Favorito.CountAsync(f =>
+                    f.IdMusica == id);
+
+            // aqui ele ve quantas estatisticas tem na musica atraves do usaurio ai sim ele consegue exibir la na tela quantas avaliacoes tem, nao ta mt logico mas foi o jeito q eu consegui fazer apaarecer a bomba da quantidade de avaliacao na tela
+            var estatistica = await _context.Estatistica.FirstOrDefaultAsync(e => e.IdUsuario == idOuvinteLogado);
 
             // isso serve exibir a musica e suas informacoes
             var vm = new ExibirMusicaViewModel
             {
                 Musica = musica,
-                IdMusica = musica.IdMusica
+                IdMusica = musica.IdMusica,
+                // Verifica se o usuário já curtiu.
+                UsuarioCurtiu = curtido,
+
+                // Conta quantas curtidas a música possui.
+                TotalCurtidas = totalCurtidas,
+                Estatistica = estatistica
+
             };
 
             return View(vm);
@@ -177,10 +208,10 @@ namespace MusicHub_MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Avaliar(ExibirMusicaViewModel model)
         {
-            var idOuvinteLogado = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var idUsuarioLogado = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
             var ouvinteExiste = await _context.Ouvinte
-                .AnyAsync(o => o.IdOuvinte == idOuvinteLogado);
+                .AnyAsync(o => o.IdOuvinte == idUsuarioLogado);
 
             if (!ouvinteExiste)
             {
@@ -190,10 +221,12 @@ namespace MusicHub_MVC.Controllers
             // Verifica se os dados enviados são válidos.
             if (!ModelState.IsValid)
             {
+                // carrega a musica de fundo
                 model.Musica = await BuscarMusicaCompleta(model.IdMusica);
 
-                if (model.Musica == null)
-                    return NotFound();
+                if (model.Musica == null) return NotFound();
+
+                model.Estatistica = await _context.Estatistica.FirstOrDefaultAsync(e => e.IdUsuario == idUsuarioLogado);
 
                 ViewBag.AbrirModal = true;
 
@@ -204,8 +237,9 @@ namespace MusicHub_MVC.Controllers
             var avaliacaoExiste = await _context.Avaliacao
                 .FirstOrDefaultAsync(a =>
                     a.IdMusica == model.IdMusica &&
-                    a.IdOuvinte == idOuvinteLogado);
+                    a.IdOuvinte == idUsuarioLogado);
 
+            // dps de procurar ali em cima se existir avaliacao ele so modifica oq ja tem pelo oq foi inserido na vm, caso n tenha ele cria do zero e ja seta no banco
             if (avaliacaoExiste != null)
             {
                 // Atualiza a avaliação existente.
@@ -218,10 +252,26 @@ namespace MusicHub_MVC.Controllers
                 var novaAvaliacao = new Avaliacao
                 {
                     IdMusica = model.IdMusica,
-                    IdOuvinte = idOuvinteLogado,
+                    IdOuvinte = idUsuarioLogado,
                     Nota = model.Nota,
                     Comentario = model.Comentario
                 };
+
+                var estatistica = await _context.Estatistica.FirstOrDefaultAsync(e => e.IdUsuario == idUsuarioLogado);
+                if (estatistica is null)
+                {
+                    // Cria uma estatística caso ainda não exista.
+                    estatistica = new Estatistica
+                    {
+                        IdUsuario = idUsuarioLogado,
+                        TotalAvaliacoes = 0,
+                        TotalReproducoes = 0
+                    };
+
+                    _context.Estatistica.Add(estatistica);
+                }
+                // Incrementa a quantidade de avaliações.
+                estatistica.TotalAvaliacoes++;
 
                 _context.Avaliacao.Add(novaAvaliacao);
             }
@@ -233,7 +283,39 @@ namespace MusicHub_MVC.Controllers
             return RedirectToAction("Exibir", new { id = model.IdMusica });
         }
 
+        // ! teste
+        [HttpPost]
+        public async Task<IActionResult> Curtir(int id)
+        {
+            var idOuvinteLogado = int.Parse(
+                User.FindFirstValue(ClaimTypes.NameIdentifier)!
+            );
 
+            var favoritoExiste = await _context.Favorito
+                .FirstOrDefaultAsync(f =>
+                    f.IdMusica == id &&
+                    f.IdOuvinte == idOuvinteLogado);
+
+            if (favoritoExiste != null)
+            {
+                _context.Favorito.Remove(favoritoExiste);
+            }
+            else
+            {
+                var novoFavorito = new Favorito
+                {
+                    IdMusica = id,
+                    IdOuvinte = idOuvinteLogado,
+                    DataFavorito = DateTime.Now
+                };
+
+                _context.Favorito.Add(novoFavorito);
+            }
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Exibir", new { id });
+        }
 
 
         // criei essa funcao para nao ter q ficar toda hora buscando a musica completa 

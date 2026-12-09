@@ -32,10 +32,6 @@
    SELEÇÃO DA FOTO
 ========================= */
 
-/* =========================
-   SELEÇÃO DA FOTO
-========================= */
-
 .area-foto {
     width: 270px;
     max-width: 100%;
@@ -59,10 +55,9 @@
     position: relative;
     overflow: hidden;
 
-    background-color: #D9D9D9;
-    color: #000;
+    color: var(--cor-texto);
 
-    border: 2px dashed #87BBA2;
+    border: 2px dashed var(--cor-botao);
     border-radius: 15px;
 
     display: flex;
@@ -74,7 +69,8 @@
 }
 
 .seletor-foto:hover {
-    background-color: #c9c9c9;
+    transform: translateY(-2px);
+    filter: brightness(0.9);
 }
 
 .conteudo-seletor-foto {
@@ -214,18 +210,23 @@
 
 .btn-cancelar {
     background-color: var(--laranja-destaque);
-    color: #fff;
+    color: var(--cor-texto);
 }
 
 .btn-criar {
     background-color: var(--cor-botao);
-    color: #fff;
+    color: var(--cor-texto);
 }
 
 .btn-cancelar:hover,
 .btn-criar:hover {
     transform: translateY(-2px);
     filter: brightness(0.9);
+}
+
+.mensagem-erro {
+    color: var(--laranja-destaque);
+    font-size: 1em;
 }
 
 

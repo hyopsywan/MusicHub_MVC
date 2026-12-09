@@ -12,16 +12,15 @@
     <link rel="stylesheet" href="~/css/avaliacao-musicas.css">
 }
 
-    @if (TempData["MensagemSucesso"] != null)
-    {
-        <div class="mensagem-sucesso">
-            @TempData["MensagemSucesso"]
-        </div>
+@if (TempData["MensagemSucesso"] != null)
+{
+    <div class="mensagem-sucesso">
+        @TempData["MensagemSucesso"]
+    </div>
 
-        <span class="barra-progresso"></span>
-    }
+}
 
-<partial name="_LayoutLogado"/>
+<partial name="_LayoutLogado" />
 
 <main class="conteudo">
 
@@ -29,8 +28,9 @@
     <section class="coluna-esquerda">
         <img class="card-album" src="@Url.Content(Model.Musica?.IdAlbumNavigation?.CapaAlbum)" alt="Foto do album">
         <div class="estatisticas">
-            <span> <img src="../../imgs/musicas/favorite2.png" alt=""> 547.8M</span>
-            <span> <img src="../../imgs/musicas/views.png" alt=""> 3.5B</span>
+            <span> <img src="../../imgs/musicas/favorite2.png" alt="">@(Model.TotalCurtidas)</span>
+             @* TODO: ARRUMAR PRA TENTAR FAZER CONTABILIZAR ESSA REPRODUCAO SER A QUANTIDADE DE VEZES Q A PAGINA FOI ACESSADA, UM USUARIO SO PODE CONTABILZIAR UMA VEZ, SE O ID DELE JA FOI CONTABILIZADO ELE NAO PODE SER DNV, POREM ELE PODE VER A PAGINA NORMALMENTE ISSO SO CONTA PRA ESTATISTICA *@
+            <span><img src="../../imgs/musicas/views.png" alt=""> @(Model.Estatistica?.TotalReproducoes ?? 0) </span>
         </div>
 
         <div class="card-apps">
@@ -81,17 +81,26 @@
         </div>
         <p>@Model.Musica?.Descricao</p>
         <div class="btn-acoes">
-            <button class="btn-curtir">
-                <i class="fa-regular fa-heart"></i>
-                <span>Curtir</span>
-                <i class="fa-solid fa-angle-down"></i>
-            </button>
+            <form asp-controller="Musicas" asp-action="Curtir" method="post">
+
+                <input type="hidden" name="id" value="@Model.IdMusica" />
+
+                <button type="submit" class="btn-curtir">
+                    <i class="@(Model.UsuarioCurtiu ? "fa-solid" : "fa-regular") fa-heart"></i>
+
+                    <span>@(Model.UsuarioCurtiu ? "Curtido" : "Curtir")</span>
+
+                    <i class="fa-solid fa-angle-down"></i>
+                </button>
+
+            </form>
 
             <button class="btn-avaliar">
                 <i class="fa-regular fa-star"></i>
                 <span>Avaliar</span>
             </button>
-            <p>150.2M avaliações</p>
+            <p>@Model.Musica?.Avaliacao.Count() Avaliações</p>
+            @* <p>150M avaliacoes</p> *@
         </div>
 
         <span id="linha"></span>
@@ -123,16 +132,35 @@
                             <p>@item.Comentario</p>
                         </div>
                     </div>
-
                     <span class="linha-comentario"></span>
+
                 }
             }
             else
             {
-                <p>Nenhuma avaliação ainda. Seja o primeiro a avaliar!</p>
+                <p id="mensagem-vazia" style="display: none;">Nenhuma avaliação ainda. Seja o primeiro a avaliar!</p>
             }
 
-            <button class="mais-comentarios">Mais comentários</button>
+            <!-- PAGINAÇÃO -->
+            <div class="paginacao">
+
+                <p id="informacao-paginacao"></p>
+
+                <div class="controles-paginacao">
+
+                    <button type="button" id="pagina-anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <span id="pagina-atual">1</span>
+
+                    <button type="button" id="proxima-pagina">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
         </div>
     </section>
 </main>
