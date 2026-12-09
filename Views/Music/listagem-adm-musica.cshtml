@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Listagem de Livros";
+    ViewData["BodyClass"] = "pagina-listagem";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/listagem-adm.css">
+}
+
+<partial name="__"/>
+
+<main class="conteudo-lista">
+
+    <section class="cabecalho-pg">
+        <h1>Listar Música</h1>
+        <p>Gerencie e acompanhe as músicas cadastradas</p>
+    </section>
+
+    <section class="listagem">
+
+        <div class="cabecalho-ls">
+            <h2>Título</h2>
+            <h2>Artista</h2>
+            <h2>Álbum</h2>
+            <h2>Gênero</h2>
+        </div>
+
+        <div class="lista-music">
+            
+            <article class="music">
+
+                <p class="titulo-music"></p>
+                <p class="artista-music"></p>
+            </article>
+        </div>
+
+        <div class="rodape-ls">
+
+            <p class="quantidade-music">Mostrando 1 de 1 músicas</p>
+
+            <div class="paginacao">
+
+                <button class="botao-pg" id="pg-anterior">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <span class="pagina-atual">1</span>
+
+                <button class="botao-pagina" id="proxima-pg">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+</main>
