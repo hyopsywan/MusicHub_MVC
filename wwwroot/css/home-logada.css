@@ -1,0 +1,185 @@
+/* Banner superior */
+/* Faixa superior com transição suave */
+.banner-albuns {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background-color: #12121a;
+}
+
+.banner-albuns img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.banner-albuns img.ativo {
+    opacity: 1;
+}
+
+/* Container principal da área logada */
+.container-logada {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 45px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.secao-logada h2 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--cor-texto);
+    margin-bottom: 20px;
+}
+
+/* Grelha de 4 colunas (Playlists e Amigos) */
+.grade-4-colunas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.card-playlist,
+.card-quadrado,
+.card-genero-wide,
+.card-artista {
+    text-decoration: none;
+    color: var(--cor-texto);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.card-playlist:hover,
+.card-quadrado:hover,
+.card-genero-wide:hover,
+.card-artista:hover {
+    transform: translateY(-4px);
+}
+
+/* Capas das Playlists */
+.card-playlist img {
+    width: 100%;
+    aspect-ratio: 250 / 290;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+}
+
+.titulo-card {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--cor-texto);
+}
+
+/* Grelha de 3 colunas horizontais (Géneros) */
+.grade-3-colunas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card-genero-wide img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Cards quadrados (Seus amigos estão ouvindo) */
+.card-quadrado img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+/* Secção Siga seus artistas favoritos */
+.grade-artistas {
+    display: grid;
+    grid-template-columns: 180px repeat(3, 1fr);
+    align-items: center;
+    gap: 28px;
+}
+
+.usuario-destaque {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.usuario-destaque img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--laranja-destaque, #ff7a59);
+}
+
+.card-artista img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.nome-artista {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--cor-texto);
+}
+
+/* Botão MAIS ARTISTAS alinhado à direita */
+.acao-mais-artistas {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+}
+
+.btn-mais-artistas {
+    background-color: var(--cor-botao, #87b89c);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    padding: 16px 42px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.btn-mais-artistas:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .banner-albuns {
+        height: 160px;
+    }
+
+    .grade-4-colunas,
+    .grade-artistas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grade-3-colunas {
+        grid-template-columns: 1fr;
+    }
+}

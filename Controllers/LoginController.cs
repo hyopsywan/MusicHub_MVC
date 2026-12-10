@@ -43,7 +43,7 @@ public class LoginController(AppDbContext context, IPasswordHasher<Usuario> hash
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
 
         if (Url.IsLocalUrl(returnUrl)) return LocalRedirect(returnUrl!);
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("HomeLogada", "Home");
     }
 
     private bool SenhaValida(Usuario usuario, string senha)

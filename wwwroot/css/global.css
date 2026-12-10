@@ -146,3 +146,95 @@ a {
     font-size: 1.5em;
     cursor: pointer;
 }
+
+
+/* FOOTER GLOBAL */
+
+.rodape {
+    background-color: var(--cor-fundo);
+    padding: 45px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.rodape-esquerda,
+.rodape-direita {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rodape-direita {
+    align-items: flex-end;
+}
+
+.redes-sociais,
+.plataformas-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Hover */
+.redes-sociais a,
+.plataformas-icons a {
+    color: var(--laranja-destaque);
+    transition: opacity 0.2s ease;
+}
+
+/* Tamanho ícone */
+.redes-sociais i,
+.plataformas-icons i {
+    font-size: 2rem;
+}
+
+.redes-sociais a:hover,
+.plataformas-icons a:hover {
+    opacity: 0.8;
+}
+
+.copyright {
+    font-size: 0.85rem;
+    color: var(--cor-texto);
+    opacity: 0.85;
+}
+
+.rodape-logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.rodape-logo img {
+    width: 145px;
+    height: auto;
+    display: block;
+}
+
+.rodape-logo span {
+    color: var(--laranja-destaque);
+}
+
+.rodape-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+}
+
+.rodape-links a:hover {
+    color: var(--laranja-destaque);
+}
+
+@media (max-width: 768px) {
+    .rodape {
+        padding: 40px 24px;
+    }
+
+    .rodape-direita {
+        align-items: flex-start;
+    }
+}

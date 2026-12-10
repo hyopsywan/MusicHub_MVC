@@ -1,0 +1,127 @@
+@{
+    Layout = "_LayoutLogado";
+    ViewData["Title"] = "Início";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home-logada.css" asp-append-version="true" />
+}
+
+<!-- Faixa superior com 4 capas de álbuns -->
+<section class="banner-albuns" id="banner-rotativo">
+    <img src="~/imgs/home/header.png" alt="Banner 1" class="ativo" />
+    <img src="~/imgs/home/header2.png" alt="Banner 2" />
+    <img src="~/imgs/home/header3.png" alt="Banner 3" />
+</section>
+
+<div class="container-logada">
+
+    <!-- Playlists favoritas -->
+        <section class="secao-logada">
+            <h2>Suas Playlists favoritas</h2>
+
+            <div class="grade-4-colunas">
+                <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
+                    <img src="~/imgs/home/playlist1.png" alt="Old K-pop" />
+                </a>
+
+                <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
+                    <img src="~/imgs/home/playlist2.png" alt="Na estrada" />
+                </a>
+
+                <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
+                    <img src="~/imgs/home/playlist3.png" alt="Hey Jude" />
+                </a>
+
+                <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
+                    <img src="~/imgs/home/playlist4.png" alt="Be Humble" />
+                </a>
+            </div>
+        </section>
+
+        <!-- Descubra músicas por gênero -->
+        <section class="secao-logada">
+            <h2>Descubra músicas por gênero</h2>
+
+            <div class="grade-3-colunas">
+                <a asp-controller="Busca" asp-action="Index" asp-route-genero="Black Death Metal"
+                   class="card-genero-wide">
+                    <img src="~/imgs/home/descubra1.png" alt="Black Death Metal" />
+                    <span class="titulo-card">Black Death Metal</span>
+                </a>
+
+                <a asp-controller="Busca" asp-action="Index" asp-route-genero="Synthwave" class="card-genero-wide">
+                    <img src="~/imgs/home/descubra2.png" alt="Synthwave" />
+                    <span class="titulo-card">Synthwave</span>
+                </a>
+
+                <a asp-controller="Busca" asp-action="Index" asp-route-genero="Folk" class="card-genero-wide">
+                    <img src="~/imgs/home/descubra3.png" alt="Folk" />
+                    <span class="titulo-card">Folk</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Seus amigos estão ouvindo -->
+        <section class="secao-logada">
+            <h2>Seus amigos estão ouvindo</h2>
+
+            <div class="grade-4-colunas">
+                <a href="#" class="card-quadrado">
+                    <img src="~/imgs/home/amigos1.png" alt="Amigo 1" />
+                </a>
+                <a href="#" class="card-quadrado">
+                    <img src="~/imgs/home/amigos2.png" alt="Amigo 2" />
+                </a>
+                <a href="#" class="card-quadrado">
+                    <img src="~/imgs/home/amigos3.png" alt="Amigo 3" />
+                </a>
+                <a href="#" class="card-quadrado">
+                    <img src="~/imgs/home/amigos4.png" alt="Amigo 4" />
+                </a>
+            </div>
+        </section>
+
+        <!-- Secção 4: Siga seus artistas favoritos -->
+        <section class="secao-logada">
+            <h2>Siga seus artistas favoritos</h2>
+
+            <div class="grade-artistas">
+                <!-- Avatar circular do utilizador à esquerda -->
+                <div class="usuario-destaque">
+                    <img src="~/imgs/global/login2.png" alt="Imagem do usuário" />
+                </div>
+
+                <a href="#" class="card-artista">
+                    <img src="~/imgs/home/artistas1.png" alt="Bob Dylan" />
+                    <span class="nome-artista">BOB DYLAN</span>
+                </a>
+
+                <a href="#" class="card-artista">
+                    <img src="~/imgs/home/artistas2.png" alt="Behemoth" />
+                    <span class="nome-artista">BEHEMOTH</span>
+                </a>
+
+                <a href="#" class="card-artista">
+                    <img src="~/imgs/home/artistas3.png" alt="New Order" />
+                    <span class="nome-artista">NEW ORDER</span>
+                </a>
+            </div>
+
+            <div class="acao-mais-artistas">
+                <a asp-controller="Busca" asp-action="Artistas" class="btn-mais-artistas">MAIS ARTISTAS</a>
+            </div>
+        </section>
+
+    </div>
+
+@* Footer *@
+    <partial name="_Footer" />
+
+
+
+
+@* Scripts específicos da página home logada *@
+    @section Scripts {
+    <script src="~/js/home-logada.js" asp-append-version="true"></script>
+                    }
