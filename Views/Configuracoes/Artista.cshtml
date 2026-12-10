@@ -47,20 +47,6 @@
                 <span asp-validation-for="NomeArtista" class="erro-campo"></span>
             </div>
 
-            @*
-              Gêneros: o banco ainda não tem coluna para esse dado (Categoria só se liga a Musica).
-              Quando existir, adicione a propriedade no ConfigArtistaViewModel, salve no controller
-              e reative o bloco abaixo.
-
-            <div class="campo">
-                <label for="generos">Gêneros</label>
-                <div class="caixa-input">
-                    <input type="text" id="generos" name="generos" placeholder="Ex: Pop Rock">
-                    <label for="generos" class="botao-editar" title="Editar gêneros"><i class="fa-solid fa-pencil"></i></label>
-                </div>
-            </div>
-            *@
-
             <div class="campo">
                 <label asp-for="Localizacao"></label>
                 <div class="caixa-input">
@@ -146,3 +132,7 @@
 </div>
 
 <partial name="_Footer" />
+
+@section Scripts {
+    <script src="~/js/exibicao-foto-usuario.js"></script>
+}

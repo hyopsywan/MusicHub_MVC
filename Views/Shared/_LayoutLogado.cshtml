@@ -5,6 +5,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,6 +17,7 @@
 
     @await RenderSectionAsync("Styles", required: false)
 </head>
+
 <body>
 
     <header class="cabecalho">
@@ -27,20 +29,21 @@
             <span class="divisor"></span>
 
             <nav class="navegacao">
-                <a asp-controller="Home" asp-action="HomeLogada" 
+                <a asp-controller="Home" asp-action="HomeLogada"
                    class="@(currentController == "Home" ? "ativo" : "")">HOME</a>
 
-                <a asp-controller="Playlists" asp-action="Index" 
+                <a asp-controller="Playlists" asp-action="Index"
                    class="@(currentController == "Playlists" ? "ativo" : "")">PLAYLISTS</a>
             </nav>
         </div>
 
         <div class="cabecalho-direita">
             <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca">
-                <input type="search" name="q" class="busca-input" id="busca-input" 
-                       placeholder="O que você quer ouvir?" aria-label="Buscar músicas">
+                <input type="search" name="q" class="busca-input" id="busca-input" placeholder="O que você quer ouvir?"
+                       aria-label="Buscar músicas">
 
-                <button type="button" class="botao-busca" id="botao-busca" aria-label="Abrir busca" aria-expanded="false">
+                <button type="button" class="botao-busca" id="botao-busca" aria-label="Abrir busca"
+                        aria-expanded="false">
                     <img src="~/imgs/conta/PESQUISA.png" alt="Ícone de busca">
                 </button>
             </form>
@@ -54,10 +57,10 @@
                 </button>
 
                 <div class="menu-perfil" id="menu-perfil" hidden>
-                    <a asp-controller="Conta" asp-action="Perfil" class="item-menu item-claro">
+                    <a asp-controller="Perfil" asp-action="Index" class="item-menu item-claro">
                         Meu perfil <i class="fa-solid fa-chevron-right"></i>
                     </a>
-                    <a asp-controller="Conta" asp-action="Configuracoes" class="item-menu item-claro">
+                    <a asp-controller="Configuracoes" asp-action="Conta" class="item-menu item-claro">
                         Configurações <i class="fa-solid fa-chevron-right"></i>
                     </a>
                     <form asp-controller="Login" asp-action="Logout" method="post">
@@ -81,4 +84,5 @@
     <script src="~/js/cabecalho.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
+
 </html>

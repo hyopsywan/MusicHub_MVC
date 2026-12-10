@@ -248,7 +248,8 @@ public class ConfiguracoesController(AppDbContext context, IWebHostEnvironment e
         {
             new Claim(ClaimTypes.NameIdentifier, u.IdUsuario.ToString()),
             new Claim(ClaimTypes.Name, u.NomeUsuario),
-            new Claim(ClaimTypes.Email, u.Email)
+            new Claim(ClaimTypes.Email, u.Email),
+            new("FotoPerfil", u.CaminhoFotoPerfil ?? "")
         };
         var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));

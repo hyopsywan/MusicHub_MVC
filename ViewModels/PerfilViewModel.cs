@@ -5,6 +5,8 @@ public class PerfilViewModel
     public int IdUsuario { get; set; }
     public string NomeUsuario { get; set; } = string.Empty;
     public string? NomeCivil { get; set; }
+    public string? Localizacao { get; set; }
+    public string? Pronomes { get; set; }
     public string? Foto { get; set; }
     public string? Banner { get; set; }
 
