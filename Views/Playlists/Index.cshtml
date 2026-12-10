@@ -1,4 +1,7 @@
+@model MusicHub_MVC.ViewModels.PlaylistsIndexViewModel
+
 @{
+    Layout = "_LayoutLogado";
     ViewData["Title"] = "Minhas Playlists";
 }
 
@@ -6,205 +9,264 @@
     <link rel="stylesheet" href="~/css/playlists.css" asp-append-version="true" />
 }
 
-<section class="conteudo-playlists">
-    <h1>Suas Playlists</h1>
-    <!-- Conteúdo exclusivo da página de playlists -->
-</section>
+<div class="conteudo-principal">
 
-<!DOCTYPE html>
-<html lang="pt-BR">
+    @if (TempData["Sucesso"] is string mensagemSucesso)
+    {
+        <div class="alerta-playlist alerta-sucesso" role="status">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span>@mensagemSucesso</span>
+        </div>
+    }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Playlists - MusicHub</title>
+    @if (TempData["Erro"] is string mensagemErro)
+    {
+        <div class="alerta-playlist alerta-erro" role="alert">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+            <span>@mensagemErro</span>
+        </div>
+    }
 
-    <link rel="stylesheet" href="~/css/playlists.css">
-    <link rel="stylesheet" href="/styles/global.css">
-</head>
-<body>
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="conteudo-principal">
+    <!-- SUAS PLAYLISTS -->
+    <section class="secao-playlists" aria-labelledby="titulo-suas-playlists">
+        <div class="cabecalho-secao">
+            <h2 class="titulo-secao" id="titulo-suas-playlists">Suas Playlists</h2>
 
-        <!-- SUAS PLAYLISTS -->
-        <section class="secao-playlists">
-            <div class="cabecalho-secao">
-                <h2 class="titulo-secao">Suas Playlists</h2>
+            <button type="button" class="botao-criar" id="btn-abrir-modal-criar">
+                CRIAR PLAYLIST <span class="icone-mais">+</span>
+            </button>
+        </div>
 
-                <button class="botao-criar">
-                    CRIAR PLAYLIST <span class="icone-mais">+</span>
-                </button>
-            </div>
-
+        @if (Model.SuasPlaylists.Any())
+        {
             <div class="carrossel-wrapper">
-                <button class="btn-carrossel btn-prev" aria-label="Anterior">❮</button>
+                <button type="button" class="btn-carrossel btn-prev" aria-label="Anterior">❮</button>
 
                 <div class="carrossel-playlists">
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist1.png" alt="Capa Seu Jorge">
-                        <p class="nome-playlist">Seu Jorge</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist2.png" alt="Capa Charlie Brown Jr.">
-                        <p class="nome-playlist">New Metal</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist3.png" alt="Capa Gangsta Rap">
-                        <p class="nome-playlist">Gangsta Rap</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist4.png" alt="Capa Best of Taylor Swift">
-                        <p class="nome-playlist">Best of Taylor Swift</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist5.png" alt="Capa Punk Classics">
-                        <p class="nome-playlist">Punk Classics</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist6.png" alt="Capa Classic Rock">
-                        <p class="nome-playlist">Classic Rock</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist7.png" alt="Capa Best of Oasis">
-                        <p class="nome-playlist">Best of Oasis</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist8.png" alt="Capa Charlie Brown Jr.">
-                        <p class="nome-playlist">Charlie Brown Jr.</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist4.png" alt="Capa Best of Taylor Swift">
-                        <p class="nome-playlist">Best of Taylor Swift</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist10.png" alt="Capa Lost in the city">
-                        <p class="nome-playlist">Lost in the city</p>
-                    </div>
+                    @foreach (var playlist in Model.SuasPlaylists)
+                    {
+                        <article class="card-playlist card-sua-playlist"
+                                 data-playlist-id="@playlist.IdPlaylist"
+                                 data-playlist-nome="@playlist.NomePlaylist">
+                            <div class="card-playlist-capa-wrapper">
+                                <img src="@Url.Content(playlist.CapaPlaylist)" alt="Capa @playlist.NomePlaylist" />
+                                <button type="button"
+                                        class="btn-card-adicionar-faixa"
+                                        data-playlist-id="@playlist.IdPlaylist"
+                                        data-playlist-nome="@playlist.NomePlaylist"
+                                        title="Adicionar faixas em @playlist.NomePlaylist"
+                                        aria-label="Adicionar faixas em @playlist.NomePlaylist">
+                                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                                    <span>Adicionar faixas</span>
+                                </button>
+                            </div>
+                            <p class="nome-playlist">@playlist.NomePlaylist</p>
+                        </article>
+                    }
                 </div>
 
-                <button class="btn-carrossel btn-next" aria-label="Próximo">❯</button>
+                <button type="button" class="btn-carrossel btn-next" aria-label="Próximo">❯</button>
             </div>
-        </section>
-
-        <!-- PLAYLISTS RECENTES -->
-        <section class="secao-playlists">
-            <div class="cabecalho-secao">
-                <h2 class="titulo-secao">Playlists Recentes</h2>
+        }
+        else
+        {
+            <div class="estado-vazio-playlists">
+                <i class="fa-solid fa-music" aria-hidden="true"></i>
+                <p>Você ainda não criou nenhuma playlist. Clique em <strong>CRIAR PLAYLIST +</strong> para começar!</p>
             </div>
+        }
+    </section>
 
+    <!-- PLAYLISTS RECENTES -->
+    <section class="secao-playlists" aria-labelledby="titulo-playlists-recentes">
+        <div class="cabecalho-secao">
+            <h2 class="titulo-secao" id="titulo-playlists-recentes">Playlists Recentes</h2>
+        </div>
+
+        @if (Model.PlaylistsRecentes.Any())
+        {
             <div class="carrossel-wrapper">
-                <button class="btn-carrossel btn-prev" aria-label="Anterior">❮</button>
-
-                <div class="carrossel-playlists"> 
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist4.png" alt="Capa Best of Taylor Swift">
-                        <p class="nome-playlist">Best of Taylor Swift</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist6.png" alt="Capa Classic Rock">
-                        <p class="nome-playlist">Classic Rock</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist8.png" alt="Capa Charlie Brown Jr.">
-                        <p class="nome-playlist">Charlie Brown Jr.</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist4.png" alt="Capa Best of Taylor Swift">
-                        <p class="nome-playlist">Best of Taylor Swift</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist7.png" alt="Capa Best of Oasis">
-                        <p class="nome-playlist">Best of Oasis</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist10.png" alt="Capa Lost in the city">
-                        <p class="nome-playlist">Lost in the city</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist1.png" alt="Capa Seu Jorge">
-                        <p class="nome-playlist">Seu Jorge</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist2.png" alt="Capa Charlie Brown Jr.">
-                        <p class="nome-playlist">New Metal</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist3.png" alt="Capa Gangsta Rap">
-                        <p class="nome-playlist">Gangsta Rap</p>
-                    </div>
-                   
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist5.png" alt="Capa Punk Classics">
-                        <p class="nome-playlist">Punk Classics</p>
-                    </div>
-                </div>
-
-                <button class="btn-carrossel btn-next" aria-label="Próximo">❯</button>
-            </div>
-        </section>
-
-        <!-- PLAYLISTS MAIS OUVIDAS -->
-        <section class="secao-playlists">
-            <div class="cabecalho-secao">
-                <h2 class="titulo-secao">Playlists Mais Ouvidas</h2>
-            </div>
-
-            <div class="carrossel-wrapper">
-                <button class="btn-carrossel btn-prev" aria-label="Anterior">❮</button>
+                <button type="button" class="btn-carrossel btn-prev" aria-label="Anterior">❮</button>
 
                 <div class="carrossel-playlists">
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist6.png" alt="Capa Classic Rock">
-                        <p class="nome-playlist">Classic Rock</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist7.png" alt="Capa Best of Oasis">
-                        <p class="nome-playlist">Best of Oasis</p>
-                    </div>
-                     <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist4.png" alt="Capa Best of Taylor Swift">
-                        <p class="nome-playlist">Best of Taylor Swift</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist8.png" alt="Capa Charlie Brown Jr.">
-                        <p class="nome-playlist">Charlie Brown Jr.</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist1.png" alt="Capa Bob Marley">
-                        <p class="nome-playlist">Seu Jorge</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist10.png" alt="Capa Lost in the city">
-                        <p class="nome-playlist">Lost in the city</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist2.png" alt="Capa New Metal">
-                        <p class="nome-playlist">New Metal</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist3.png" alt="Capa Gangsta Rap">
-                        <p class="nome-playlist">Gangsta Rap</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist4.png" alt="Capa Best of Taylor Swift">
-                        <p class="nome-playlist">Best of Taylor Swift</p>
-                    </div>
-                    <div class="card-playlist">
-                        <img src="/imgs/playlist/playlist5.png" alt="Capa Punk Classics">
-                        <p class="nome-playlist">Punk Classics</p>
-                    </div>
+                    @foreach (var playlist in Model.PlaylistsRecentes)
+                    {
+                        <article class="card-playlist" data-playlist-id="@playlist.IdPlaylist">
+                            <div class="card-playlist-capa-wrapper">
+                                <img src="@Url.Content(playlist.CapaPlaylist)" alt="Capa @playlist.NomePlaylist" />
+                            </div>
+                            <p class="nome-playlist">@playlist.NomePlaylist</p>
+                        </article>
+                    }
                 </div>
 
-                <button class="btn-carrossel btn-next" aria-label="Próximo">❯</button>
+                <button type="button" class="btn-carrossel btn-next" aria-label="Próximo">❯</button>
             </div>
-        </section>
+        }
+        else
+        {
+            <div class="estado-vazio-playlists">
+                <p>Nenhuma playlist recente disponível no momento.</p>
+            </div>
+        }
+    </section>
 
-    </main>
+    <!-- PLAYLISTS MAIS OUVIDAS -->
+    <section class="secao-playlists" aria-labelledby="titulo-playlists-mais-ouvidas">
+        <div class="cabecalho-secao">
+            <h2 class="titulo-secao" id="titulo-playlists-mais-ouvidas">Playlists Mais Ouvidas</h2>
+        </div>
 
-    <!-- FOOTER -->
+        @if (Model.PlaylistsMaisOuvidas.Any())
+        {
+            <div class="carrossel-wrapper">
+                <button type="button" class="btn-carrossel btn-prev" aria-label="Anterior">❮</button>
 
-    <partial name="_Footer" />
+                <div class="carrossel-playlists">
+                    @foreach (var playlist in Model.PlaylistsMaisOuvidas)
+                    {
+                        <article class="card-playlist" data-playlist-id="@playlist.IdPlaylist">
+                            <div class="card-playlist-capa-wrapper">
+                                <img src="@Url.Content(playlist.CapaPlaylist)" alt="Capa @playlist.NomePlaylist" />
+                            </div>
+                            <p class="nome-playlist">@playlist.NomePlaylist</p>
+                        </article>
+                    }
+                </div>
 
-    <script src="~/js/playlists.js"></script>
-</body>
-</html>
+                <button type="button" class="btn-carrossel btn-next" aria-label="Próximo">❯</button>
+            </div>
+        }
+        else
+        {
+            <div class="estado-vazio-playlists">
+                <p>Nenhuma playlist em destaque no momento.</p>
+            </div>
+        }
+    </section>
+
+</div>
+
+<!-- MODAL 1: CRIAR PLAYLIST -->
+<div class="modal-overlay" id="modal-criar-playlist" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-criar" hidden>
+    <div class="modal-card modal-criar-card">
+        <div class="modal-cabecalho">
+            <h3 id="titulo-modal-criar">Criar playlist</h3>
+            <button type="button" class="modal-btn-fechar" id="btn-fechar-modal-criar" aria-label="Fechar modal">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <form asp-controller="Playlists" asp-action="Criar" method="post" enctype="multipart/form-data" id="form-criar-playlist" class="form-criar-playlist">
+            @Html.AntiForgeryToken()
+
+            <div class="coluna-capa-modal">
+                <label for="input-capa-playlist" class="campo-foto-playlist" id="preview-capa-playlist">
+                    <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                    <span>Selecione uma foto</span>
+                </label>
+                <input type="file" id="input-capa-playlist" name="Capa" accept=".jpg,.jpeg,.png,.webp" hidden />
+            </div>
+
+            <div class="coluna-campos-modal">
+                <div class="campo-modal">
+                    <label for="input-nome-playlist">Nome da playlist</label>
+                    <input type="text"
+                           id="input-nome-playlist"
+                           name="NomePlaylist"
+                           maxlength="100"
+                           required
+                           placeholder="Ex.: Rock Clássico" />
+                </div>
+
+                <div class="acoes-modal-criar">
+                    <button type="submit" class="btn-modal-primario" id="btn-confirmar-criar-playlist">
+                        Criar
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL 2: ADICIONAR FAIXA -->
+<div class="modal-overlay"
+     id="modal-adicionar-faixa"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="titulo-modal-faixa"
+     data-auto-open-playlist-id="@TempData["PlaylistRecemCriadaId"]"
+     data-auto-open-playlist-nome="@TempData["PlaylistRecemCriadaNome"]"
+     hidden>
+    <div class="modal-card modal-faixa-card">
+        <form id="form-antiforgery-faixa" hidden>
+            @Html.AntiForgeryToken()
+        </form>
+
+        <div class="modal-cabecalho">
+            <div>
+                <h3 id="titulo-modal-faixa">Adicionar Faixa</h3>
+                <p class="modal-subtitulo-playlist">
+                    Playlist: <strong id="modal-faixa-playlist-nome">Selecionada</strong>
+                </p>
+            </div>
+            <button type="button" class="modal-btn-fechar" id="btn-fechar-modal-faixa" aria-label="Fechar modal">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="modal-busca-wrapper">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search"
+                   id="input-busca-faixa"
+                   placeholder="Buscar música ou artista..."
+                   aria-label="Buscar música ou artista"
+                   autocomplete="off" />
+        </div>
+
+        <p class="titulo-lista-faixas">Recentes</p>
+
+        <div class="lista-faixas-modal" id="lista-faixas-modal">
+            @foreach (var musica in Model.MusicasDisponiveis)
+            {
+                <div class="item-faixa" data-musica-id="@musica.IdMusica">
+                    <img src="@Url.Content(musica.CapaUrl)" alt="Capa @musica.NomeMusica" class="capa-faixa" />
+
+                    <div class="info-faixa">
+                        <span class="nome-faixa">@musica.NomeMusica</span>
+                        <span class="artista-faixa">@musica.NomeArtista</span>
+                    </div>
+
+                    <div class="acoes-faixa">
+                        <button type="button"
+                                class="btn-adicionar-faixa @(musica.JaAdicionada ? "adicionada" : "")"
+                                data-musica-id="@musica.IdMusica"
+                                @(musica.JaAdicionada ? "disabled" : "")>
+                            <i class="fa-solid @(musica.JaAdicionada ? "fa-check" : "fa-plus")" aria-hidden="true"></i>
+                            <span>@(musica.JaAdicionada ? "Adicionada" : "Adicionar")</span>
+                        </button>
+                        <span class="duracao-faixa">@musica.DuracaoFormatada</span>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="estado-vazio-faixas" id="estado-vazio-faixas" hidden>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <p><strong>Busque por suas músicas</strong></p>
+            <span>Adicione faixas por pesquisa em sua playlist.</span>
+        </div>
+
+        <div class="modal-rodape">
+            <button type="button" class="btn-concluir-modal" id="btn-concluir-modal-faixa">
+                Concluir
+            </button>
+        </div>
+    </div>
+</div>
+
+<partial name="_Footer" />
+
+@section Scripts {
+    <script src="~/js/playlists.js" asp-append-version="true"></script>
+}
