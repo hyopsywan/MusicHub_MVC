@@ -1,0 +1,32 @@
+@using System.Globalization
+@using MusicHub_MVC.ViewModels
+@model MusicaItemViewModel
+
+<article class="musica">
+    <div class="musica-direita">
+        @if (Model.Posicao is int posicao)
+        {
+            <p>@posicao.ToString("00")</p>
+        }
+        <img class="capa-musica" src="@(Model.Capa ?? "/imgs/global/login2.png")" alt="">
+        <img class="icone-favorito" src="~/imgs/musicas/favorite.png" alt="">
+        <div class="info-musica">
+            <p class="titulo-musica">@Model.Titulo</p>
+            <p class="artista-musica">@Model.Artista</p>
+        </div>
+    </div>
+
+    <div class="musica-esquerda">
+        @if (Model.Reproducoes is long reproducoes)
+        {
+            <p>@reproducoes.ToString("N0", new CultureInfo("pt-BR"))</p>
+        }
+        @if (!string.IsNullOrEmpty(Model.Duracao))
+        {
+            <p class="duracao-musica">@Model.Duracao</p>
+        }
+        <img class="icone-plataforma" src="~/imgs/musicas/yt.png" alt="">
+        <img class="icone-plataforma" src="~/imgs/musicas/spotify2.png" alt="">
+        <img class="icone-plataforma" src="~/imgs/musicas/apple2.png" alt="">
+    </div>
+</article>

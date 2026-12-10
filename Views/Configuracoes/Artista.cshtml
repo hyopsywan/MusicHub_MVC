@@ -1,0 +1,148 @@
+@using MusicHub_MVC.ViewModels
+@model ConfigArtistaViewModel
+@{
+    Layout = "_LayoutLogado";
+    ViewData["Title"] = "Editar perfil do artista";
+
+    string Fundo(string? caminho) => string.IsNullOrWhiteSpace(caminho)
+        ? ""
+        : $"background-image:url('{caminho}');background-size:cover;background-position:center;";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/config-artista.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/config-comum.css" asp-append-version="true" />
+}
+
+<div class="configuracoes">
+
+    <h1 class="titulo-pagina">Editar perfil do artista</h1>
+
+    <partial name="_MensagemSucesso" />
+
+    <form asp-controller="Configuracoes" asp-action="Artista" method="post" enctype="multipart/form-data" class="form-config">
+        <div asp-validation-summary="ModelOnly" class="erro-campo"></div>
+
+        <div class="campos">
+
+            <!-- Banner -->
+            <label for="Banner" class="banner-vazio" title="Escolher foto do artista" style="@Fundo(Model.BannerAtual)">
+                <i class="fa-solid fa-image"></i>
+                <span>Clique em qualquer lugar aqui para escolher um arquivo</span>
+            </label>
+            <input asp-for="Banner" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+            <span asp-validation-for="Banner" class="erro-campo"></span>
+
+            <label for="Banner" class="alterar-foto">
+                <i class="fa-solid fa-pencil"></i>
+                <span>Alterar foto</span>
+            </label>
+
+            <div class="campo">
+                <label asp-for="NomeArtista"></label>
+                <div class="caixa-input">
+                    <input asp-for="NomeArtista" placeholder="Ex: Os Exemplos">
+                    <label asp-for="NomeArtista" class="botao-editar" title="Editar nome do artista"><i class="fa-solid fa-pencil"></i></label>
+                </div>
+                <span asp-validation-for="NomeArtista" class="erro-campo"></span>
+            </div>
+
+            @*
+              Gêneros: o banco ainda não tem coluna para esse dado (Categoria só se liga a Musica).
+              Quando existir, adicione a propriedade no ConfigArtistaViewModel, salve no controller
+              e reative o bloco abaixo.
+
+            <div class="campo">
+                <label for="generos">Gêneros</label>
+                <div class="caixa-input">
+                    <input type="text" id="generos" name="generos" placeholder="Ex: Pop Rock">
+                    <label for="generos" class="botao-editar" title="Editar gêneros"><i class="fa-solid fa-pencil"></i></label>
+                </div>
+            </div>
+            *@
+
+            <div class="campo">
+                <label asp-for="Localizacao"></label>
+                <div class="caixa-input">
+                    <input asp-for="Localizacao" placeholder="Ex: São Paulo, Brasil">
+                    <label asp-for="Localizacao" class="botao-editar" title="Editar localização"><i class="fa-solid fa-pencil"></i></label>
+                </div>
+                <span asp-validation-for="Localizacao" class="erro-campo"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Bio">Bio <span class="dica">Detalhes do artista</span></label>
+                <div class="caixa-input caixa-bio">
+                    <textarea asp-for="Bio" rows="4" placeholder="Ex: Conte um pouco sobre o artista, a banda e o estilo das músicas."></textarea>
+                    <label asp-for="Bio" class="botao-editar" title="Editar bio"><i class="fa-solid fa-pencil"></i></label>
+                </div>
+                <span asp-validation-for="Bio" class="erro-campo"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="EmailComercial">E-mail comercial <span class="dica">E-mail para contato dos fãs</span></label>
+                <div class="caixa-input">
+                    <input asp-for="EmailComercial" type="email" placeholder="Ex: contato@banda.com.br" autocomplete="email">
+                    <label asp-for="EmailComercial" class="botao-editar" title="Editar e-mail comercial"><i class="fa-solid fa-pencil"></i></label>
+                </div>
+                <span asp-validation-for="EmailComercial" class="erro-campo"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Rede1"></label>
+                <div class="caixa-input">
+                    <input asp-for="Rede1" placeholder="Ex: https://instagram.com/suabanda">
+                    <label asp-for="Rede1" class="botao-editar" title="Editar rede social"><i class="fa-solid fa-pencil"></i></label>
+                </div>
+                <span asp-validation-for="Rede1" class="erro-campo"></span>
+
+                <details class="mais-redes" open="@(!string.IsNullOrEmpty(Model.Rede2) || !string.IsNullOrEmpty(Model.Rede3) || !string.IsNullOrEmpty(Model.Rede4) || !string.IsNullOrEmpty(Model.Rede5))">
+                    <summary>
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Adicionar outras redes (até 5)</span>
+                    </summary>
+                    <div class="redes-extras">
+                        <div class="campo">
+                            <label asp-for="Rede2"></label>
+                            <div class="caixa-input">
+                                <input asp-for="Rede2" placeholder="Ex: https://instagram.com/suabanda">
+                                <label asp-for="Rede2" class="botao-editar" title="Editar rede social 2"><i class="fa-solid fa-pencil"></i></label>
+                            </div>
+                            <span asp-validation-for="Rede2" class="erro-campo"></span>
+                        </div>
+                        <div class="campo">
+                            <label asp-for="Rede3"></label>
+                            <div class="caixa-input">
+                                <input asp-for="Rede3" placeholder="Ex: https://instagram.com/suabanda">
+                                <label asp-for="Rede3" class="botao-editar" title="Editar rede social 3"><i class="fa-solid fa-pencil"></i></label>
+                            </div>
+                            <span asp-validation-for="Rede3" class="erro-campo"></span>
+                        </div>
+                        <div class="campo">
+                            <label asp-for="Rede4"></label>
+                            <div class="caixa-input">
+                                <input asp-for="Rede4" placeholder="Ex: https://instagram.com/suabanda">
+                                <label asp-for="Rede4" class="botao-editar" title="Editar rede social 4"><i class="fa-solid fa-pencil"></i></label>
+                            </div>
+                            <span asp-validation-for="Rede4" class="erro-campo"></span>
+                        </div>
+                        <div class="campo">
+                            <label asp-for="Rede5"></label>
+                            <div class="caixa-input">
+                                <input asp-for="Rede5" placeholder="Ex: https://instagram.com/suabanda">
+                                <label asp-for="Rede5" class="botao-editar" title="Editar rede social 5"><i class="fa-solid fa-pencil"></i></label>
+                            </div>
+                            <span asp-validation-for="Rede5" class="erro-campo"></span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <div class="acoes">
+                <button type="submit" class="botao-salvar">Salvar</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<partial name="_Footer" />

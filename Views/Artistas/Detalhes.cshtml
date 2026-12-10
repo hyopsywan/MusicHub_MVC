@@ -1,0 +1,118 @@
+@using MusicHub_MVC.ViewModels
+@model ArtistaPerfilViewModel
+@{
+    Layout = "_LayoutLogado";
+    ViewData["Title"] = Model.Nome;
+
+    // Ícone da rede conforme o domínio do link
+    string IconeRede(string url) => url switch
+    {
+        _ when url.Contains("instagram.com") => "/imgs/global/instagram.png",
+        _ when url.Contains("twitter.com") || url.Contains("//x.com") || url.Contains(".x.com") => "/imgs/global/x.png",
+        _ when url.Contains("facebook.com") || url.Contains("fb.com") => "/imgs/global/fb.png",
+        _ when url.Contains("youtube.com") || url.Contains("youtu.be") => "/imgs/global/youtube.png",
+        _ when url.Contains("spotify.com") => "/imgs/global/spotify.png",
+        _ => ""
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/artistas.css" asp-append-version="true" />
+}
+
+<section class="perfil-user">
+    <div class="banner">
+        <img src="@(Model.Banner ?? "/imgs/global/login2.png")" alt="Banner do perfil">
+    </div>
+
+    <div class="info-perfil">
+        <div class="info-esquerda">
+            <div class="nomes">
+                <h1 class="nome-perfil">@Model.Nome</h1>
+            </div>
+        </div>
+
+        <div class="info-direita">
+            <article class="status"><h5>Seguidores</h5><h4>@Model.Seguidores.ToString("N0")</h4></article>
+            <article class="status"><h5>Ouvintes mensais</h5><h4>@Model.OuvintesMensais.ToString("N0")</h4></article>
+            <article class="status"><h5>avaliações</h5><h4>@Model.TotalAvaliacoes.ToString("N0")</h4></article>
+        </div>
+    </div>
+</section>
+
+<section class="faixas-recentes">
+    <h1>Músicas populares</h1>
+    <partial name="_ListaMusicas" model="Model.MusicasPopulares" />
+</section>
+
+@if (Model.Lancamentos.Count > 0)
+{
+    <section class="favoritas">
+        <h1>Lançamentos populares</h1>
+        <div class="playlists">
+            @foreach (var l in Model.Lancamentos)
+            {
+                <div class="descricao">
+                    <img src="@(l.Capa ?? "/imgs/global/login2.png")" alt="@l.Titulo">
+                    <p>@(l.Legenda ?? l.Titulo)</p>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<section class="sobre">
+    <h1>Sobre</h1>
+    <div class="sobre sobre-conteudo">
+        <div class="sobre-esquerda">
+            <img src="@(Model.Foto ?? "/imgs/global/login2.png")" alt="@Model.Nome">
+            <div class="sobre-info">
+                <div class="ouvinte">
+                    <h1>Ouvintes mensais</h1>
+                    <h2>@Model.OuvintesMensais.ToString("N0")</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="sobre-descricao">
+            @foreach (var paragrafo in Model.Sobre)
+            {
+                <p>@paragrafo</p>
+            }
+            @if (Model.Sobre.Count == 0)
+            {
+                <p>Este artista ainda não escreveu uma bio.</p>
+            }
+
+            @if (Model.Redes.Count > 0)
+            {
+                <div class="sobre-redes">
+                    @foreach (var rede in Model.Redes)
+                    {
+                        var icone = IconeRede(rede.Url);
+                        <a href="@rede.Url" target="_blank" rel="noopener noreferrer nofollow" title="@rede.Url">
+                            @if (icone.Length > 0)
+                            {
+                                <img src="@icone" alt="Rede social">
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-link" style="font-size:1.8em"></i>
+                            }
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="avaliacoes">
+    <h1>Últimas avaliações</h1>
+    @foreach (var avaliacao in Model.Avaliacoes)
+    {
+        <partial name="_AvaliacaoItem" model="avaliacao" />
+    }
+</section>
+
+<partial name="_Footer" />

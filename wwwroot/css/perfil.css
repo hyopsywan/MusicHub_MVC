@@ -1,0 +1,431 @@
+/* Estilos da página. Cabeçalho e rodapé ficam em _LayoutLogado/_Footer. */
+
+/* PERFIL USER */
+
+.perfil-user {
+    position: relative;
+}
+.banner img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+.foto-de-perfil {
+    position: absolute;
+    top: 140px;
+    left: 40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--laranja-destaque);
+    z-index: 2;
+}
+.foto-de-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.info-perfil {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 40px;
+}
+.info-esquerda {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    padding-left: 200px;
+}
+.info-direita {
+    display: flex;
+    flex-direction: row; 
+    gap: 20px; 
+}
+.status {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 1.2em;
+}
+.status h5 {
+    color: #999999;
+}
+ 
+
+.nomes {
+    font-size: 1.1em;
+}
+.nomes h3 {
+    color: #666666;
+}
+/* FAIXAS RECENTE */
+
+.faixas-recentes {
+    padding: 35px 70px 10px;
+}
+ 
+.faixas-recentes h1 {
+    font-size: 2.5em;
+}
+.lista-musica {
+    padding: 35px 150px;
+}
+.lista-musica span {
+    display: flex;
+    width: 100%;
+    height: 1px;
+    background-color: #ffffff;
+}
+ 
+.musica {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 55px;
+    padding: 14px 110px 14px;
+}
+ 
+.musica-direita {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+ 
+.capa-musica {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+ 
+.icone-favorito {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+ 
+.info-musica {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+ 
+.titulo-musica {
+    color: var(--cor-botao);
+    font-weight: bold;
+    font-size: 1em;
+}
+ 
+.artista-musica {
+    color: #ffffff;
+    font-size: 0.9em;
+}
+ 
+.musica-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+ 
+.duracao-musica {
+    color: #ffffff;
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+ 
+.icone-plataforma {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+/* favoritas */
+ 
+.favoritas {
+    padding: 0px 70px;
+    font-size: 1.2em;
+}
+ 
+.favoritas p {
+    color: var(--laranja-destaque);
+}
+ 
+.playlists {
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+ 
+.playlists img {
+    height: 220px;
+    width: 180px;
+}
+ 
+.artistas {
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+ 
+.artistas img {
+    height: 220px;
+    width: 180px;
+}
+ 
+
+/* AVALIAÇÕES */
+
+.avaliacoes {
+    padding: 35px 70px 60px;
+}
+.avaliacoes h1 {
+    font-size: 2.2em;
+    margin-bottom: 25px;
+}
+.avaliacoe {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0;
+}
+.avaliacoe > img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.review {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    flex: 1;
+    justify-content: center;
+}
+.review-info {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+.review-info h1 {
+    font-size: 2.2em;
+}
+.review-info img {
+    width: 38px;
+    height: 38px;
+}
+.comentario p {
+    color: #ffffff;
+    font-size: 1.4em;
+    line-height: 1.6;
+    max-width: 950px;
+}
+.review .musica {
+    padding: 10px 0;
+    max-width: 600px;
+    min-height: auto;
+}
+/* RESPONSIVIDADE - PÁGINA DO USUÁRIO */
+
+/* ---------- Notebooks (até 1500px) ---------- */
+@media (max-width: 1500px) {
+    .playlists,
+    .artistas {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 220px));
+        justify-content: space-between;
+        gap: 20px;
+    }
+    .playlists img,
+    .artistas img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 180 / 220;
+        object-fit: cover;
+    }
+
+}
+/* ---------- Telas médias (até 1200px) ---------- */
+@media (max-width: 1200px) {
+    .faixas-recentes,
+    .favoritas,
+    .avaliacoes {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    .lista-musica {
+        padding: 35px 20px;
+    }
+    .musica {
+        padding: 14px 20px;
+    }
+
+}
+/* ---------- Tablets (até 1024px) ---------- */
+@media (max-width: 1024px) {
+    .faixas-recentes,
+    .favoritas,
+    .avaliacoes {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+    .lista-musica {
+        padding: 25px 0;
+    }
+    .musica {
+        padding: 14px 0;
+    }
+    .playlists,
+    .artistas {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 15px 0;
+    }
+
+}
+/* ---------- Tablets pequenos (até 768px) ---------- */
+@media (max-width: 768px) {
+    .banner img {
+        height: 200px;
+    }
+    .foto-de-perfil {
+        top: 130px;
+        left: 30px;
+        width: 130px;
+        height: 130px;
+    }
+    .info-perfil {
+        flex-direction: column;
+        gap: 20px;
+        padding: 15px 30px;
+    }
+    .info-esquerda {
+        padding-left: 160px;
+        min-height: 55px;
+    }
+    .info-direita {
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+    .musica {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+.avaliacoe {
+        gap: 25px;
+    }
+    .avaliacoe > img {
+        width: 120px;
+        height: 120px;
+    }
+    .review-info h1 {
+        font-size: 1.8em;
+    }
+    .comentario p {
+        font-size: 1.2em;
+    }
+
+}
+/* ---------- Celulares (até 600px) ---------- */
+@media (max-width: 600px) {
+    .banner img {
+        height: 140px;
+    }
+    .foto-de-perfil {
+        top: 90px;
+        left: 20px;
+        width: 100px;
+        height: 100px;
+    }
+    .info-perfil {
+        padding: 15px 20px;
+    }
+    .info-esquerda {
+        padding-left: 115px;
+    }
+    .info-direita {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        gap: 15px;
+    }
+    .status {
+        font-size: 1em;
+    }
+    .faixas-recentes,
+    .favoritas,
+    .avaliacoes {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .faixas-recentes h1,
+    .avaliacoes > h1,
+    .favoritas h1 {
+        font-size: 1.6em;
+    }
+    .lista-musica {
+        padding: 20px 0;
+    }
+    .musica {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .musica-direita {
+        gap: 10px;
+        min-width: 0;
+    }
+    .musica-esquerda {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 14px;
+    }
+    .icone-plataforma {
+        width: 24px;
+        height: 24px;
+    }
+    .playlists,
+    .artistas {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+.avaliacoe {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 0;
+    }
+    .avaliacoe > img {
+        width: 100px;
+        height: 100px;
+    }
+    .review {
+        width: 100%;
+        gap: 16px;
+    }
+    .review-info {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .review-info h1 {
+        font-size: 1.5em;
+    }
+    .review-info img {
+        width: 28px;
+        height: 28px;
+    }
+    .comentario p {
+        font-size: 1em;
+    }
+
+}

@@ -1,0 +1,72 @@
+@using MusicHub_MVC.ViewModels
+@model PerfilViewModel
+@{
+    Layout = "_LayoutLogado";
+    ViewData["Title"] = Model.NomeUsuario;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/perfil.css" asp-append-version="true" />
+}
+
+<section class="perfil-user">
+    <div class="banner">
+        <img src="@(Model.Banner ?? "/imgs/global/login2.png")" alt="Banner do perfil">
+    </div>
+
+    <div class="info-perfil">
+        <div class="info-esquerda">
+            <div class="foto-de-perfil">
+                <img src="@(Model.Foto ?? "/imgs/global/login2.png")" alt="Foto de perfil">
+            </div>
+
+            <div class="nomes">
+                <h2 class="nome-perfil">@Model.NomeUsuario</h2>
+                <h3 class="apelido">@Model.NomeCivil</h3>
+            </div>
+        </div>
+
+        <div class="info-direita">
+            <article class="status"><h5>execuções</h5><h4>@Model.Execucoes.ToString("N0")</h4></article>
+            <article class="status"><h5>playlists</h5><h4>@Model.Playlists.ToString("N0")</h4></article>
+            <article class="status"><h5>favoritos</h5><h4>@Model.Favoritos.ToString("N0")</h4></article>
+            <article class="status"><h5>comentários</h5><h4>@Model.Comentarios.ToString("N0")</h4></article>
+        </div>
+    </div>
+</section>
+
+<section class="faixas-recentes">
+    <h1>Faixas recentes</h1>
+    <partial name="_ListaMusicas" model="Model.FaixasRecentes" />
+</section>
+
+<section class="favoritas">
+    <h1>Playlists favoritas</h1>
+    <div class="playlists">
+        @foreach (var capa in Model.PlaylistsFavoritas)
+        {
+            <img src="@(capa ?? "/imgs/global/login2.png")" alt="">
+        }
+    </div>
+
+    <h1>Artistas mais tocados</h1>
+    <p>Últimos 30 dias</p>
+    <div class="artistas">
+        @foreach (var artista in Model.ArtistasMaisTocados)
+        {
+            <a asp-controller="Artistas" asp-action="Detalhes" asp-route-id="@artista.Id" title="@artista.Nome">
+                <img src="@(artista.Foto ?? "/imgs/global/login2.png")" alt="@artista.Nome">
+            </a>
+        }
+    </div>
+</section>
+
+<section class="avaliacoes">
+    <h1>Últimas avaliações</h1>
+    @foreach (var avaliacao in Model.UltimasAvaliacoes)
+    {
+        <partial name="_AvaliacaoItem" model="avaliacao" />
+    }
+</section>
+
+<partial name="_Footer" />

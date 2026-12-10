@@ -1,0 +1,123 @@
+@using MusicHub_MVC.ViewModels
+@model ContaViewModel
+@{
+    Layout = "_LayoutLogado";
+    ViewData["Title"] = "Editar perfil";
+
+    string Fundo(string? caminho) => string.IsNullOrWhiteSpace(caminho)
+        ? ""
+        : $"background-image:url('{caminho}');background-size:cover;background-position:center;";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/config.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/config-comum.css" asp-append-version="true" />
+}
+
+<div class="configuracoes">
+
+    <h1 class="titulo-pagina">Editar perfil</h1>
+
+    <partial name="_MensagemSucesso" />
+
+    <form asp-controller="Configuracoes" asp-action="Conta" method="post" enctype="multipart/form-data" class="form-config">
+        <div asp-validation-summary="ModelOnly" class="erro-campo"></div>
+
+        <!-- Foto e banner -->
+        <div class="imagens-perfil">
+            <div class="foto-config">
+                <label for="Foto" class="foto-vazia" title="Escolher foto de perfil" style="@Fundo(Model.FotoAtual)">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Clique para escolher um arquivo</span>
+                </label>
+                <input asp-for="Foto" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+            </div>
+
+            <div class="banner-config">
+                <label for="Banner" class="banner-vazio" title="Escolher banner" style="@Fundo(Model.BannerAtual)">
+                    <i class="fa-solid fa-image"></i>
+                    <span>Clique em qualquer lugar aqui para escolher um arquivo</span>
+                </label>
+                <input asp-for="Banner" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+            </div>
+        </div>
+        <span asp-validation-for="Foto" class="erro-campo"></span>
+        <span asp-validation-for="Banner" class="erro-campo"></span>
+
+        <div class="campos">
+
+            <div class="campo">
+                <label asp-for="NomeUsuario"></label>
+                <div class="caixa-input">
+                    <input asp-for="NomeUsuario" placeholder="Ex: joaosilva" autocomplete="username">
+                    <label asp-for="NomeUsuario" class="botao-editar" title="Editar nome de usuário"><i class="fa-solid fa-pencil"></i></label>
+                </div>
+                <span asp-validation-for="NomeUsuario" class="erro-campo"></span>
+            </div>
+
+            <div class="linha">
+                <div class="campo">
+                    <label asp-for="PrimeiroNome"></label>
+                    <div class="caixa-input">
+                        <input asp-for="PrimeiroNome" placeholder="Ex: João" autocomplete="given-name">
+                        <label asp-for="PrimeiroNome" class="botao-editar" title="Editar primeiro nome"><i class="fa-solid fa-pencil"></i></label>
+                    </div>
+                    <span asp-validation-for="PrimeiroNome" class="erro-campo"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Sobrenome"></label>
+                    <div class="caixa-input">
+                        <input asp-for="Sobrenome" placeholder="Ex: Silva" autocomplete="family-name">
+                        <label asp-for="Sobrenome" class="botao-editar" title="Editar sobrenome"><i class="fa-solid fa-pencil"></i></label>
+                    </div>
+                    <span asp-validation-for="Sobrenome" class="erro-campo"></span>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Email"></label>
+                <div class="caixa-input">
+                    <input asp-for="Email" type="email" placeholder="Ex: joao.silva@email.com.br" autocomplete="email">
+                    <label asp-for="Email" class="botao-editar" title="Editar e-mail"><i class="fa-solid fa-pencil"></i></label>
+                </div>
+                <span asp-validation-for="Email" class="erro-campo"></span>
+            </div>
+
+            <div class="linha">
+                <div class="campo">
+                    <label asp-for="Localizacao"></label>
+                    <div class="caixa-input">
+                        <input asp-for="Localizacao" placeholder="Ex: São Paulo, Brasil">
+                        <label asp-for="Localizacao" class="botao-editar" title="Editar localização"><i class="fa-solid fa-pencil"></i></label>
+                    </div>
+                    <span asp-validation-for="Localizacao" class="erro-campo"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Pronomes"></label>
+                    <div class="caixa-input">
+                        <input asp-for="Pronomes" placeholder="Ex: Ele / Dele">
+                        <label asp-for="Pronomes" class="botao-editar" title="Editar pronomes"><i class="fa-solid fa-pencil"></i></label>
+                    </div>
+                    <span asp-validation-for="Pronomes" class="erro-campo"></span>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Bio"></label>
+                <div class="caixa-input caixa-bio">
+                    <textarea asp-for="Bio" rows="4" placeholder="Ex: Conte um pouco sobre você e os seus gostos musicais."></textarea>
+                    <label asp-for="Bio" class="botao-editar" title="Editar bio"><i class="fa-solid fa-pencil"></i></label>
+                </div>
+                <span asp-validation-for="Bio" class="erro-campo"></span>
+            </div>
+
+            <div class="acoes">
+                <button type="submit" class="botao-salvar">Salvar</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<partial name="_Footer" />
