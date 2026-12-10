@@ -2,6 +2,7 @@
 @model ExibirMusicaViewModel
 
 @{
+    Layout = "_LayoutLogado";
     ViewData["Title"] = "Review Musica";
 }
 
@@ -20,13 +21,12 @@
 
 }
 
-<partial name="_LayoutLogado" />
-
 <main class="conteudo">
 
     <!-- COLUNA ESQUERDA -->
     <section class="coluna-esquerda">
-        <img class="card-album" src="@Url.Content(Model.Musica?.IdAlbumNavigation?.CapaAlbum)" alt="Foto do album">
+        <img class="card-album" src="@Url.Content(Model.Musica?.IdAlbumNavigation?.CapaAlbum ?? "~/imgs/musicas/teste.png")" alt="Foto do album">
+        @* <img class="card-album" src="@Url.Content(Model.Musica?.IdAlbumNavigation?.CapaAlbum)" alt="Foto do album"> *@
         <div class="estatisticas">
             <span> <img src="~/imgs/musicas/favorite2.png" alt="">@(Model.TotalCurtidas)</span>
             <span><i class="fa-solid fa-star"></i> @Model.Musica?.Avaliacao.Count()</span>
@@ -107,8 +107,8 @@
             {
                 @foreach (var item in Model.Musica.Avaliacao)
                 {
-                    <div class="comentario">
-                        <img src="~/imgs/musicas/usuario.png" alt="Foto de perfil" class="avatar-comentario">
+                    <article class="comentario">
+                        <img src="@Url.Content(item.IdOuvinteNavigation?.IdOuvinteNavigation?.CaminhoFoto ?? "~/imgs/musicas/usuario.png")" alt="Foto de perfil" class="avatar-comentario">
                         <div class="comentario-texto">
                             <div class="comentario-cabecalho">
                                 <h3>@item.IdOuvinteNavigation?.IdOuvinteNavigation?.NomeUsuario</h3>
@@ -128,7 +128,7 @@
                             </div>
                             <p>@item.Comentario</p>
                         </div>
-                    </div>
+                    </article>
                     <span class="linha-comentario"></span>
 
                 }
@@ -162,34 +162,7 @@
     </section>
 </main>
 
-<!-- footer-->
-<footer class="rodape">
-    <div class="rodape-esquerda">
-        <div class="rodape-redes">
-            <a href="#"><img src="../../imgs/global/instagram.png" alt="Instagram"></a>
-            <a href="#"><img src="../../imgs/global/x.png" alt="X (Twitter)"></a>
-            <a href="#"><img src="../../imgs/global/fb.png" alt="Facebook"></a>
-        </div>
-        <p class="rodape-copyright">MusicHub © 2026. Todos os direitos reservados.</p>
-    </div>
-
-    <div class="rodape-direita">
-        <div class="rodape-icones">
-            <a href="#"><img src="../../imgs/global/itunes.png" alt="Apple Music"></a>
-            <a href="#"><img src="../../imgs/global/deezer.png" alt="Deezer"></a>
-            <a href="#"><img src="../../imgs/global/youtube.png" alt="Youtube"></a>
-            <a href="#"><img src="../../imgs/global/spotify.png" alt="Spotify"></a>
-        </div>
-        <img src="../../imgs/global/logofooter.png" alt="Logo MusicHub" class="rodape-logo">
-        <nav class="rodape-links">
-            <a href="#">Sobre</a>
-            <a href="#">Notícias</a>
-            <a href="#">Eventos</a>
-            <a href="#">API</a>
-            <a href="#">Contate-nos</a>
-        </nav>
-    </div>
-</footer>
+<partial name="_Footer" />  
 
 
 <dialog id="pop-up-avaliar">

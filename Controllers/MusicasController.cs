@@ -44,6 +44,9 @@ namespace MusicHub_MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Criar(CadastrarMusicaViewModel vm)
         {
+            // retorna a view mostrando os erros na criacao da musica
+            if (!ModelState.IsValid) return View(vm);
+
             // variavelzinha pra ver se o artista ja tem essa musica com o mesmo nome se tiver cai no model state abaixo
             bool musicaExiste = await _context.Musica.AnyAsync(m =>
                 m.NomeMusica == vm.NomeMusica &&
@@ -75,8 +78,6 @@ namespace MusicHub_MVC.Controllers
                 }
             }
 
-            // retorna a view mostrando os erros na criacao da musica
-            if (!ModelState.IsValid) return View(vm);
 
             // esse bloco checa se existe artista se nao existir ele ja cria para a musica poder ser vinculada nele se nao existir o vinculo entre artista e musica a musica n cria
             var artista = await _context.Artista.FirstOrDefaultAsync(a => a.NomeArtista == vm.NomeArtista);
@@ -104,14 +105,9 @@ namespace MusicHub_MVC.Controllers
                     NomeAlbum = vm.NomeAlbum,
                     CapaAlbum = vm.CaminhoFoto,
                     DataLancamento = vm.DataLancamento.HasValue ? DateOnly.FromDateTime(vm.DataLancamento.Value) : null
+                    
                 };
                 _context.Album.Add(album);
-            }
-            // ! esse else if ve se ja tem foto nesse album ai se tiver ele ja atualiza, ACHO Q TEM Q TIRAR PQ ELE NAO TEM COMO ATUALZIAR SO CRIAR
-            else if (vm.CaminhoFoto != null)
-            {
-                // Atualiza a capa se o álbum já existir.
-                album.CapaAlbum = vm.CaminhoFoto;
             }
             await _context.SaveChangesAsync();
 
@@ -123,7 +119,6 @@ namespace MusicHub_MVC.Controllers
                 DataLancamento = vm.DataLancamento.HasValue ? DateOnly.FromDateTime(vm.DataLancamento.Value) : null,
                 IdArtista = artista.IdArtista,
                 IdAlbum = album?.IdAlbum
-
             };
 
 
@@ -169,9 +164,7 @@ namespace MusicHub_MVC.Controllers
         {
             // puxa todos os include do banco q vai mostrar na tela de exibirMusica
             var musica = await BuscarMusicaCompleta(id);
-            // se nao exisitr musica nao aparece nada
-            // TODO: Criar tela de 404 q a musica n existe :)
-            if (musica == null) return NotFound();
+            if (musica == null) return NotFound("Essa musica não existe ou foi removida.");
 
             var idOuvinteLogado = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
@@ -223,9 +216,13 @@ namespace MusicHub_MVC.Controllers
             {
                 // carrega a musica de fundo
                 model.Musica = await BuscarMusicaCompleta(model.IdMusica);
-
                 if (model.Musica == null) return NotFound();
 
+                model.UsuarioCurtiu = await _context.Favorito.AnyAsync(f =>
+                    f.IdMusica == model.IdMusica && 
+                    f.IdOuvinte == idUsuarioLogado);
+
+                model.TotalCurtidas = await _context.Favorito.CountAsync(f =>f.IdMusica == model.IdMusica);
                 model.Estatistica = await _context.Estatistica.FirstOrDefaultAsync(e => e.IdUsuario == idUsuarioLogado);
 
                 ViewBag.AbrirModal = true;
@@ -283,7 +280,6 @@ namespace MusicHub_MVC.Controllers
             return RedirectToAction("Exibir", new { id = model.IdMusica });
         }
 
-        // ! teste
         [HttpPost]
         public async Task<IActionResult> Curtir(int id)
         {
@@ -324,7 +320,7 @@ namespace MusicHub_MVC.Controllers
             return await _context.Musica
                 .Include(m => m.IdArtistaNavigation)
                 .Include(m => m.IdAlbumNavigation)
-                .Include(m => m.Avaliacao)      // Traz as avaliações da música
+                .Include(m => m.Avaliacao.OrderByDescending(a => a.DataAvaliacao))      // Traz as avaliações da música
                         .ThenInclude(o => o.IdOuvinteNavigation) // Traz o Usuario para pegar o NomeUsuario
                             .ThenInclude(a => a.IdOuvinteNavigation)    // pega o NomeUsuario do Ouvinte que fez a avaliação
                 .FirstOrDefaultAsync(m => m.IdMusica == id);

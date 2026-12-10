@@ -1,14 +1,9 @@
 @using MusicHub_MVC.ViewModels
 @model CadastrarMusicaViewModel
 
-@* TERMINAR DE IMPLEMENTAR
-    COLOCAR A FOTO PRA APARECER DE PREVIEW
-    ESTILIZAR A MENSAGEM DE ERRO 
-    ARRUMAR A ESTILIZACAO DA DIV DE IMAGEM 
-    Perguntar pro grupo se o artista ainda vai ser um usuario criado ou a comunidade vai criando os artista enquanto poem uma musica no banco pq ta quebrando na hora de salvar um artista pq ele necessariamnte precisa ser um usuario.
-*@
 
 @{
+    Layout = "_LayoutLogado";
     ViewData["Title"] = "Criar Música";
 }
 
@@ -17,7 +12,7 @@
     <link rel="stylesheet" href="~/css/criar-musica.css">
 }
 
-<partial name="_LayoutLogado" />
+@* <partial name="_LayoutLogado" /> *@
 
 <main class="conteudo-criar-musica">
 
@@ -46,38 +41,38 @@
         <!-- Campos do formulário -->
         <div class="campos-musica">
 
-            <div class="campo">
+            <article class="campo">
                 <label asp-for="NomeMusica">Nome da música</label>
                 <input type="text" id="nome-musica" asp-for="NomeMusica">
 
                 <span asp-validation-for="NomeMusica" class="mensagem-erro"></span>
-            </div>
+            </article>
 
-            <div class="campo">
+            <article class="campo">
                 <label asp-for="NomeArtista">Artista</label>
                 <input type="text" id="artista" asp-for="NomeArtista">
                 
                 <span asp-validation-for="NomeArtista" class="mensagem-erro"></span>
-            </div>
+            </article>
 
-            <div class="campo">
+            <article class="campo">
                 <label asp-for="NomeAlbum">Nome do álbum</label>
                 <input type="text" id="nome-album" asp-for="NomeAlbum">
 
                 <span asp-validation-for="NomeAlbum" class="mensagem-erro"></span>
-            </div>
+            </article>
 
-            <div class="campo">
+            <article class="campo">
                 <label asp-for="DataLancamento">Data de lançamento</label>
                 <input type="date" id="data-lancamento" asp-for="DataLancamento">
                 <span asp-validation-for="DataLancamento" class="mensagem-erro"></span>
-            </div>
+            </article>
 
-            <div class="campo campo-descricao">
+            <article class="campo campo-descricao">
                 <label asp-for="Descricao">Descrição</label>
                 <textarea id="descricao" asp-for="Descricao"></textarea>
                 <span asp-validation-for="Descricao" class="mensagem-erro"></span>
-            </div>
+            </article>
 
             <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
 
@@ -97,6 +92,8 @@
     </form>
 
 </main>
+
+<partial name="_Footer" />  
 
 @section Scripts
 {
