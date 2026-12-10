@@ -280,89 +280,6 @@ a:hover {
 }
 
 
-.mais-comentarios {
-  align-self: flex-end;
-  background-color: var(--cor-botao);
-  color: #fff;
-  border: none;
-  border-radius: 20px;
-  padding: 6px 41px;
-  cursor: pointer;
-  font-size: 1.1em;
-  transition: 0.2s ease;
-}
-
-.mais-comentarios:hover {
-  background-color:#6FA189;
-}
-
-
-/* footer */
-
-.rodape {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;  
-   padding: 30px;
-  border-top: 1px solid #2a2a3e;
-}
-
-
-.rodape-esquerda {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
- .rodape-redes {
-  display: flex;
-  gap: 12px;
-} 
-
- .rodape-redes img {
-  width: 40px;
-  height: 40px;
-} 
-
-    .rodape-copyright {
-      font-size: 1em;
-      color: #fff;
-    }
-
-
-.rodape-direita {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 20px;
-} 
-
-.rodape-icones {
-  display: flex;
-  gap: 30px;
-} 
-
- .rodape-icones img {
-  width: 32px;
-  height: 32px;
-} 
-
-.rodape-logo {
-  height: 24px;
-}
-
-.rodape-links {
-  display: flex;
-  gap: 8px;
-  font-size: 13px;
-  color: #ccc;
-}
-
-.rodape-links a:not(:last-child) {
-  padding-right: 8px;
-  border-right: 1px solid #555;
-}
-
 /* pop-up */
 dialog {
   padding: 0;
@@ -476,7 +393,7 @@ dialog::backdrop {
   transform: translateY(-1px);
 }
 
-
+/*  mensagens pro nosso queriido user */
 
 .mensagem-sucesso {
     background-color: var(--cor-botao);

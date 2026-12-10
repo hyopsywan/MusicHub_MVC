@@ -18,7 +18,9 @@ public class ExibirMusicaViewModel
     public int IdMusica { get; set; }
     [Range(1, 5, ErrorMessage = "Selecione de 1 a 5 estrelas para avaliar.")]
     public int Nota { get; set; }
+
     [Required(ErrorMessage = "O comentário é obrigatório.")]
+    [StringLength(255, MinimumLength = 10, ErrorMessage = "A descrição deve ter entre 10 e 255 caracteres.")]
     public string Comentario { get; set; } = null!;
 
     public string? CaminhoFoto { get; set; }
