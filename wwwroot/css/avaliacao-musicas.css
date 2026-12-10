@@ -37,6 +37,7 @@ a:hover {
 .estatisticas {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 20px;
 }
 
@@ -46,6 +47,21 @@ a:hover {
   gap: 15px;
   font-size: 0.8em;
 }
+
+.estatisticas span img {
+  width: 20px;
+  height: 20px;
+}
+
+.estatisticas span i {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--laranja-destaque);
+  display: flex ;
+  align-items: center;
+  justify-content: center;
+}
+
 
 .card-apps {
   background-color: #2C2841; 
@@ -291,7 +307,7 @@ a:hover {
   border-top: 1px solid #2a2a3e;
 }
 
-/* Lado esquerdo */
+
 .rodape-esquerda {
   display: flex;
   flex-direction: column;
@@ -313,7 +329,7 @@ a:hover {
       color: #fff;
     }
 
-/* Lado direito */
+
 .rodape-direita {
   display: flex;
   flex-direction: column;

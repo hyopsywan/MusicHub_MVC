@@ -28,9 +28,8 @@
     <section class="coluna-esquerda">
         <img class="card-album" src="@Url.Content(Model.Musica?.IdAlbumNavigation?.CapaAlbum)" alt="Foto do album">
         <div class="estatisticas">
-            <span> <img src="../../imgs/musicas/favorite2.png" alt="">@(Model.TotalCurtidas)</span>
-             @* TODO: ARRUMAR PRA TENTAR FAZER CONTABILIZAR ESSA REPRODUCAO SER A QUANTIDADE DE VEZES Q A PAGINA FOI ACESSADA, UM USUARIO SO PODE CONTABILZIAR UMA VEZ, SE O ID DELE JA FOI CONTABILIZADO ELE NAO PODE SER DNV, POREM ELE PODE VER A PAGINA NORMALMENTE ISSO SO CONTA PRA ESTATISTICA *@
-            <span><img src="../../imgs/musicas/views.png" alt=""> @(Model.Estatistica?.TotalReproducoes ?? 0) </span>
+            <span> <img src="~/imgs/musicas/favorite2.png" alt="">@(Model.TotalCurtidas)</span>
+            <span><i class="fa-solid fa-star"></i> @Model.Musica?.Avaliacao.Count()</span>
         </div>
 
         <div class="card-apps">
@@ -38,31 +37,31 @@
             <ul class="lista-streaming">
                 <li class="item-streaming">
                     <div class="servico-info">
-                        <img src="../../imgs/musicas/spotify.png" alt="Spotify" class="icone-servico">
+                        <img src="~/imgs/musicas/spotify.png" alt="Spotify" class="icone-servico">
                         <span>Spotify</span>
                     </div>
                     <button class="botao-play">
-                        <img src="../../imgs/musicas/play.png" alt="Redirecionar para o spotify">
+                        <img src="~/imgs/musicas/play.png" alt="Redirecionar para o spotify">
                     </button>
                 </li>
 
                 <li class="item-streaming">
                     <div class="servico-info">
-                        <img src="../../imgs/musicas/deezer.png" alt="Deezer" class="icone-servico">
+                        <img src="~/imgs/musicas/deezer.png" alt="Deezer" class="icone-servico">
                         <span>Deezer</span>
                     </div>
                     <button class="botao-play">
-                        <img src="../../imgs/musicas/play.png" alt="Redirecionar para o Deezer">
+                        <img src="~/imgs/musicas/play.png" alt="Redirecionar para o Deezer">
                     </button>
                 </li>
 
                 <li class="item-streaming">
                     <div class="servico-info">
-                        <img src="../../imgs/musicas/apple.png" alt="Apple Music" class="icone-servico">
+                        <img src="~/imgs/musicas/apple.png" alt="Apple Music" class="icone-servico">
                         <span>Apple Music</span>
                     </div>
                     <button class="botao-play">
-                        <img src="../../imgs/musicas/play.png" alt="Redirecionar para o apple music">
+                        <img src="~/imgs/musicas/play.png" alt="Redirecionar para o apple music">
                     </button>
                 </li>
             </ul>
@@ -99,8 +98,6 @@
                 <i class="fa-regular fa-star"></i>
                 <span>Avaliar</span>
             </button>
-            <p>@Model.Musica?.Avaliacao.Count() Avaliações</p>
-            @* <p>150M avaliacoes</p> *@
         </div>
 
         <span id="linha"></span>
