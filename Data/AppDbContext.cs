@@ -94,13 +94,24 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdArtista);
 
-            entity.HasIndex(e => e.NomeArtista, "UQ_Artista_Nome").IsUnique();
+            entity.HasIndex(e => e.NomeArtista, "UQ_Artista_Nome")
+                .IsUnique();
 
-            entity.Property(e => e.IdArtista).ValueGeneratedNever();
-            entity.Property(e => e.NomeArtista).HasMaxLength(100);
+            entity.HasIndex(e => e.IdUsuario, "UQ_Artista_Usuario")
+                .IsUnique()
+                .HasFilter("[IdUsuario] IS NOT NULL");
 
-            entity.HasOne(d => d.IdArtistaNavigation).WithOne(p => p.Artista)
-                .HasForeignKey<Artista>(d => d.IdArtista)
+            entity.Property(e => e.IdArtista)
+                .ValueGeneratedOnAdd()
+                .HasDefaultValueSql(
+                    "NEXT VALUE FOR dbo.Seq_Artista_IdArtista");
+
+            entity.Property(e => e.NomeArtista)
+                .HasMaxLength(100);
+
+            entity.HasOne(d => d.IdUsuarioNavigation)
+                .WithOne(p => p.Artista)
+                .HasForeignKey<Artista>(d => d.IdUsuario)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Artista_Usuario");
         });
