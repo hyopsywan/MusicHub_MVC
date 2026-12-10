@@ -1,18 +1,207 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MusicHub_MVC.Data;
+using MusicHub_MVC.Models;
+using MusicHub_MVC.Services;
+using MusicHub_MVC.ViewModels;
 
-namespace MusicHub_MVC.Controllers
+namespace MusicHub_MVC.Controllers;
+
+[Authorize]
+public class PlaylistsController(
+    AppDbContext context,
+    IWebHostEnvironment environment,
+    IMusicaCatalogoService musicaCatalogoService) : Controller
 {
-    public class PlaylistsController : Controller
+    private int? ObterIdOuvinteLogado()
     {
-        public IActionResult Index()
+        var idClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return int.TryParse(idClaim, out var idUsuario) ? idUsuario : null;
+    }
+
+    private static PlaylistResumoViewModel MapearResumo(Playlist playlist)
+    {
+        return new PlaylistResumoViewModel
         {
-            return View();
+            IdPlaylist = playlist.IdPlaylist,
+            NomePlaylist = playlist.NomePlaylist,
+            CapaPlaylist = string.IsNullOrWhiteSpace(playlist.CapaPlaylist)
+                ? PlaylistCapaHelper.CapaPadraoUrl
+                : playlist.CapaPlaylist,
+            Favorita = playlist.Favorita,
+            DataCriacao = playlist.DataCriacao,
+            QuantidadeFaixas = playlist.PlaylistMusica.Count
+        };
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Index()
+    {
+        var idOuvinte = ObterIdOuvinteLogado();
+        if (!idOuvinte.HasValue)
+        {
+            return Challenge();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        var playlistsDoUsuario = await context.Playlist
+            .Include(p => p.PlaylistMusica)
+            .Where(p => p.IdOuvinte == idOuvinte.Value)
+            .OrderByDescending(p => p.DataCriacao)
+            .AsNoTracking()
+            .ToListAsync();
+
+        var playlistsRecentes = await context.Playlist
+            .Include(p => p.PlaylistMusica)
+            .OrderByDescending(p => p.DataCriacao)
+            .Take(10)
+            .AsNoTracking()
+            .ToListAsync();
+
+        var playlistsMaisOuvidas = await context.Playlist
+            .Include(p => p.PlaylistMusica)
+            .OrderByDescending(p => p.PlaylistMusica.Count)
+            .ThenByDescending(p => p.Favorita)
+            .ThenByDescending(p => p.DataCriacao)
+            .Take(10)
+            .AsNoTracking()
+            .ToListAsync();
+
+        var musicasDisponiveis = await musicaCatalogoService.ListarDisponiveisAsync();
+
+        var viewModel = new PlaylistsIndexViewModel
         {
-            return View();
+            SuasPlaylists = playlistsDoUsuario.Select(MapearResumo).ToList(),
+            PlaylistsRecentes = playlistsRecentes.Select(MapearResumo).ToList(),
+            PlaylistsMaisOuvidas = playlistsMaisOuvidas.Select(MapearResumo).ToList(),
+            MusicasDisponiveis = musicasDisponiveis
+        };
+
+        return View(viewModel);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Criar(CriarPlaylistViewModel model)
+    {
+        var idOuvinte = ObterIdOuvinteLogado();
+        if (!idOuvinte.HasValue)
+        {
+            return Challenge();
         }
+
+        if (model.Capa is { Length: > 0 } && !PlaylistCapaHelper.ExtensaoValida(model.Capa))
+        {
+            ModelState.AddModelError(nameof(model.Capa), "Formato de imagem inválido. Utilize .jpg, .jpeg, .png ou .webp.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            var primeiroErro = ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage)
+                .FirstOrDefault() ?? "Não foi possível criar a playlist. Verifique os dados informados.";
+
+            TempData["Erro"] = primeiroErro;
+            return RedirectToAction(nameof(Index));
+        }
+
+        var ouvinteExiste = await context.Ouvinte.AnyAsync(o => o.IdOuvinte == idOuvinte.Value);
+        if (!ouvinteExiste)
+        {
+            var usuarioExiste = await context.Usuario.AnyAsync(u => u.IdUsuario == idOuvinte.Value && !u.Excluido);
+            if (!usuarioExiste)
+            {
+                return Challenge();
+            }
+
+            context.Ouvinte.Add(new Ouvinte { IdOuvinte = idOuvinte.Value });
+        }
+
+        var caminhoCapa = model.Capa is { Length: > 0 }
+            ? await PlaylistCapaHelper.SalvarCapaAsync(model.Capa, environment.WebRootPath)
+            : PlaylistCapaHelper.CapaPadraoUrl;
+
+        var novaPlaylist = new Playlist
+        {
+            NomePlaylist = model.NomePlaylist.Trim(),
+            CapaPlaylist = caminhoCapa,
+            Favorita = false,
+            DataCriacao = DateTime.Now,
+            IdOuvinte = idOuvinte.Value
+        };
+
+        context.Playlist.Add(novaPlaylist);
+        await context.SaveChangesAsync();
+
+        TempData["Sucesso"] = $"Playlist \"{novaPlaylist.NomePlaylist}\" criada com sucesso!";
+        TempData["PlaylistRecemCriadaId"] = novaPlaylist.IdPlaylist;
+        TempData["PlaylistRecemCriadaNome"] = novaPlaylist.NomePlaylist;
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> BuscarMusicas(string? termo = null, int? idPlaylist = null)
+    {
+        var idOuvinte = ObterIdOuvinteLogado();
+        if (!idOuvinte.HasValue)
+        {
+            return Unauthorized();
+        }
+
+        if (idPlaylist.HasValue)
+        {
+            var playlistDoUsuario = await context.Playlist
+                .AnyAsync(p => p.IdPlaylist == idPlaylist.Value && p.IdOuvinte == idOuvinte.Value);
+
+            if (!playlistDoUsuario)
+            {
+                return Forbid();
+            }
+        }
+
+        var faixas = await musicaCatalogoService.ListarDisponiveisAsync(termo, idPlaylist);
+        return Json(faixas);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AdicionarMusica(int idPlaylist, int idMusica)
+    {
+        var idOuvinte = ObterIdOuvinteLogado();
+        if (!idOuvinte.HasValue)
+        {
+            return Unauthorized();
+        }
+
+        var playlist = await context.Playlist
+            .FirstOrDefaultAsync(p => p.IdPlaylist == idPlaylist && p.IdOuvinte == idOuvinte.Value);
+
+        if (playlist == null)
+        {
+            return NotFound(new { sucesso = false, mensagem = "Playlist não encontrada ou sem permissão." });
+        }
+
+        var adicionada = await musicaCatalogoService.AdicionarFaixaNaPlaylistAsync(idPlaylist, idMusica);
+        if (!adicionada)
+        {
+            return BadRequest(new { sucesso = false, mensagem = "Música não encontrada." });
+        }
+
+        return Json(new
+        {
+            sucesso = true,
+            mensagem = $"Faixa adicionada à playlist \"{playlist.NomePlaylist}\".",
+            idPlaylist,
+            idMusica
+        });
+    }
+
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View();
     }
 }
