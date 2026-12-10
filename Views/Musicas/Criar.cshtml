@@ -64,7 +64,7 @@
 
             <article class="campo">
                 <label asp-for="DataLancamento">Data de lançamento</label>
-                <input type="date" id="data-lancamento" asp-for="DataLancamento">
+                <input type="date" id="data-lancamento" asp-for="DataLancamento" max="@DateTime.Today.ToString("yyyy-MM-dd")" min="1970-01-01">
                 <span asp-validation-for="DataLancamento" class="mensagem-erro"></span>
             </article>
 

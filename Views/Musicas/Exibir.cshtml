@@ -4,6 +4,9 @@
 @{
     Layout = "_LayoutLogado";
     ViewData["Title"] = "Review Musica";
+    // variavel q transforma em url a concatenacao do nome da musica e do usuario isso serve pra conseugir jogar na url do spotify pra ficar tipo isso
+    // https://open.spotify.com/search/californication%20red%20hot%20chill%20pepers
+    var termoBusca = Uri.EscapeDataString($"{Model.Musica?.NomeMusica} {Model.Musica?.IdArtistaNavigation?.NomeArtista}");
 }
 
 
@@ -26,7 +29,6 @@
     <!-- COLUNA ESQUERDA -->
     <section class="coluna-esquerda">
         <img class="card-album" src="@Url.Content(Model.Musica?.IdAlbumNavigation?.CapaAlbum ?? "~/imgs/musicas/teste.png")" alt="Foto do album">
-        @* <img class="card-album" src="@Url.Content(Model.Musica?.IdAlbumNavigation?.CapaAlbum)" alt="Foto do album"> *@
         <div class="estatisticas">
             <span> <img src="~/imgs/musicas/favorite2.png" alt="">@(Model.TotalCurtidas)</span>
             <span><i class="fa-solid fa-star"></i> @Model.Musica?.Avaliacao.Count()</span>
@@ -40,9 +42,10 @@
                         <img src="~/imgs/musicas/spotify.png" alt="Spotify" class="icone-servico">
                         <span>Spotify</span>
                     </div>
-                    <button class="botao-play">
+                    <!-- esse _blank é uma tag de html para vc conseguir abrir uma nova aba sem fechar a nossa -->
+                    <a class="botao-play" href="https://open.spotify.com/search/@termoBusca" target="_blank">
                         <img src="~/imgs/musicas/play.png" alt="Redirecionar para o spotify">
-                    </button>
+                    </a>
                 </li>
 
                 <li class="item-streaming">
@@ -50,9 +53,9 @@
                         <img src="~/imgs/musicas/deezer.png" alt="Deezer" class="icone-servico">
                         <span>Deezer</span>
                     </div>
-                    <button class="botao-play">
+                    <a class="botao-play" href="https://www.deezer.com/search/@termoBusca" target="_blank">
                         <img src="~/imgs/musicas/play.png" alt="Redirecionar para o Deezer">
-                    </button>
+                    </a>
                 </li>
 
                 <li class="item-streaming">
@@ -60,9 +63,9 @@
                         <img src="~/imgs/musicas/apple.png" alt="Apple Music" class="icone-servico">
                         <span>Apple Music</span>
                     </div>
-                    <button class="botao-play">
+                    <a class="botao-play" href="https://music.apple.com/search?term=@termoBusca" target="_blank">
                         <img src="~/imgs/musicas/play.png" alt="Redirecionar para o apple music">
-                    </button>
+                    </a>
                 </li>
             </ul>
         </div>
@@ -108,6 +111,7 @@
                 @foreach (var item in Model.Musica.Avaliacao)
                 {
                     <article class="comentario">
+                        @* se nao exibir a foto q usuario colocar trocar o .CaminhoFoto para .CaminhoFotoPerfil*@
                         <img src="@Url.Content(item.IdOuvinteNavigation?.IdOuvinteNavigation?.CaminhoFoto ?? "~/imgs/musicas/usuario.png")" alt="Foto de perfil" class="avatar-comentario">
                         <div class="comentario-texto">
                             <div class="comentario-cabecalho">

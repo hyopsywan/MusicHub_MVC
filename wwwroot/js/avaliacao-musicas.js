@@ -1,3 +1,5 @@
+// pop-up
+
 
 const modalAvaliar = document.querySelector("#pop-up-avaliar");
 const btnAvaliar = document.querySelector(".btn-avaliar");
@@ -102,6 +104,10 @@ if (mensagemSucesso) {
     }, 5000);
 
 }
+/* ==============
+    PAGINAÇÃO
+==================*/
+
 
 // Busca os elementos do HTML.
 const comentarios = document.querySelectorAll(".comentario");
@@ -130,8 +136,6 @@ let comentariosFiltrados = Array.from(comentarios);
 // Armazena a quantidade total de páginas.
 let totalPaginas = 1;
 
-
-// PAGINAÇÃO
 
 // Atualiza os usuários apresentados na página.
 function atualizarPaginacao() {
@@ -206,7 +210,6 @@ function atualizarPaginacao() {
 
 
 // NAVEGAÇÃO ENTRE PÁGINAS
-
 // Avança para a próxima página.
 botaoProximo.addEventListener("click", function () {
 
