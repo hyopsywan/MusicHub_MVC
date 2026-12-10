@@ -29,7 +29,7 @@ namespace MusicHub_MVC.ViewModels
         public DateTime? DataLancamento {get; set;}
 
         [Required(ErrorMessage = "Informe a descrição.")]
-        [StringLength(255, MinimumLength = 20, ErrorMessage = "A descrição deve ter entre 20 e 255 caracteres.")]
+        [MinLength(20, ErrorMessage = "A descrição deve ter pelo menos 20 caracteres.")]
         public string Descricao {get; set;} = null!;
     }
 }

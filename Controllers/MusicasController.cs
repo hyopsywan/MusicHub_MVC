@@ -14,6 +14,7 @@ using System.Security.Claims;
 using MusicHub_MVC.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.VisualBasic;
+using System.Globalization;
 
 namespace MusicHub_MVC.Controllers
 {
@@ -44,9 +45,6 @@ namespace MusicHub_MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Criar(CadastrarMusicaViewModel vm)
         {
-            // retorna a view mostrando os erros na criacao da musica
-            if (!ModelState.IsValid) return View(vm);
-
             // variavelzinha pra ver se o artista ja tem essa musica com o mesmo nome se tiver cai no model state abaixo
             bool musicaExiste = await _context.Musica.AnyAsync(m =>
                 m.NomeMusica == vm.NomeMusica &&
@@ -77,7 +75,16 @@ namespace MusicHub_MVC.Controllers
                     ModelState.AddModelError("Foto", "Formato de imagem inválido");
                 }
             }
+            if (!ModelState.IsValid) return View(vm);
 
+            // checa se a foto chegou certa ou nao se nao chegar ele exibe so a extensao errada
+
+            //  Formata para Title Case ("passIonFruit" -> "Passionfruit", "DrAkE" -> "Drake")
+            // aq usa uma função do c# para nao comparar o nome das musicas, artistas e album e nao deixar ficar igual o erro de cima e ter musicas igual soq escrito diferente
+            var textInfo = new CultureInfo("pt-BR", false).TextInfo;
+            string nomeMusicaFormatado = textInfo.ToTitleCase(vm.NomeMusica.Trim().ToLower());
+            string nomeArtistaFormatado = textInfo.ToTitleCase(vm.NomeArtista.Trim().ToLower());
+            string nomeAlbumFormatado = textInfo.ToTitleCase(vm.NomeAlbum.Trim().ToLower());
 
             // esse bloco checa se existe artista se nao existir ele ja cria para a musica poder ser vinculada nele se nao existir o vinculo entre artista e musica a musica n cria
             var artista = await _context.Artista.FirstOrDefaultAsync(a => a.NomeArtista == vm.NomeArtista);
@@ -85,7 +92,7 @@ namespace MusicHub_MVC.Controllers
             {
                 Artista novoArtista = new Artista
                 {
-                    NomeArtista = vm.NomeArtista
+                    NomeArtista = nomeArtistaFormatado
                 };
                 _context.Artista.Add(novoArtista);
                 await _context.SaveChangesAsync();
@@ -102,19 +109,20 @@ namespace MusicHub_MVC.Controllers
                 album = new Album
                 {
                     IdArtista = artista.IdArtista,
-                    NomeAlbum = vm.NomeAlbum,
+                    NomeAlbum = nomeAlbumFormatado,
                     CapaAlbum = vm.CaminhoFoto,
                     DataLancamento = vm.DataLancamento.HasValue ? DateOnly.FromDateTime(vm.DataLancamento.Value) : null
-                    
+
                 };
                 _context.Album.Add(album);
             }
+            
             await _context.SaveChangesAsync();
 
             // dps de validar se artista e album existem e se todos tem foto ou nao, aqui cria a musica em si
             Musica musicaNova = new Musica
             {
-                NomeMusica = vm.NomeMusica,
+                NomeMusica = nomeMusicaFormatado,
                 Descricao = vm.Descricao,
                 DataLancamento = vm.DataLancamento.HasValue ? DateOnly.FromDateTime(vm.DataLancamento.Value) : null,
                 IdArtista = artista.IdArtista,
@@ -219,10 +227,10 @@ namespace MusicHub_MVC.Controllers
                 if (model.Musica == null) return NotFound();
 
                 model.UsuarioCurtiu = await _context.Favorito.AnyAsync(f =>
-                    f.IdMusica == model.IdMusica && 
+                    f.IdMusica == model.IdMusica &&
                     f.IdOuvinte == idUsuarioLogado);
 
-                model.TotalCurtidas = await _context.Favorito.CountAsync(f =>f.IdMusica == model.IdMusica);
+                model.TotalCurtidas = await _context.Favorito.CountAsync(f => f.IdMusica == model.IdMusica);
                 model.Estatistica = await _context.Estatistica.FirstOrDefaultAsync(e => e.IdUsuario == idUsuarioLogado);
 
                 ViewBag.AbrirModal = true;
