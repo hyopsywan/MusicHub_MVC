@@ -6,10 +6,8 @@ using MusicHub_MVC.ViewModels;
 
 namespace MusicHub_MVC.Services;
 
-/// <summary>
-/// Implementação temporária do catálogo de músicas: consulta o banco quando houver músicas reais
-/// e utiliza uma lista mockada desacoplada enquanto o módulo de Músicas não estiver pronto.
-/// </summary>
+/// Implementação temporaria do catalogo de musicas,vai consultar o banco quando tiver musicas 
+
 public class MusicaCatalogoTemporarioService(AppDbContext context) : IMusicaCatalogoService
 {
     private static readonly ConcurrentDictionary<int, ConcurrentDictionary<int, byte>> _faixasTemporariasPorPlaylist = new();

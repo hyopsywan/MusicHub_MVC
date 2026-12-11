@@ -2,9 +2,8 @@ using Microsoft.AspNetCore.Http;
 
 namespace MusicHub_MVC.Services;
 
-/// <summary>
 /// Centraliza a validacao, salvamento e remocao fisica de capas de playlists em wwwroot/imgs/playlist.
-/// </summary>
+
 public static class PlaylistCapaHelper
 {
     public const string CapaPadraoUrl = "/imgs/playlist/capa-padrao.svg";

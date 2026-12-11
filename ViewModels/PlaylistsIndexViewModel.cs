@@ -1,8 +1,7 @@
 namespace MusicHub_MVC.ViewModels;
 
-/// <summary>
 /// ViewModel principal da tela de Playlists.
-/// </summary>
+
 public class PlaylistsIndexViewModel
 {
     public List<PlaylistResumoViewModel> SuasPlaylists { get; set; } = new();
