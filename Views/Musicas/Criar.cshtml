@@ -1,0 +1,102 @@
+@using MusicHub_MVC.ViewModels
+@model CadastrarMusicaViewModel
+
+
+@{
+    Layout = "_LayoutLogado";
+    ViewData["Title"] = "Criar Música";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/criar-musica.css">
+}
+
+@* <partial name="_LayoutLogado" /> *@
+
+<main class="conteudo-criar-musica">
+
+    <form class="formulario-musica" asp-action="Criar" asp-controller="Musicas" method="post"
+          enctype="multipart/form-data">
+
+        <input asp-for="IdMusica" type="hidden">
+
+        <!-- Seleção da foto -->
+        <div class="area-foto">
+            <input asp-for="Foto" type="file" id="Foto" accept=".jpg,.jpeg,.png,.webp">
+            <label for="Foto" class="seletor-foto">
+                
+                <div class="conteudo-seletor-foto">
+                    <img src="~/imgs/musicas/criar.png" alt="Adicionar foto" class="icone-add-foto">
+                    <p>Adicionar foto</p>
+                    <span>Clique para selecionar uma imagem</span>
+                </div>
+
+                <img id="preview-foto" alt="Prévia da capa selecionada" />
+            </label>
+
+            <span asp-validation-for="Foto" class="mensagem-erro"></span>
+        </div>
+
+        <!-- Campos do formulário -->
+        <div class="campos-musica">
+
+            <article class="campo">
+                <label asp-for="NomeMusica">Nome da música</label>
+                <input type="text" id="nome-musica" asp-for="NomeMusica">
+
+                <span asp-validation-for="NomeMusica" class="mensagem-erro"></span>
+            </article>
+
+            <article class="campo">
+                <label asp-for="NomeArtista">Artista</label>
+                <input type="text" id="artista" asp-for="NomeArtista">
+                
+                <span asp-validation-for="NomeArtista" class="mensagem-erro"></span>
+            </article>
+
+            <article class="campo">
+                <label asp-for="NomeAlbum">Nome do álbum</label>
+                <input type="text" id="nome-album" asp-for="NomeAlbum">
+
+                <span asp-validation-for="NomeAlbum" class="mensagem-erro"></span>
+            </article>
+
+            <article class="campo">
+                <label asp-for="DataLancamento">Data de lançamento</label>
+                <input type="date" id="data-lancamento" asp-for="DataLancamento" max="@DateTime.Today.ToString("yyyy-MM-dd")" min="1970-01-01">
+                <span asp-validation-for="DataLancamento" class="mensagem-erro"></span>
+            </article>
+
+            <article class="campo campo-descricao">
+                <label asp-for="Descricao">Descrição</label>
+                <textarea id="descricao" asp-for="Descricao"></textarea>
+                <span asp-validation-for="Descricao" class="mensagem-erro"></span>
+            </article>
+
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
+
+        </div>
+
+        <!-- Botões -->
+        <div class="botoes-formulario">
+
+            <a asp-controller="Musicas" asp-action="Cancelar" class="btn-cancelar">Cancelar</a>
+
+            <button type="submit" class="btn-criar">
+                Criar
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+<partial name="_Footer" />  
+
+@section Scripts
+{
+    <script src="~/js/criar-musica.js"></script>
+
+}

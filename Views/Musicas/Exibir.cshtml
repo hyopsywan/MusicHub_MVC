@@ -1,0 +1,216 @@
+@using MusicHub_MVC.ViewModels
+@model ExibirMusicaViewModel
+
+@{
+    Layout = "_LayoutLogado";
+    ViewData["Title"] = "Review Musica";
+    // variavel q transforma em url a concatenacao do nome da musica e do usuario isso serve pra conseugir jogar na url do spotify pra ficar tipo isso
+    // https://open.spotify.com/search/californication%20red%20hot%20chill%20pepers
+    var termoBusca = Uri.EscapeDataString($"{Model.Musica?.NomeMusica} {Model.Musica?.IdArtistaNavigation?.NomeArtista}");
+}
+
+
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/avaliacao-musicas.css">
+}
+
+@if (TempData["MensagemSucesso"] != null)
+{
+    <div class="mensagem-sucesso">
+        @TempData["MensagemSucesso"]
+    </div>
+
+}
+
+<main class="conteudo">
+
+    <!-- COLUNA ESQUERDA -->
+    <section class="coluna-esquerda">
+        <img class="card-album" src="@Url.Content(Model.Musica?.IdAlbumNavigation?.CapaAlbum ?? "~/imgs/musicas/teste.png")" alt="Foto do album">
+        <div class="estatisticas">
+            <span> <img src="~/imgs/musicas/favorite2.png" alt="">@(Model.TotalCurtidas)</span>
+            <span><i class="fa-solid fa-star"></i> @Model.Musica?.Avaliacao.Count()</span>
+        </div>
+
+        <div class="card-apps">
+            <h3>Onde escutar?</h3>
+            <ul class="lista-streaming">
+                <li class="item-streaming">
+                    <div class="servico-info">
+                        <img src="~/imgs/musicas/spotify.png" alt="Spotify" class="icone-servico">
+                        <span>Spotify</span>
+                    </div>
+                    <!-- esse _blank é uma tag de html para vc conseguir abrir uma nova aba sem fechar a nossa -->
+                    <a class="botao-play" href="https://open.spotify.com/search/@termoBusca" target="_blank">
+                        <img src="~/imgs/musicas/play.png" alt="Redirecionar para o spotify">
+                    </a>
+                </li>
+
+                <li class="item-streaming">
+                    <div class="servico-info">
+                        <img src="~/imgs/musicas/deezer.png" alt="Deezer" class="icone-servico">
+                        <span>Deezer</span>
+                    </div>
+                    <a class="botao-play" href="https://www.deezer.com/search/@termoBusca" target="_blank">
+                        <img src="~/imgs/musicas/play.png" alt="Redirecionar para o Deezer">
+                    </a>
+                </li>
+
+                <li class="item-streaming">
+                    <div class="servico-info">
+                        <img src="~/imgs/musicas/apple.png" alt="Apple Music" class="icone-servico">
+                        <span>Apple Music</span>
+                    </div>
+                    <a class="botao-play" href="https://music.apple.com/search?term=@termoBusca" target="_blank">
+                        <img src="~/imgs/musicas/play.png" alt="Redirecionar para o apple music">
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Coluna direita-->
+    <section class="coluna-direita">
+        <div class="cabecalho-coluna-direita">
+            <h1>@Model.Musica?.NomeMusica</h1>
+            <p class="info-musica">
+                <span>@Model.Musica?.IdArtistaNavigation?.NomeArtista</span>
+                <span>@Model.Musica?.IdAlbumNavigation?.NomeAlbum</span>
+                <span>@Model.Musica?.IdAlbumNavigation?.DataLancamento</span>
+            </p>
+        </div>
+        <p>@Model.Musica?.Descricao</p>
+        <div class="btn-acoes">
+            <form asp-controller="Musicas" asp-action="Curtir" method="post">
+
+                <input type="hidden" name="id" value="@Model.IdMusica" />
+
+                <button type="submit" class="btn-curtir">
+                    <i class="@(Model.UsuarioCurtiu ? "fa-solid" : "fa-regular") fa-heart"></i>
+
+                    <span>@(Model.UsuarioCurtiu ? "Curtido" : "Curtir")</span>
+
+                    <i class="fa-solid fa-angle-down"></i>
+                </button>
+
+            </form>
+
+            <button class="btn-avaliar">
+                <i class="fa-regular fa-star"></i>
+                <span>Avaliar</span>
+            </button>
+        </div>
+
+        <span id="linha"></span>
+
+        <div class="lista-comentarios">
+            @if (Model.Musica?.Avaliacao != null && Model.Musica.Avaliacao.Any())
+            {
+                @foreach (var item in Model.Musica.Avaliacao)
+                {
+                    <article class="comentario">
+                        @* CaminhoFoto = Caminho foto de perfil; CaminhoFotoBanner = Caminho foto do banner. *@
+                        <img src="@Url.Content(item.IdOuvinteNavigation?.IdOuvinteNavigation?.CaminhoFoto ?? "~/imgs/musicas/usuario.png")" alt="Foto de perfil" class="avatar-comentario">
+                        <div class="comentario-texto">
+                            <div class="comentario-cabecalho">
+                                <h3>@item.IdOuvinteNavigation?.IdOuvinteNavigation?.NomeUsuario</h3>
+                                <span class="estrelas">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        if (i <= item.Nota)
+                                        {
+                                            <i class="fa-solid fa-star"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-regular fa-star"></i>
+                                        }
+                                    }
+                                </span>
+                            </div>
+                            <p>@item.Comentario</p>
+                        </div>
+                    </article>
+                    <span class="linha-comentario"></span>
+
+                }
+            }
+            else
+            {
+                <p id="mensagem-vazia" style="display: none;">Nenhuma avaliação ainda. Seja o primeiro a avaliar!</p>
+            }
+
+            <!-- PAGINAÇÃO -->
+            <div class="paginacao">
+
+                <p id="informacao-paginacao"></p>
+
+                <div class="controles-paginacao">
+
+                    <button type="button" id="pagina-anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <span id="pagina-atual">1</span>
+
+                    <button type="button" id="proxima-pagina">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<partial name="_Footer" />  
+
+
+<dialog id="pop-up-avaliar">
+    <div class="pop-up-cabecalho">
+        <div class="cabecalho-X">
+            <h2>Avaliar</h2>
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+
+        <span class="estrelas-pop-up">
+            <i class="fa-regular fa-star" data-valor="1"></i>
+            <i class="fa-regular fa-star" data-valor="2"></i>
+            <i class="fa-regular fa-star" data-valor="3"></i>
+            <i class="fa-regular fa-star" data-valor="4"></i>
+            <i class="fa-regular fa-star" data-valor="5"></i>
+        </span>
+
+        <span asp-validation-for="Nota" class="mensagem-erro erro-validacao"></span>
+
+        <span class="divisoria-pop-up"></span>
+
+        <form id="form-avaliacao" asp-controller="Musicas" asp-action="Avaliar" method="post">
+            @* campo invisivel so pra salvar as info q o objeto precisa, mas n aparece na tela *@
+            <input type="hidden" asp-for="IdMusica" />
+            <input type="hidden" asp-for="Nota" id="input-nota" />
+
+            <div class="campo-comentario">
+                <label for="input-comentario">Deixe seu Comentario</label>
+                <textarea id="input-comentario" asp-for="Comentario" placeholder="Escreva o que achou."></textarea>
+                <span asp-validation-for="Comentario" class="mensagem-erro erro-validacao"></span>
+            </div>
+            <button type="submit" class="btn-enviar-avaliacao">Avaliar</button>
+        </form>
+    </div>
+</dialog>
+
+@section Scripts
+{
+    <script src="~/js/avaliacao-musicas.js"></script>
+
+    @if (ViewBag.AbrirModal == true)
+    {
+        <script>
+            document.querySelector("#pop-up-avaliar").showModal();
+        </script>
+    }
+}

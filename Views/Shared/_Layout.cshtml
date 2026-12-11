@@ -4,21 +4,20 @@
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
 }
 
-<!DOCTYPE html>
-<html lang="pt-br">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Camaleão Music</title>
-
-    <!-- FontAwesome para os ícones (chevron, barras do menu mobile) -->
+    <title>@ViewData["Title"]</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" asp-append-version="true" />
+    <!-- FontAwesome para os ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    <!-- Seus CSS Globais (asp-append-version evita cache antigo no navegador) -->
+    <!-- CSS -->
     <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/cabecalho.css" asp-append-version="true" />
 
-    <!-- Permite que páginas específicas carreguem seus próprios CSS extras -->
+    <!-- Permissão para CSS extra serem carregados -->
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
@@ -28,7 +27,7 @@
         <!-- Lado Esquerdo -->
         <div class="cabecalho-esquerda">
             <a asp-controller="Home" asp-action="Index" class="logo">
-                <img id="logo-cabecalho" src="~/imgs/global/Logo_camaleaov2.svg" alt="Logo do site">
+                <img id="logo-cabecalho" src="~/imgs/global/logo.svg" alt="Logo do site">
             </a>
 
             <span class="divisor"></span>
@@ -41,13 +40,14 @@
                 <a asp-controller="Playlists" asp-action="Index" 
                    class="@(currentController == "Playlists" ? "ativo" : "")">Playlists</a>
 
-                <a asp-controller="Estatisticas" asp-action="Index" 
-                   class="@(currentController == "Estatisticas" ? "ativo" : "")">Estatísticas</a>
+
             </nav>
         </div>
 
         <!-- Lado Direito -->
         <div class="cabecalho-direita">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
             <!-- Formulário de Busca integrado ao MVC -->
             <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca">
                 <input type="search" name="q" class="busca-input" id="busca-input" 
@@ -63,7 +63,7 @@
             <div class="perfil-wrapper">
                 <button type="button" class="perfil" id="botao-perfil" aria-haspopup="true" aria-expanded="false">
                     <!-- Se usar autenticação real no futuro, troque "Patrick" por @User.Identity?.Name -->
-                    <span class="nome-usuario">Patrick</span>
+                    <span class="nome-usuario">@User.Identity?.Name</span>
                     <img src="~/imgs/global/login.png" alt="Foto de perfil" class="avatar">
                 </button>
 
@@ -84,15 +84,23 @@
                     </form>
                 </div>
             </div>
+            }
+            else
+            {
+                <div class="botoes">
+                    <a class="btn-login" asp-controller="Login" asp-action="Index">Login</a>
+                    <a class="btn-cadastrar" asp-controller="Cadastro" asp-action="Index">Cadastrar-se</a>
+                </div>
+            }
         </div>
 
-        <!-- RESPONSIVIDADE (MENU MOBILE) -->
+        <!-- Responsividade  -->
         <button type="button" class="botao-menu" id="menu">
             <i class="fa-solid fa-bars"></i>
         </button>
     </header>
 
-    <!-- ONDE O CONTEÚDO DE CADA PÁGINA SERÁ RENDERIZADO -->
+    <!-- Renderização -->
     <main role="main">
         @RenderBody()
     </main>
@@ -100,7 +108,7 @@
     <!-- JS Global do Cabeçalho -->
     <script src="~/js/cabecalho.js" asp-append-version="true"></script>
 
-    <!-- Permite que páginas específicas carreguem seus próprios JS extras -->
+    <!-- Permite que páginas específicas carreguem seus JS extras -->
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -1,8 +1,100 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Início";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<!-- Banner Hero-->
+<section class="hero">
+    <div class="hero-conteudo">
+        <h1>Encontre suas músicas preferidas e descubra novas.</h1>
+        <p>Estamos te esperando para explorar seus artistas e gêneros preferidos.</p>
+        <a asp-controller="Playlists" asp-action="Index" class="btn-comecar">Começar</a>
+    </div>
+</section>
+
+<!-- Recursos + Gêneros -->
+<section class="secao-recursos">
+    <h2>Com o MusicHub você pode:</h2>
+
+    <div class="grade-cards">
+        <div class="card-recurso">
+            <p>Registrar todas as músicas que você escuta</p>
+        </div>
+        <div class="card-recurso">
+            <p>Organizar suas músicas por gênero, artista e álbum</p>
+        </div>
+        <div class="card-recurso">
+            <p>Conectar-se com pessoas com gostos similares</p>
+        </div>
+        <div class="card-recurso">
+            <p>Avaliar músicas e criar análises</p>
+        </div>
+        <div class="card-recurso">
+            <p>Encontrar músicas que você ainda não descobriu</p>
+        </div>
+        <div class="card-recurso">
+            <p>Criar playlists das suas músicas favoritas e compartilhar com seus amigos</p>
+        </div>
+    </div><div class="carrossel-generos-wrapper">
+    <button type="button" class="btn-carrossel btn-prev" id="btn-genero-prev" aria-label="Gêneros anteriores">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="grade-generos" id="grade-generos">
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Eletrônica" class="card-genero">
+            <img src="~/imgs/layout/eletronica.png" alt="Eletrônica" />
+            <span>Eletrônica</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Rock" class="card-genero">
+            <img src="~/imgs/layout/rock.png" alt="Rock" />
+            <span>Rock</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Reggae" class="card-genero">
+            <img src="~/imgs/layout/reggae.png" alt="Reggae" />
+            <span>Reggae</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Jazz" class="card-genero">
+            <img src="~/imgs/layout/jazz.png" alt="Jazz" />
+            <span>Jazz</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Metal" class="card-genero">
+            <img src="~/imgs/layout/metal.png" alt="Metal" />
+            <span>Metal</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Punk" class="card-genero">
+            <img src="~/imgs/layout/punk.png" alt="Punk" />
+            <span>Punk</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="RNB" class="card-genero">
+            <img src="~/imgs/layout/rnb.png" alt="RNB" />
+            <span>RNB</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Pop" class="card-genero">
+            <img src="~/imgs/layout/pop.png" alt="Pop" />
+            <span>Pop</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Hip-Hop" class="card-genero">
+            <img src="~/imgs/layout/hiphop.png" alt="Hip-Hop" />
+            <span>Hip-Hop</span>
+        </a>
+        <a asp-controller="Busca" asp-action="Index" asp-route-genero="Country" class="card-genero">
+            <img src="~/imgs/layout/country.png" alt="Country" />
+            <span>Country</span>
+        </a>
+    </div>
+
+    <button type="button" class="btn-carrossel btn-next" id="btn-genero-next" aria-label="Próximos gêneros">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
 </div>
+</section>
+
+<!-- Rodapé -->
+<partial name="_Footer" />
+
+@* Scripts específicos da página home *@
+@section Scripts { <script src="~/js/home.js" asp-append-version="true"></script> }

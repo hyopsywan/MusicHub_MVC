@@ -19,6 +19,14 @@ public partial class Usuario
 
     public string? CaminhoFoto { get; set; }
 
+    public string? CaminhoFotoBanner { get; set; }
+
+    public string? Localizacao { get; set; }
+
+    public string? Pronomes { get; set; }
+    
+    public string? Bio { get; set; }
+
     public DateTime DataCadastro { get; set; }
 
     public bool Excluido { get; set; }

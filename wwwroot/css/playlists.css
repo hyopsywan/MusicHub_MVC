@@ -1,0 +1,728 @@
+/* Estrutura principal */
+
+.conteudo-principal {
+    padding: 40px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Alertas de feedback (TempData) */
+
+.alerta-playlist {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-radius: var(--raio-borda, 10px);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.alerta-sucesso {
+    background-color: rgba(135, 187, 162, 0.16);
+    border: 1px solid var(--cor-botao, #87BBA2);
+    color: var(--cinza-detalhes, #D1E1CD);
+}
+
+.alerta-erro {
+    background-color: rgba(241, 93, 58, 0.16);
+    border: 1px solid var(--laranja-destaque, #F15D3A);
+    color: #ffd6cc;
+}
+
+.secao-playlists {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Cabecalho secao playlists */
+
+.cabecalho-secao {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.titulo-secao {
+    font-size: 1.5em;
+    font-weight: 500;
+    border-bottom: 2px solid var(--amarelo-destaque, #f1c40f);
+    padding-bottom: 8px;
+    white-space: nowrap;
+}
+
+.botao-criar {
+    background: transparent;
+    border: 1px solid var(--cor-botao);
+    color: var(--cor-botao);
+    border-radius: var(--raio-borda, 8px);
+    padding: 6px 16px;
+    font-family: inherit;
+    font-size: 0.85em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    line-height: 1.2;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.botao-criar:hover {
+    background-color: rgba(135, 187, 162, 0.15);
+}
+
+.icone-mais {
+    font-size: 2.2em;
+    font-weight: 300;
+    line-height: 0;
+    transform: translateY(-1px);
+}
+
+/* Estado vazio amigavel */
+
+.estado-vazio-playlists {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 24px;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    border-radius: var(--raio-borda, 10px);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: rgba(245, 245, 245, 0.8);
+    font-size: 0.98rem;
+}
+
+.estado-vazio-playlists i {
+    font-size: 1.4rem;
+    color: var(--cor-botao, #87BBA2);
+}
+
+/* Carrossel e botoes laterais */
+
+.carrossel-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.carrossel-playlists {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.carrossel-playlists::-webkit-scrollbar {
+    display: none;
+}
+
+.btn-carrossel {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--cor-texto);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-carrossel:hover {
+    background-color: var(--cor-botao);
+    color: #000;
+    border-color: var(--cor-botao);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.btn-prev {
+    left: -20px;
+}
+
+.btn-next {
+    right: -20px;
+}
+
+/* Cards de playlist */
+
+.card-playlist {
+    flex: 0 0 calc((100% - (4 * 30px)) / 5);
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.card-playlist-capa-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--raio-borda, 8px);
+    overflow: hidden;
+}
+
+.card-playlist-capa-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--raio-borda, 8px);
+    transition: transform 0.2s ease, outline 0.2s ease;
+}
+
+.card-playlist:hover .card-playlist-capa-wrapper {
+    outline: 3px solid var(--cor-botao, #87BBA2);
+}
+
+.card-playlist:hover .card-playlist-capa-wrapper img {
+    transform: scale(1.04);
+}
+
+.btn-card-excluir-playlist {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: rgba(25, 27, 50, 0.88);
+    color: rgba(245, 245, 245, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-card-excluir-playlist:hover {
+    background-color: rgba(241, 93, 58, 0.28);
+    border-color: var(--laranja-destaque, #F15D3A);
+    color: #fff;
+}
+
+.btn-card-adicionar-faixa {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background-color: rgba(25, 27, 50, 0.9);
+    color: var(--cor-texto, #F5F5F5);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(135, 187, 162, 0.65);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-card-adicionar-faixa:hover {
+    background-color: var(--cor-botao, #87BBA2);
+    color: var(--cor-fundo, #191B32);
+}
+
+.card-playlist p {
+    font-size: 1.25em;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* Modais: criar, adicionar faixa e excluir */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(10, 12, 24, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-card {
+    width: 100%;
+    background-color: var(--cor-fundo, #191B32);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    padding: 28px;
+    color: var(--cor-texto, #F5F5F5);
+}
+
+.modal-criar-card {
+    max-width: 660px;
+}
+
+.modal-faixa-card {
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-height: 88vh;
+}
+
+.modal-excluir-card {
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.modal-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.modal-faixa-card .modal-cabecalho,
+.modal-excluir-card .modal-cabecalho {
+    margin-bottom: 0;
+}
+
+.modal-cabecalho h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.modal-subtitulo-playlist {
+    margin-top: 4px;
+    font-size: 0.88rem;
+    color: rgba(245, 245, 245, 0.75);
+}
+
+.modal-subtitulo-playlist strong {
+    color: var(--cor-botao, #87BBA2);
+}
+
+.modal-btn-fechar {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: var(--cor-texto, #F5F5F5);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.modal-btn-fechar:hover {
+    background: rgba(241, 93, 58, 0.28);
+}
+
+/* Modal 1: Formulario Criar Playlist */
+
+.form-criar-playlist {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.coluna-capa-modal {
+    display: flex;
+    justify-content: center;
+}
+
+.campo-foto-playlist {
+    width: 220px;
+    height: 220px;
+    border-radius: 14px;
+    background-color: #D9D9D9;
+    color: var(--cor-fundo, #191B32);
+    border: 2px dashed rgba(25, 27, 50, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    text-align: center;
+    padding: 16px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.campo-foto-playlist:hover {
+    transform: translateY(-2px);
+    border-color: var(--cor-botao, #87BBA2);
+}
+
+.campo-foto-playlist i {
+    font-size: 2.2rem;
+    color: var(--cor-botao, #87BBA2);
+}
+
+.campo-foto-playlist span {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.campo-foto-playlist.com-preview i,
+.campo-foto-playlist.com-preview span {
+    display: none;
+}
+
+.coluna-campos-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.campo-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-modal label {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.campo-modal input[type="text"] {
+    width: 100%;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: #F5F5F5;
+    color: var(--cor-fundo, #191B32);
+    outline: none;
+}
+
+.campo-modal input[type="text"]:focus {
+    box-shadow: 0 0 0 3px rgba(135, 187, 162, 0.45);
+}
+
+.acoes-modal-criar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-modal-primario {
+    background-color: var(--cor-botao, #87BBA2);
+    color: var(--cor-fundo, #191B32);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 32px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.btn-modal-primario:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+/* Modal 2: Adicionar Faixa */
+
+.modal-busca-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 0 16px;
+    height: 44px;
+}
+
+.modal-busca-wrapper i {
+    color: rgba(245, 245, 245, 0.8);
+}
+
+.modal-busca-wrapper input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--cor-texto, #F5F5F5);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.modal-busca-wrapper input::placeholder {
+    color: rgba(245, 245, 245, 0.7);
+}
+
+.titulo-lista-faixas {
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-bottom: 6px;
+}
+
+.lista-faixas-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    max-height: 320px;
+    padding-right: 4px;
+}
+
+.item-faixa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.04);
+    transition: background-color 0.2s ease;
+}
+
+.item-faixa:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+.capa-faixa {
+    width: 46px;
+    height: 46px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.info-faixa {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nome-faixa {
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.artista-faixa {
+    font-size: 0.82rem;
+    color: rgba(245, 245, 245, 0.72);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.acoes-faixa {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.btn-adicionar-faixa {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--cor-botao, #87BBA2);
+    background-color: transparent;
+    color: var(--cor-botao, #87BBA2);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-adicionar-faixa:hover:not(:disabled) {
+    background-color: var(--cor-botao, #87BBA2);
+    color: var(--cor-fundo, #191B32);
+}
+
+.btn-adicionar-faixa.adicionada,
+.btn-adicionar-faixa:disabled {
+    background-color: rgba(135, 187, 162, 0.2);
+    color: var(--cinza-detalhes, #D1E1CD);
+    border-color: rgba(135, 187, 162, 0.45);
+    cursor: default;
+}
+
+.duracao-faixa {
+    font-size: 0.82rem;
+    color: rgba(245, 245, 245, 0.72);
+    min-width: 38px;
+    text-align: right;
+}
+
+.estado-vazio-faixas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    padding: 36px 16px;
+    color: rgba(245, 245, 245, 0.78);
+}
+
+.estado-vazio-faixas[hidden] {
+    display: none;
+}
+
+.estado-vazio-faixas i {
+    font-size: 1.8rem;
+    color: var(--laranja-destaque, #F15D3A);
+}
+
+.estado-vazio-faixas span {
+    font-size: 0.85rem;
+    color: rgba(245, 245, 245, 0.6);
+}
+
+.modal-rodape {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 4px;
+}
+
+.btn-concluir-modal {
+    background-color: var(--cor-botao, #87BBA2);
+    color: var(--cor-fundo, #191B32);
+    border: none;
+    border-radius: 999px;
+    padding: 9px 26px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.btn-concluir-modal:hover {
+    filter: brightness(1.06);
+}
+
+/* Excluir Playlist */
+
+.texto-confirmacao-exclusao {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgba(245, 245, 245, 0.86);
+}
+
+.texto-confirmacao-exclusao strong {
+    color: var(--cor-botao, #87BBA2);
+}
+
+.acoes-modal-excluir {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-modal-secundario {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--cor-texto, #F5F5F5);
+    border-radius: 999px;
+    padding: 9px 22px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-modal-secundario:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn-modal-perigo {
+    background-color: rgba(241, 93, 58, 0.9);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 24px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.btn-modal-perigo:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.btn-modal-perigo:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+@media (max-width: 768px) {
+    .conteudo-principal {
+        padding: 28px 20px;
+        gap: 36px;
+    }
+
+    .form-criar-playlist {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-foto-playlist {
+        width: 180px;
+        height: 180px;
+    }
+
+    .acoes-modal-criar {
+        justify-content: stretch;
+    }
+
+    .btn-modal-primario {
+        width: 100%;
+    }
+}
