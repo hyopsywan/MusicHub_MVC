@@ -40,7 +40,7 @@
     gap: 20px;
 }
 
-/* Cabeçalho seção playlists */
+/* Cabecalho secao playlists */
 
 .cabecalho-secao {
     width: 100%;
@@ -87,7 +87,7 @@
     transform: translateY(-1px);
 }
 
-/* Estado vazio amigável */
+/* Estado vazio amigavel */
 
 .estado-vazio-playlists {
     display: flex;
@@ -106,7 +106,7 @@
     color: var(--cor-botao, #87BBA2);
 }
 
-/* CARROSSEL E BOTÕES LATERAIS */
+/* Carrossel e botoes laterais */
 
 .carrossel-wrapper {
     position: relative;
@@ -164,7 +164,7 @@
     right: -20px;
 }
 
-/* CARDS DE PLAYLIST */
+/* Cards de playlist */
 
 .card-playlist {
     flex: 0 0 calc((100% - (4 * 30px)) / 5);
@@ -200,6 +200,30 @@
     transform: scale(1.04);
 }
 
+.btn-card-excluir-playlist {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: rgba(25, 27, 50, 0.88);
+    color: rgba(245, 245, 245, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-card-excluir-playlist:hover {
+    background-color: rgba(241, 93, 58, 0.28);
+    border-color: var(--laranja-destaque, #F15D3A);
+    color: #fff;
+}
+
 .btn-card-adicionar-faixa {
     position: absolute;
     left: 10px;
@@ -210,7 +234,6 @@
     justify-content: center;
     gap: 6px;
     padding: 8px 10px;
-    border: none;
     border-radius: 8px;
     background-color: rgba(25, 27, 50, 0.9);
     color: var(--cor-texto, #F5F5F5);
@@ -233,7 +256,7 @@
     line-height: 1.2;
 }
 
-/* MODAIS (CRIAR PLAYLIST & ADICIONAR FAIXA) */
+/* Modais: criar, adicionar faixa e excluir */
 
 .modal-overlay {
     position: fixed;
@@ -273,6 +296,13 @@
     max-height: 88vh;
 }
 
+.modal-excluir-card {
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
 .modal-cabecalho {
     display: flex;
     align-items: flex-start;
@@ -281,7 +311,8 @@
     margin-bottom: 18px;
 }
 
-.modal-faixa-card .modal-cabecalho {
+.modal-faixa-card .modal-cabecalho,
+.modal-excluir-card .modal-cabecalho {
     margin-bottom: 0;
 }
 
@@ -311,7 +342,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
+    flex-shrink: 0;
     transition: background-color 0.2s ease;
 }
 
@@ -319,7 +350,7 @@
     background: rgba(241, 93, 58, 0.28);
 }
 
-/* Modal 1: Formulário Criar Playlist */
+/* Modal 1: Formulario Criar Playlist */
 
 .form-criar-playlist {
     display: grid;
@@ -613,6 +644,63 @@
 
 .btn-concluir-modal:hover {
     filter: brightness(1.06);
+}
+
+/* Excluir Playlist */
+
+.texto-confirmacao-exclusao {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgba(245, 245, 245, 0.86);
+}
+
+.texto-confirmacao-exclusao strong {
+    color: var(--cor-botao, #87BBA2);
+}
+
+.acoes-modal-excluir {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-modal-secundario {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--cor-texto, #F5F5F5);
+    border-radius: 999px;
+    padding: 9px 22px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-modal-secundario:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn-modal-perigo {
+    background-color: rgba(241, 93, 58, 0.9);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 24px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.btn-modal-perigo:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.btn-modal-perigo:disabled {
+    opacity: 0.7;
+    cursor: default;
 }
 
 @media (max-width: 768px) {

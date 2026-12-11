@@ -142,6 +142,44 @@ public class PlaylistsController(
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Excluir(int idPlaylist)
+    {
+        var idOuvinte = ObterIdOuvinteLogado();
+        if (!idOuvinte.HasValue)
+        {
+            return Challenge();
+        }
+
+        var playlist = await context.Playlist
+            .Include(p => p.PlaylistMusica)
+            .FirstOrDefaultAsync(p => p.IdPlaylist == idPlaylist && p.IdOuvinte == idOuvinte.Value);
+
+        if (playlist == null)
+        {
+            TempData["Erro"] = "Playlist não encontrada ou sem permissão para excluir.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        var nomePlaylist = playlist.NomePlaylist;
+        var caminhoCapa = playlist.CapaPlaylist;
+
+        // Remove vinculos dependentes antes de excluir a playlist
+        if (playlist.PlaylistMusica.Count > 0)
+        {
+            context.PlaylistMusica.RemoveRange(playlist.PlaylistMusica);
+        }
+
+        context.Playlist.Remove(playlist);
+        await context.SaveChangesAsync();
+
+        PlaylistCapaHelper.RemoverCapaSeCustomizada(caminhoCapa, environment.WebRootPath);
+
+        TempData["Sucesso"] = $"Playlist \"{nomePlaylist}\" excluída com sucesso!";
+        return RedirectToAction(nameof(Index));
+    }
+
     [HttpGet]
     public async Task<IActionResult> BuscarMusicas(string? termo = null, int? idPlaylist = null)
     {
