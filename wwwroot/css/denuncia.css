@@ -1,0 +1,45 @@
+#modalDenuncia {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.6);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+#modalDenuncia form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+
+    width: 90%;
+    max-width: 400px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#modalDenuncia select,
+#modalDenuncia textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    width: 100%;
+}
+
+#modalDenuncia button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+
+    background: #000;
+    color: #fff;
+
+    cursor: pointer;
+}
