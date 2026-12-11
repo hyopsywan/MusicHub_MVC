@@ -1,0 +1,34 @@
+@model Denuncia
+
+<form asp-controller="Denuncia"
+      asp-action="Reportar"
+      method="post">
+
+    <input type="hidden"
+           asp-for="ComentarioId"
+           value="@ViewBag.ComentarioId" />
+
+    <h3>Denucniar comentário</h3>
+
+    <label asp-for="Motivo">
+        Motivo da denúncia:
+    </label>
+
+    <select asp-for="Motivo">
+        <option value="">Selecione...</option>
+        <option value="Spam">Spam</option>
+        <option value="Ofensa">Ofensa</option>
+        <option value="Assédio">Assédio</option>
+        <option value="Conteúdo impróprio">Conteúdo impróprio</option>
+        <option value="Outro">Outro</option>
+    </select>
+
+    <span asp-validation-for="Motivo"></span>
+
+    <label asp-for="Descricao">Descrição adicional:</label>
+
+    <textarea asp-for="Descricao" placeholder="Explique o motivo..."></textarea>
+
+    <button type="submit">Enviar denúncia</button>
+
+</form>

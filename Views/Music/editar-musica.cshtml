@@ -1,0 +1,114 @@
+@using MusicHub_MVC.ViewModels
+@*TODO: refazer código*@
+
+@model EditarMusicaViewModel
+
+@{
+    ViewData["Title"] = "Editar Musica";
+    ViewData["BodyClass"] = "pagina-listagem";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/editar-musica.css">
+}
+
+<main class="conteudo-list">
+
+    <section class="cabecalho-pg">
+        <h1>Editar música</h1>
+        <p>Atualize as informações do usuário cadastrado</p>
+    </section>
+
+    <section class="card-list">
+
+        <form asp-controller="Usuario" asp-action="Editar" method="post" enctype="multipart/form-data" class="form-usuario">
+        
+            <input asp-for="IdMusica" type="hidden">
+
+            <div class="area-foto">
+
+                <label for="foto" class="campo-foto" id="campo-foto">
+                    @*
+                    @if (!string.IsNullOrEmpty(Model.CaminhoFoto))
+                    {
+                        <img src="@Url.Content(Model.CaminhoFoto)" class="foto-atual" alt="Foto da música">
+                    } else{
+                        <i class="fa-solid fa-pencil"></i>
+                        <p>Adicionar foto</p>
+                        <span>Clique para selecionar uma imagem</span>
+                    }*@
+                </label>
+
+                <input asp-for="Foto" type="file" itemid="foto" accept=".jpeg, .jpg, .png, .webp">
+
+                <span asp-validation-for="Foto" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="campo-formulario">
+
+                <label asp-for="IdMusica"></label>
+                <input asp-for="IdMusica" type="number">
+
+                <span asp-validation-for="IdMusica" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="campo-form campo-titulo">
+
+                <label asp-for="NomeMusica"></label>
+                <label asp-for="NomeMusica" type="text"></label>
+
+                <span asp-validation-for="NomeMusica" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="campo-form">
+
+                <label asp-for="Descricao"></label>
+                <label asp-for="Descricao" type="text"></label>
+
+                <span asp-validation-for="Descricao" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="campo-form">
+
+                <label asp-for="DuracaoSegundos"></label>
+                <label asp-for="DuracaoSegundos" type="time"></label>
+
+                <span asp-validation-for="DuracaoSegundos" class="mensagem-erro"></span>
+            </div>
+
+            <div class="campo-form">
+
+                <label asp-for="DataLancamento"></label>
+                <label asp-for="DataLancamento" type="date  "></label>
+
+                <span asp-validation-for="DataLancamento" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="campo-form">
+
+                <label asp-for="IdArtista"></label>
+                <label asp-for="IdArtista" type="number"></label>
+
+                <span asp-validation-for="IdArtista" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="campo-form">
+
+                <label asp-for="IdAlbum"></label>
+                <label asp-for="IdAlbum" type="number"></label>
+
+                <span asp-validation-for="IdArtista" class="mensagem-erro"></span>
+
+            </div>
+
+
+        </form>
+    </section>
+
+</main>
