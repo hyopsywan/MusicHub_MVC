@@ -303,29 +303,50 @@ public partial class AppDbContext : DbContext
         });
 
         modelBuilder.Entity<Usuario>(entity =>
-        {
-            entity.HasKey(e => e.IdUsuario);
+{
+    entity.HasKey(e => e.IdUsuario);
 
-            entity.HasIndex(e => e.Email, "UQ_Usuario_Email").IsUnique();
+    entity.HasIndex(e => e.Email, "UQ_Usuario_Email").IsUnique();
 
-            entity.Property(e => e.CaminhoFoto)
-                .HasMaxLength(255)
-                .IsUnicode(false);
-            entity.Property(e => e.DataCadastro)
-                .HasDefaultValueSql("(getdate())", "DF_Usuario_DataCadastro")
-                .HasColumnType("datetime");
-            entity.Property(e => e.Email)
-                .HasMaxLength(150)
-                .IsUnicode(false);
-            entity.Property(e => e.NomeCivil).HasMaxLength(100);
-            entity.Property(e => e.NomeUsuario).HasMaxLength(100);
-            entity.Property(e => e.Senha)
-                .HasMaxLength(255)
-                .IsUnicode(false);
-            entity.Property(e => e.Telefone)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-        });
+    entity.Property(e => e.CaminhoFoto)
+        .HasMaxLength(255)
+        .IsUnicode(false);
+
+    entity.Property(e => e.CaminhoFotoBanner)
+        .HasMaxLength(255)
+        .IsUnicode(false);
+
+    entity.Property(e => e.Localizacao)
+        .HasMaxLength(100)
+        .IsUnicode(false);
+
+    entity.Property(e => e.Pronomes)
+        .HasMaxLength(30)
+        .IsUnicode(false);
+
+    entity.Property(e => e.Bio)
+        .HasMaxLength(500)
+        .IsUnicode(false);
+
+    entity.Property(e => e.DataCadastro)
+        .HasDefaultValueSql("(getdate())", "DF_Usuario_DataCadastro")
+        .HasColumnType("datetime");
+
+    entity.Property(e => e.Email)
+        .HasMaxLength(150)
+        .IsUnicode(false);
+
+    entity.Property(e => e.NomeCivil).HasMaxLength(100);
+    entity.Property(e => e.NomeUsuario).HasMaxLength(100);
+
+    entity.Property(e => e.Senha)
+        .HasMaxLength(255)
+        .IsUnicode(false);
+
+    entity.Property(e => e.Telefone)
+        .HasMaxLength(20)
+        .IsUnicode(false);
+});
 
         OnModelCreatingPartial(modelBuilder);
     }

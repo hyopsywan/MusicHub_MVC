@@ -10,3 +10,37 @@ document.addEventListener("DOMContentLoaded", () => {
         imagens[indiceAtual].classList.add("ativo");
     }, 4000);
 });
+
+// Carrossel de playlists favoritas
+const carrosselPlaylists = document.getElementById("carrosselPlaylists");
+const btnPlaylistPrev = document.getElementById("btnPlaylistPrev");
+const btnPlaylistNext = document.getElementById("btnPlaylistNext");
+
+if (carrosselPlaylists && btnPlaylistPrev && btnPlaylistNext) {
+
+    function atualizarSetasPlaylists() {
+        btnPlaylistPrev.disabled = carrosselPlaylists.scrollLeft <= 0;
+
+        btnPlaylistNext.disabled =
+            carrosselPlaylists.scrollLeft + carrosselPlaylists.clientWidth
+            >= carrosselPlaylists.scrollWidth - 2;
+    }
+
+    btnPlaylistNext.addEventListener("click", function () {
+        carrosselPlaylists.scrollBy({
+            left: carrosselPlaylists.clientWidth,
+            behavior: "smooth"
+        });
+    });
+
+    btnPlaylistPrev.addEventListener("click", function () {
+        carrosselPlaylists.scrollBy({
+            left: -carrosselPlaylists.clientWidth,
+            behavior: "smooth"
+        });
+    });
+
+    carrosselPlaylists.addEventListener("scroll", atualizarSetasPlaylists);
+
+    atualizarSetasPlaylists();
+}

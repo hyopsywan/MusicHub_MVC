@@ -111,7 +111,7 @@
                 @foreach (var item in Model.Musica.Avaliacao)
                 {
                     <article class="comentario">
-                        @* se nao exibir a foto q usuario colocar trocar o .CaminhoFoto para .CaminhoFotoPerfil*@
+                        @* CaminhoFoto = Caminho foto de perfil; CaminhoFotoBanner = Caminho foto do banner. *@
                         <img src="@Url.Content(item.IdOuvinteNavigation?.IdOuvinteNavigation?.CaminhoFoto ?? "~/imgs/musicas/usuario.png")" alt="Foto de perfil" class="avatar-comentario">
                         <div class="comentario-texto">
                             <div class="comentario-cabecalho">
