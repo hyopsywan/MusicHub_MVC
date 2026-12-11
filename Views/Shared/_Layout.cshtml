@@ -4,11 +4,12 @@
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
 }
 
-
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"]</title>
+    <title>@ViewData["Title"] - MusicHUB</title>
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" asp-append-version="true" />
     <!-- FontAwesome para os ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -22,7 +23,6 @@
 </head>
 <body>
 
-    <!-- HEADER LOGADO -->
     <header class="cabecalho">
         <!-- Lado Esquerdo -->
         <div class="cabecalho-esquerda">
@@ -34,13 +34,11 @@
 
             <nav class="navegacao">
                 <!-- Adiciona a classe 'ativo' dinamicamente conforme a página atual -->
-                <a asp-controller="Home" asp-action="Index" 
+                <a asp-controller="Home" asp-action="Index"
                    class="@(currentController == "Home" ? "ativo" : "")">Home</a>
 
-                <a asp-controller="Playlists" asp-action="Index" 
+                <a asp-controller="Playlists" asp-action="Index"
                    class="@(currentController == "Playlists" ? "ativo" : "")">Playlists</a>
-
-
             </nav>
         </div>
 
@@ -48,42 +46,41 @@
         <div class="cabecalho-direita">
             @if (User.Identity?.IsAuthenticated == true)
             {
-            <!-- Formulário de Busca integrado ao MVC -->
-            <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca">
-                <input type="search" name="q" class="busca-input" id="busca-input" 
-                       placeholder="O que você quer ouvir?" aria-label="Buscar músicas">
+                <!-- Formulário de Busca -->
+                <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca">
+                    <input type="search" name="q" class="busca-input" id="busca-input"
+                           placeholder="O que você quer ouvir?" aria-label="Buscar músicas">
 
-                <button type="button" class="botao-busca" id="botao-busca" aria-label="Abrir busca" aria-expanded="false">
-                    <img src="~/imgs/conta/PESQUISA.png" alt="Ícone de busca">
-                </button>
-            </form>
+                    <button type="button" class="botao-busca" id="botao-busca" aria-label="Abrir busca" aria-expanded="false">
+                        <img src="~/imgs/conta/PESQUISA.png" alt="Ícone de busca">
+                    </button>
+                </form>
 
-            <span class="divisor"></span>
+                <span class="divisor"></span>
 
-            <div class="perfil-wrapper">
-                <button type="button" class="perfil" id="botao-perfil" aria-haspopup="true" aria-expanded="false">
-                    <!-- Se usar autenticação real no futuro, troque "Patrick" por @User.Identity?.Name -->
-                    <span class="nome-usuario">@User.Identity?.Name</span>
-                    <img src="~/imgs/global/login.png" alt="Foto de perfil" class="avatar">
-                </button>
+                <div class="perfil-wrapper">
+                    <button type="button" class="perfil" id="botao-perfil" aria-haspopup="true" aria-expanded="false">
+                        <span class="nome-usuario">@User.Identity?.Name</span>
+                        <img src="~/imgs/global/login.png" alt="Foto de perfil" class="avatar">
+                    </button>
 
-                <!-- POP-UP -->
-                <div class="menu-perfil" id="menu-perfil" hidden>
-                    <a asp-controller="Conta" asp-action="Perfil" class="item-menu item-claro">
-                        Meu perfil <i class="fa-solid fa-chevron-right"></i>
-                    </a>
-                    <a asp-controller="Conta" asp-action="Configuracoes" class="item-menu item-claro">
-                        Configurações <i class="fa-solid fa-chevron-right"></i>
-                    </a>
-                    
-                    <!-- Sair como POST (usando a classe button.item-menu que você já preparou no CSS!) -->
-                    <form asp-controller="Login" asp-action="Logout" method="post">
-                        <button type="submit" class="item-menu item-sair">
-                            Sair <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </form>
+                    <!-- POP-UP -->
+                    <div class="menu-perfil" id="menu-perfil" hidden>
+                        <a asp-controller="Perfil" asp-action="Index" class="item-menu item-claro">
+                            Meu perfil <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                        <a asp-controller="Configuracoes" asp-action="Conta" class="item-menu item-claro">
+                            Configurações <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+
+                        <!-- Sair como POST -->
+                        <form asp-controller="Login" asp-action="Logout" method="post">
+                            <button type="submit" class="item-menu item-sair">
+                                Sair <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </form>
+                    </div>
                 </div>
-            </div>
             }
             else
             {
@@ -94,7 +91,7 @@
             }
         </div>
 
-        <!-- Responsividade  -->
+        <!-- Responsividade -->
         <button type="button" class="botao-menu" id="menu">
             <i class="fa-solid fa-bars"></i>
         </button>

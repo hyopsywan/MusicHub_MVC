@@ -21,7 +21,7 @@ public class PerfilController(AppDbContext context) : Controller
 
         var usuario = await context.Usuario.AsNoTracking()
             .Where(u => u.IdUsuario == idUsuario && !u.Excluido)
-            .Select(u => new { u.NomeUsuario, u.NomeCivil,u.Localizacao, u.Pronomes, u.CaminhoFotoPerfil, u.CaminhoFotoBanner })
+            .Select(u => new { u.NomeUsuario, u.NomeCivil,u.Localizacao, u.Pronomes, u.Bio, u.CaminhoFotoPerfil, u.CaminhoFotoBanner })
             .SingleOrDefaultAsync();
         if (usuario is null) return NotFound();
 
@@ -32,10 +32,10 @@ public class PerfilController(AppDbContext context) : Controller
             NomeCivil = usuario.NomeCivil,
             Localizacao = usuario.Localizacao,
             Pronomes = usuario.Pronomes,
+            Bio = usuario.Bio,
             Foto = usuario.CaminhoFotoPerfil!,
             Banner = usuario.CaminhoFotoBanner!
         };
-
         // Contadores (IdOuvinte == IdUsuario: PK compartilhada)
         model.Execucoes = await context.Reproducao.CountAsync(r => r.IdOuvinte == idUsuario);
         model.Playlists = await context.Playlist.CountAsync(p => p.IdOuvinte == idUsuario);

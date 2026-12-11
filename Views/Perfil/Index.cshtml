@@ -25,6 +25,10 @@
                 <h3 class="apelido">@Model.NomeCivil</h3>
                 <h4 class="apelido">@Model.Localizacao</h4>
                 <h5 class="apelido">@Model.Pronomes</h5>
+                @if (!string.IsNullOrWhiteSpace(Model.Bio))
+                {
+                    <h6 class="apelido bio">@Model.Bio</h6>
+                }
             </div>
         </div>
 
