@@ -53,6 +53,14 @@
                                  data-playlist-nome="@playlist.NomePlaylist">
                             <div class="card-playlist-capa-wrapper">
                                 <img src="@Url.Content(capaUrl)" alt="Capa @playlist.NomePlaylist" />
+
+                                @if (playlist.Privada)
+                                {
+                                    <span class="badge-playlist-privada" title="Playlist privada" aria-label="Playlist privada">
+                                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                    </span>
+                                }
+
                                 <button type="button"
                                         class="btn-card-excluir-playlist"
                                         data-playlist-id="@playlist.IdPlaylist"
@@ -168,7 +176,7 @@
 
 </div>
 
-<!-- MODAL 1: CRIAR PLAYLIST -->
+<!-- MODAL 1: CRIAR PLAYLIST (COM SELETOR PÚBLICO / PRIVADO) -->
 <div class="modal-overlay" id="modal-criar-playlist" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-criar" hidden>
     <div class="modal-card modal-criar-card">
         <div class="modal-cabecalho">
@@ -203,11 +211,26 @@
                            placeholder="Ex.: Rock Clássico" />
                 </div>
 
-                <div class="acoes-modal-criar">
-                    <button type="submit" class="btn-modal-primario" id="btn-confirmar-criar-playlist">
-                        Criar
-                    </button>
+                <!-- Seletor Pílula Público | Privado -->
+                <div class="campo-modal campo-visibilidade-modal">
+                    <div class="visibilidade-toggle" role="radiogroup" aria-label="Visibilidade da playlist">
+                        <label class="visibilidade-opcao">
+                            <input type="radio" name="Privada" id="radio-playlist-publica" value="false" checked />
+                            <span>Público</span>
+                        </label>
+
+                        <label class="visibilidade-opcao">
+                            <input type="radio" name="Privada" id="radio-playlist-privada" value="true" />
+                            <span>Privado</span>
+                        </label>
+                    </div>
                 </div>
+            </div>
+
+            <div class="acoes-modal-criar">
+                <button type="submit" class="btn-modal-primario" id="btn-confirmar-criar-playlist">
+                    Criar
+                </button>
             </div>
         </form>
     </div>
@@ -219,9 +242,12 @@
      role="dialog"
      aria-modal="true"
      aria-labelledby="titulo-modal-faixa"
+     data-url-buscar="@Url.Action("BuscarMusicas", "Playlists")"
+     data-url-adicionar="@Url.Action("AdicionarMusica", "Playlists")"
      data-auto-open-playlist-id="@TempData["PlaylistRecemCriadaId"]"
      data-auto-open-playlist-nome="@TempData["PlaylistRecemCriadaNome"]"
      hidden>
+
     <div class="modal-card modal-faixa-card">
         <form id="form-antiforgery-faixa" hidden>
             @Html.AntiForgeryToken()
