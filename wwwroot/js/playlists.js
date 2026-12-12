@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputNome = document.getElementById('input-nome-playlist');
     const inputCapa = document.getElementById('input-capa-playlist');
     const previewCapa = document.getElementById('preview-capa-playlist');
+    const radioPublica = document.getElementById('radio-playlist-publica');
     const btnCriar = document.getElementById('btn-confirmar-criar-playlist');
     let urlPreview = null;
 
@@ -56,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     registrarModal(modalCriar, [document.getElementById('btn-fechar-modal-criar')], () => {
         formCriar?.reset();
+        if (radioPublica) radioPublica.checked = true;
         limparPreview();
         if (btnCriar) {
             btnCriar.disabled = false;
@@ -86,7 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputBuscaFaixa = document.getElementById('input-busca-faixa');
     const listaFaixas = document.getElementById('lista-faixas-modal');
     const estadoVazioFaixas = document.getElementById('estado-vazio-faixas');
-    const tokenInput = document.querySelector('#form-antiforgery-faixa input[name="__RequestVerificationToken"]');
     let playlistAtualId = null;
     let debounceTimer = null;
 
@@ -194,9 +195,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     listaFaixas?.addEventListener('click', async (e) => {
-        const botao = e.target.closest('.btn-adicionar-faixa');
+        const item = e.target.closest('.item-faixa');
+        const botao = item?.querySelector('.btn-adicionar-faixa');
         if (!botao || botao.disabled || botao.classList.contains('adicionada') || !playlistAtualId) return;
 
+        const idMusica = Number(botao.dataset.musicaId || item.dataset.musicaId);
         const texto = botao.querySelector('span');
         const icone = botao.querySelector('i');
         botao.disabled = true;
@@ -204,16 +207,22 @@ document.addEventListener('DOMContentLoaded', () => {
         exibirFeedbackFaixa('');
 
         try {
-            const corpo = new URLSearchParams({ idPlaylist: String(playlistAtualId), idMusica: String(botao.dataset.musicaId) });
-            if (tokenInput?.value) corpo.append('__RequestVerificationToken', tokenInput.value);
-
-            const res = await fetch('/Playlists/AdicionarMusica', {
+            const res = await fetch('/Busca/AdicionarMusicaPlaylist', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-                body: corpo.toString()
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json; charset=UTF-8',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    idPlaylist: Number(playlistAtualId),
+                    idMusica
+                })
             });
             const dados = await res.json().catch(() => ({}));
-            if (!res.ok || !dados.sucesso) throw new Error(dados.mensagem || 'Erro ao adicionar faixa.');
+            if (!res.ok || !dados.sucesso) {
+                throw new Error(dados.mensagem || `Erro HTTP ${res.status} ao adicionar faixa.`);
+            }
 
             botao.classList.add('adicionada');
             if (icone) icone.className = 'fa-solid fa-check';

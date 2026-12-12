@@ -200,6 +200,24 @@
     transform: scale(1.04);
 }
 
+.badge-playlist-privada {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(25, 27, 50, 0.88);
+    color: var(--amarelo-destaque, #FDF286);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    pointer-events: none;
+}
+
 .btn-card-excluir-playlist {
     position: absolute;
     top: 10px;
@@ -280,12 +298,12 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 16px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    padding: 28px;
+    padding: 32px 36px;
     color: var(--cor-texto, #F5F5F5);
 }
 
 .modal-criar-card {
-    max-width: 660px;
+    max-width: 720px;
 }
 
 .modal-faixa-card {
@@ -308,7 +326,7 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 
 .modal-faixa-card .modal-cabecalho,
@@ -355,7 +373,7 @@
 .form-criar-playlist {
     display: grid;
     grid-template-columns: 220px 1fr;
-    gap: 28px;
+    gap: 32px;
     align-items: center;
 }
 
@@ -367,37 +385,37 @@
 .campo-foto-playlist {
     width: 220px;
     height: 220px;
-    border-radius: 14px;
+    border-radius: 18px;
     background-color: #D9D9D9;
-    color: var(--cor-fundo, #191B32);
-    border: 2px dashed rgba(25, 27, 50, 0.25);
+    color: #0B0C17;
+    border: 2px dashed var(--cor-botao, #87BBA2);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 14px;
     cursor: pointer;
     text-align: center;
-    padding: 16px;
+    padding: 18px;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .campo-foto-playlist:hover {
     transform: translateY(-2px);
-    border-color: var(--cor-botao, #87BBA2);
+    filter: brightness(0.97);
 }
 
 .campo-foto-playlist i {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
     color: var(--cor-botao, #87BBA2);
 }
 
 .campo-foto-playlist span {
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 1.05rem;
+    font-weight: 700;
 }
 
 .campo-foto-playlist.com-preview i,
@@ -408,7 +426,7 @@
 .coluna-campos-modal {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 18px;
 }
 
 .campo-modal {
@@ -418,47 +436,107 @@
 }
 
 .campo-modal label {
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #FFFFFF;
 }
 
 .campo-modal input[type="text"] {
     width: 100%;
     height: 44px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 0 14px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    padding: 10px 14px;
     font-family: inherit;
     font-size: 0.95rem;
-    background-color: #F5F5F5;
+    font-weight: 500;
+    background-color: #FFFFFF;
     color: var(--cor-fundo, #191B32);
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .campo-modal input[type="text"]:focus {
-    box-shadow: 0 0 0 3px rgba(135, 187, 162, 0.45);
+    border-color: var(--cor-botao, #87BBA2);
+    box-shadow: 0 0 0 3px rgba(135, 187, 162, 0.35);
+}
+
+/* Seletor Pílula Público | Privado */
+
+.campo-visibilidade-modal {
+    margin-top: 2px;
+}
+
+.visibilidade-toggle {
+    display: inline-flex;
+    align-items: center;
+    background: #FFFFFF;
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    width: fit-content;
+}
+
+.visibilidade-opcao {
+    position: relative;
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+.visibilidade-opcao input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.visibilidade-opcao span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    height: 30px;
+    padding: 0 18px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #B8B8B8;
+    background: #FFFFFF;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    user-select: none;
+}
+
+.visibilidade-opcao:hover span {
+    color: #6E8F7E;
+}
+
+.visibilidade-opcao input[type="radio"]:checked + span {
+    background: #77A88E;
+    color: #FFFFFF;
 }
 
 .acoes-modal-criar {
+    grid-column: 1 / -1;
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
+    margin-top: 6px;
 }
 
 .btn-modal-primario {
-    background-color: var(--cor-botao, #87BBA2);
+    min-width: 210px;
+    background-color: #CFE0CE;
     color: var(--cor-fundo, #191B32);
     border: none;
     border-radius: 999px;
-    padding: 10px 32px;
+    padding: 11px 36px;
     font-family: inherit;
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
-    transition: filter 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-modal-primario:hover {
-    filter: brightness(1.06);
+    background-color: var(--cor-botao, #87BBA2);
     transform: translateY(-1px);
 }
 
@@ -709,13 +787,17 @@
         gap: 36px;
     }
 
+    .modal-card {
+        padding: 24px 20px;
+    }
+
     .form-criar-playlist {
         grid-template-columns: 1fr;
     }
 
     .campo-foto-playlist {
-        width: 180px;
-        height: 180px;
+        width: 190px;
+        height: 190px;
     }
 
     .acoes-modal-criar {
