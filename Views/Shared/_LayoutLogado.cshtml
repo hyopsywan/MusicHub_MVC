@@ -1,6 +1,51 @@
+@using System.Security.Claims
+@using Microsoft.EntityFrameworkCore
+@using MusicHub_MVC.Data
+@inject AppDbContext _context
+
 @{
     var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+    var estaLogado = User.Identity?.IsAuthenticated == true;
+    var urlCadastro = Url.Action("Index", "Cadastro");
+
+    var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    MusicHub_MVC.Models.Usuario? usuarioLogado = null;
+
+    if (estaLogado)
+    {
+        if (int.TryParse(userIdClaim, out int idUsuario))
+        {
+            usuarioLogado = _context.Usuario
+                .AsNoTracking()
+                .FirstOrDefault(u => u.IdUsuario == idUsuario);
+        }
+        else if (!string.IsNullOrWhiteSpace(User.Identity?.Name))
+        {
+            usuarioLogado = _context.Usuario
+                .AsNoTracking()
+                .FirstOrDefault(u => u.NomeUsuario == User.Identity.Name);
+        }
+    }
+
+    var nomeExibicao = usuarioLogado?.NomeUsuario ?? User.Identity?.Name ?? "Usuário";
+
+    var iniciais = string.Concat(
+        nomeExibicao
+            .Split(new[] { ' ', '_' }, StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(n => n[0])
+    ).ToUpper();
+
+    if (string.IsNullOrEmpty(iniciais) && !string.IsNullOrWhiteSpace(nomeExibicao))
+    {
+        iniciais = nomeExibicao.Trim()[0].ToString().ToUpper();
+    }
+
+    var fotoPerfil = usuarioLogado?.CaminhoFotoPerfil;
+    var srcFotoPerfil = !string.IsNullOrWhiteSpace(fotoPerfil)
+        ? (fotoPerfil.StartsWith("~") || fotoPerfil.StartsWith("/") ? fotoPerfil : "~/" + fotoPerfil)
+        : null;
 }
 
 <!DOCTYPE html>
@@ -14,11 +59,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/cabecalho.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/popup-busca.css" asp-append-version="true" />
 
     @await RenderSectionAsync("Styles", required: false)
 </head>
-
-<body>
+<body data-autenticado="true" data-cadastro-url="@urlCadastro">
 
     <header class="cabecalho">
         <div class="cabecalho-esquerda">
@@ -38,9 +83,12 @@
         </div>
 
         <div class="cabecalho-direita">
-            <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca">
-                <input type="search" name="q" class="busca-input" id="busca-input" placeholder="O que você quer ouvir?"
-                       aria-label="Buscar músicas">
+
+            <!-- Campo de busca recolhível (expande para área maior ao abrir) -->
+            <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca" data-deslogado="false">
+                <input type="search" name="q" class="busca-input" id="busca-input" 
+                       placeholder="O que você quer ouvir?" aria-label="Buscar músicas, playlists e artistas" autocomplete="off">
+
 
                 <button type="button" class="botao-busca" id="botao-busca" aria-label="Abrir busca"
                         aria-expanded="false">
@@ -52,8 +100,16 @@
 
             <div class="perfil-wrapper">
                 <button type="button" class="perfil" id="botao-perfil" aria-haspopup="true" aria-expanded="false">
-                    <span class="nome-usuario">@User.Identity?.Name</span>
-                    <img src="~/imgs/global/login.png" alt="Foto de perfil" class="avatar">
+                     <span class="nome-usuario">@nomeExibicao</span>
+
+                        @if (!string.IsNullOrWhiteSpace(srcFotoPerfil))
+                        {
+                             <img src="@Url.Content(srcFotoPerfil)" alt="Foto de perfil" class="avatar">
+                        }
+                        else
+                        {
+                            <div class="avatar iniciais-usuario">@iniciais</div>
+                        }
                 </button>
 
                 <div class="menu-perfil" id="menu-perfil" hidden>
@@ -81,7 +137,11 @@
         @RenderBody()
     </main>
 
+    <!-- POP-UP DE PESQUISA GLOBAL -->
+    @await Html.PartialAsync("_PopupBusca")
+
     <script src="~/js/cabecalho.js" asp-append-version="true"></script>
+    <script src="~/js/popup-busca.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 

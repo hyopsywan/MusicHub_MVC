@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MusicHub_MVC.Data;
 using MusicHub_MVC.Models;
+using MusicHub_MVC.Services;
 
 // Carrega as variáveis de ambiente do arquivo .env (caso exista).
 Env.TraversePath().Load();
@@ -45,6 +46,9 @@ builder.Services.AddAuthorization();
 
 // Registra o serviço responsável pela geração e validação de hash de senhas.
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+
+// Registra o catálogo temporário de músicas para a tela de Playlists.
+builder.Services.AddScoped<IMusicaCatalogoService, MusicaCatalogoTemporarioService>();
 
 var app = builder.Build();
 

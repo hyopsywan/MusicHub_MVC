@@ -1,3 +1,4 @@
+
 @{
     Layout = "_LayoutLogado";
     ViewData["Title"] = "Início";
@@ -17,111 +18,191 @@
 <div class="container-logada">
 
     <!-- Playlists favoritas -->
-        <section class="secao-logada">
-            <h2>Suas Playlists favoritas</h2>
+    <section class="secao-logada">
+        <h2>Suas Playlists favoritas</h2>
 
-            <div class="grade-4-colunas">
+        <div class="carrossel-wrapper">
+
+            <button type="button"
+                    class="btn-carrossel btn-prev"
+                    id="btnPlaylistPrev"
+                    aria-label="Playlists anteriores"
+                    disabled>
+                ❮
+            </button>
+
+            <div class="carrossel-playlists" id="carrosselPlaylists">
+
                 <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
-                    <img src="~/imgs/home/playlist1.png" alt="Old K-pop" />
+                    <div class="imagem-playlist">
+                        <img src="~/imgs/home/playlist1.png" alt="Old K-pop" />
+                        <span class="estrela-favorito">★</span>
+                    </div>
+                    <p class="nome-playlist">Old K-pop</p>
                 </a>
 
                 <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
-                    <img src="~/imgs/home/playlist2.png" alt="Na estrada" />
+                    <div class="imagem-playlist">
+                        <img src="~/imgs/home/playlist2.png" alt="Post Rock" />
+                        <span class="estrela-favorito">★</span>
+                    </div>
+                    <p class="nome-playlist">Post Rock</p>
                 </a>
 
                 <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
-                    <img src="~/imgs/home/playlist3.png" alt="Hey Jude" />
+                    <div class="imagem-playlist">
+                        <img src="~/imgs/home/playlist3.png" alt="Noise Rock" />
+                        <span class="estrela-favorito">★</span>
+                    </div>
+                    <p class="nome-playlist">Noise Rock</p>
                 </a>
 
                 <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
-                    <img src="~/imgs/home/playlist4.png" alt="Be Humble" />
-                </a>
-            </div>
-        </section>
-
-        <!-- Descubra músicas por gênero -->
-        <section class="secao-logada">
-            <h2>Descubra músicas por gênero</h2>
-
-            <div class="grade-3-colunas">
-                <a asp-controller="Busca" asp-action="Index" asp-route-genero="Black Death Metal"
-                   class="card-genero-wide">
-                    <img src="~/imgs/home/descubra1.png" alt="Black Death Metal" />
-                    <span class="titulo-card">Black Death Metal</span>
+                    <div class="imagem-playlist">
+                        <img src="~/imgs/home/playlist4.png" alt="Hey_Jude" />
+                        <span class="estrela-favorito">★</span>
+                    </div>
+                    <p class="nome-playlist">Hey_Jude</p>
                 </a>
 
-                <a asp-controller="Busca" asp-action="Index" asp-route-genero="Synthwave" class="card-genero-wide">
-                    <img src="~/imgs/home/descubra2.png" alt="Synthwave" />
-                    <span class="titulo-card">Synthwave</span>
+                <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
+                    <div class="imagem-playlist">
+                        <img src="~/imgs/home/playlist5.png" alt="Playlist 5" />
+                        <span class="estrela-favorito">★</span>
+                    </div>
+                    <p class="nome-playlist">Playlist 5</p>
                 </a>
 
-                <a asp-controller="Busca" asp-action="Index" asp-route-genero="Folk" class="card-genero-wide">
-                    <img src="~/imgs/home/descubra3.png" alt="Folk" />
-                    <span class="titulo-card">Folk</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- Seus amigos estão ouvindo -->
-        <section class="secao-logada">
-            <h2>Seus amigos estão ouvindo</h2>
-
-            <div class="grade-4-colunas">
-                <a href="#" class="card-quadrado">
-                    <img src="~/imgs/home/amigos1.png" alt="Amigo 1" />
-                </a>
-                <a href="#" class="card-quadrado">
-                    <img src="~/imgs/home/amigos2.png" alt="Amigo 2" />
-                </a>
-                <a href="#" class="card-quadrado">
-                    <img src="~/imgs/home/amigos3.png" alt="Amigo 3" />
-                </a>
-                <a href="#" class="card-quadrado">
-                    <img src="~/imgs/home/amigos4.png" alt="Amigo 4" />
-                </a>
-            </div>
-        </section>
-
-        <!-- Secção 4: Siga seus artistas favoritos -->
-        <section class="secao-logada">
-            <h2>Siga seus artistas favoritos</h2>
-
-            <div class="grade-artistas">
-                <!-- Avatar circular do utilizador à esquerda -->
-                <div class="usuario-destaque">
-                    <img src="~/imgs/global/login2.png" alt="Imagem do usuário" />
-                </div>
-
-                <a href="#" class="card-artista">
-                    <img src="~/imgs/home/artistas1.png" alt="Bob Dylan" />
-                    <span class="nome-artista">BOB DYLAN</span>
+                <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
+                    <div class="imagem-playlist">
+                        <img src="~/imgs/home/playlist6.png" alt="Playlist 6" />
+                        <span class="estrela-favorito">★</span>
+                    </div>
+                    <p class="nome-playlist">Playlist 6</p>
                 </a>
 
-                <a href="#" class="card-artista">
-                    <img src="~/imgs/home/artistas2.png" alt="Behemoth" />
-                    <span class="nome-artista">BEHEMOTH</span>
+                <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
+                    <div class="imagem-playlist">
+                        <img src="~/imgs/home/playlist7.png" alt="Playlist 7" />
+                        <span class="estrela-favorito">★</span>
+                    </div>
+                    <p class="nome-playlist">Playlist 7</p>
                 </a>
 
-                <a href="#" class="card-artista">
-                    <img src="~/imgs/home/artistas3.png" alt="New Order" />
-                    <span class="nome-artista">NEW ORDER</span>
+                <a asp-controller="Playlists" asp-action="Detalhes" class="card-playlist">
+                    <div class="imagem-playlist">
+                        <img src="~/imgs/home/playlist8.png" alt="Playlist 8" />
+                        <span class="estrela-favorito">★</span>
+                    </div>
+                    <p class="nome-playlist">Playlist 8</p>
                 </a>
+
             </div>
 
-            <div class="acao-mais-artistas">
-                <a asp-controller="Busca" asp-action="Artistas" class="btn-mais-artistas">MAIS ARTISTAS</a>
-            </div>
-        </section>
+            <button type="button"
+                    class="btn-carrossel btn-next"
+                    id="btnPlaylistNext"
+                    aria-label="Próximas playlists">
+                ❯
+            </button>
 
-    </div>
+        </div>
+    </section>
+
+    <!-- Descubra músicas por gênero -->
+    <section class="secao-logada">
+        <h2>Descubra músicas por gênero</h2>
+
+        <div class="grade-3-colunas">
+            <a asp-controller="Busca" asp-action="Index"
+               asp-route-genero="Black Death Metal"
+               class="card-genero-wide">
+                <img src="~/imgs/home/descubra1.png" alt="Black Death Metal" />
+                <span class="titulo-card">Black Death Metal</span>
+            </a>
+
+            <a asp-controller="Busca" asp-action="Index"
+               asp-route-genero="Synthwave"
+               class="card-genero-wide">
+                <img src="~/imgs/home/descubra2.png" alt="Synthwave" />
+                <span class="titulo-card">Synthwave</span>
+            </a>
+
+            <a asp-controller="Busca" asp-action="Index"
+               asp-route-genero="Folk"
+               class="card-genero-wide">
+                <img src="~/imgs/home/descubra3.png" alt="Folk" />
+                <span class="titulo-card">Folk</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Seus amigos estão ouvindo -->
+    <section class="secao-logada">
+        <h2>Seus amigos estão ouvindo</h2>
+
+        <div class="grade-4-colunas">
+            <a href="#" class="card-quadrado">
+                <img src="~/imgs/home/amigos1.png" alt="Amigo 1" />
+            </a>
+
+            <a href="#" class="card-quadrado">
+                <img src="~/imgs/home/amigos2.png" alt="Amigo 2" />
+            </a>
+
+            <a href="#" class="card-quadrado">
+                <img src="~/imgs/home/amigos3.png" alt="Amigo 3" />
+            </a>
+
+            <a href="#" class="card-quadrado">
+                <img src="~/imgs/home/amigos4.png" alt="Amigo 4" />
+            </a>
+        </div>
+    </section>
+
+    <!-- Siga seus artistas favoritos -->
+    <section class="secao-logada">
+        <h2>Siga seus artistas favoritos</h2>
+
+        <div class="grade-artistas">
+
+            <!-- Avatar circular do utilizador à esquerda -->
+            <div class="usuario-destaque">
+                <img src="~/imgs/global/login2.png" alt="Imagem do usuário" />
+            </div>
+
+            <a href="#" class="card-artista">
+                <img src="~/imgs/home/artistas1.png" alt="Bob Dylan" />
+                <span class="nome-artista">BOB DYLAN</span>
+            </a>
+
+            <a href="#" class="card-artista">
+                <img src="~/imgs/home/artistas2.png" alt="Behemoth" />
+                <span class="nome-artista">BEHEMOTH</span>
+            </a>
+
+            <a href="#" class="card-artista">
+                <img src="~/imgs/home/artistas3.png" alt="New Order" />
+                <span class="nome-artista">NEW ORDER</span>
+            </a>
+
+        </div>
+
+        <div class="acao-mais-artistas">
+            <a asp-controller="Busca"
+               asp-action="Artistas"
+               class="btn-mais-artistas">
+                MAIS ARTISTAS
+            </a>
+        </div>
+    </section>
+
+</div>
 
 @* Footer *@
-    <partial name="_Footer" />
-
-
-
+<partial name="_Footer" />
 
 @* Scripts específicos da página home logada *@
-    @section Scripts {
+@section Scripts {
     <script src="~/js/home-logada.js" asp-append-version="true"></script>
-                    }
+}

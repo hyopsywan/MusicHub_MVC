@@ -1,0 +1,79 @@
+<!-- POP-UP DE PESQUISA GLOBAL E MODAL "ADICIONAR FAIXA" -->
+<div class="popup-busca-overlay" id="popup-busca-overlay" hidden aria-hidden="true">
+    <div class="popup-busca-wrapper-externo">
+        <div class="popup-busca-label-topo" id="popup-busca-label-topo" hidden>Adicionar Faixa</div>
+
+        <div class="popup-busca-modal modo-simples" id="popup-busca-modal" role="dialog" aria-modal="true" aria-labelledby="popup-busca-titulo">
+            <button type="button" class="popup-busca-fechar" id="popup-busca-fechar" aria-label="Fechar busca" title="Fechar (Esc)">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h2 class="popup-busca-titulo-modal" id="popup-busca-titulo">Adicionar Faixa</h2>
+
+            <!-- Barra de pesquisa longa em formato pílula -->
+            <div class="popup-busca-barra-wrapper">
+                <div class="popup-busca-barra">
+                    <i class="fa-solid fa-magnifying-glass popup-busca-icone" aria-hidden="true"></i>
+                    <input type="search"
+                           id="popup-busca-input"
+                           class="popup-busca-input"
+                           placeholder="O que você quer ouvir?"
+                           autocomplete="off"
+                           aria-label="O que você quer ouvir?" />
+                    <button type="button"
+                            id="popup-busca-limpar"
+                            class="popup-busca-limpar"
+                            aria-label="Limpar busca"
+                            hidden>
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Fileira de filtros: se nenhum específico for selecionado, "Todos" busca qualquer coisa pelo nome -->
+            <div class="popup-busca-filtros-bar">
+                <div class="popup-busca-chips" id="popup-busca-chips" role="group" aria-label="Filtrar resultados por categoria">
+                    <button type="button" class="popup-chip-filtro selecionado" data-filtro="todos" aria-pressed="true">
+                        Todos
+                    </button>
+                    <button type="button" class="popup-chip-filtro" data-filtro="musicas" aria-pressed="false">
+                        <i class="fa-solid fa-music"></i> Músicas
+                    </button>
+                    <button type="button" class="popup-chip-filtro" data-filtro="playlists" aria-pressed="false">
+                        <i class="fa-solid fa-list-ul"></i> Playlists
+                    </button>
+                    <button type="button" class="popup-chip-filtro" data-filtro="artistas" aria-pressed="false">
+                        <i class="fa-solid fa-microphone-lines"></i> Artistas
+                    </button>
+                </div>
+
+                <button type="button" class="popup-limpar-filtros" id="popup-limpar-filtros" hidden>
+                    Limpar filtros
+                </button>
+            </div>
+
+            <!-- Feedback rápido -->
+            <div class="popup-busca-toast" id="popup-busca-toast" hidden></div>
+
+            <!-- Área de resultados -->
+            <div class="popup-busca-conteudo" id="popup-busca-conteudo">
+                <div class="popup-busca-loading" id="popup-busca-loading" hidden>
+                    <i class="fa-solid fa-spinner fa-spin"></i> Buscando...
+                </div>
+
+                <div id="popup-busca-resultados" class="popup-busca-lista"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popover flutuante para escolher playlist ao clicar em "+" -->
+    <div class="popup-playlist-picker" id="popup-playlist-picker" hidden>
+        <div class="picker-cabecalho">
+            <span>Adicionar à playlist</span>
+            <button type="button" id="picker-fechar" aria-label="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="picker-lista" id="picker-lista"></div>
+    </div>
+</div>

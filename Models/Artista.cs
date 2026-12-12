@@ -9,6 +9,8 @@ public partial class Artista
 
     public string NomeArtista { get; set; } = null!;
 
+    public int? IdUsuario { get; set; } // perguntar pro chat se eh necessario msm esse idusuario pois ja tem a fk la embaixo q acessa um idusuario
+
     public virtual ICollection<Album> Album { get; set; } = new List<Album>();
 
     public virtual ICollection<ArtistaRedeSocial> ArtistaRedeSocial { get; set; } = new List<ArtistaRedeSocial>();

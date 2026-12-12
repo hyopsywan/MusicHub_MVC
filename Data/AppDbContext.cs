@@ -30,6 +30,8 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<Categoria> Categoria { get; set; }
 
+    public virtual DbSet<Denuncia> Denuncia { get; set; }
+
     public virtual DbSet<Estatistica> Estatistica { get; set; }
 
     public virtual DbSet<Favorito> Favorito { get; set; }
@@ -49,8 +51,12 @@ public partial class AppDbContext : DbContext
     public virtual DbSet<Usuario> Usuario { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=MusicHubDB;Trusted_Connection=True;TrustServerCertificate=True;");
+    {
+        if (!optionsBuilder.IsConfigured)
+        {
+            optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=MusicHubDB;Trusted_Connection=True;TrustServerCertificate=True;");
+        }
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -163,6 +169,30 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.NomeCategoria).HasMaxLength(50);
         });
 
+        modelBuilder.Entity<Denuncia>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.UsuarioId)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+
+            entity.Property(e => e.Motivo)
+                .HasMaxLength(200);
+
+            entity.Property(e => e.Descricao)
+                .HasMaxLength(500);
+
+            entity.Property(e => e.DataDenuncia)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+
+            entity.Property(e => e.Status)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasDefaultValue("Pendente");
+        });
+
         modelBuilder.Entity<Estatistica>(entity =>
         {
             entity.HasKey(e => e.IdEstatistica);
@@ -250,6 +280,7 @@ public partial class AppDbContext : DbContext
                 .HasDefaultValueSql("(getdate())", "DF_Playlist_Data")
                 .HasColumnType("datetime");
             entity.Property(e => e.NomePlaylist).HasMaxLength(100);
+            entity.Property(e => e.Privada).HasDefaultValue(false);
 
             entity.HasOne(d => d.IdOuvinteNavigation).WithMany(p => p.Playlist)
                 .HasForeignKey(d => d.IdOuvinte)
@@ -330,9 +361,23 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.CaminhoFotoPerfil)
                 .HasMaxLength(255)
                 .IsUnicode(false);
+
+            entity.Property(e => e.Localizacao)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+
+            entity.Property(e => e.Pronomes)
+                .HasMaxLength(30)
+                .IsUnicode(false);
+
+            entity.Property(e => e.Bio)
+                .HasMaxLength(500)
+                .IsUnicode(false);
+
             entity.Property(e => e.DataCadastro)
                 .HasDefaultValueSql("(getdate())", "DF_Usuario_DataCadastro")
                 .HasColumnType("datetime");
+
             entity.Property(e => e.Email)
                 .HasMaxLength(150)
                 .IsUnicode(false);
@@ -347,6 +392,7 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Senha)
                 .HasMaxLength(255)
                 .IsUnicode(false);
+
             entity.Property(e => e.Telefone)
                 .HasMaxLength(20)
                 .IsUnicode(false);
