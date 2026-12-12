@@ -1,4 +1,3 @@
-
 using System;
 using System.Linq;
 using System.Security.Claims;
@@ -36,9 +35,9 @@ public class DenunciaController : Controller
 
         denuncia.UsuarioId = usuarioId;
 
-        // Verifica se o comentário existe
-        bool comentarioExiste = await _context.Comentarios
-            .AnyAsync(c => c.Id == denuncia.ComentarioId);
+        // Verifica se o comentário existe na tabela Avaliacao
+        bool comentarioExiste = await _context.Avaliacao
+            .AnyAsync(a => a.IdAvaliacao == denuncia.ComentarioId && a.Comentario != null);
 
         if (!comentarioExiste)
         {

@@ -1,27 +1,79 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // --- 1. LÓGICA DA BUSCA EXPANSÍVEL ---
+    // --- 1. LÓGICA DA BUSCA RECOLHÍVEL NO CABEÇALHO ---
     const buscaContainer = document.getElementById("busca");
     const botaoBusca = document.getElementById("botao-busca");
     const buscaInput = document.getElementById("busca-input");
 
-    if (botaoBusca && buscaContainer && buscaInput) {
-        botaoBusca.addEventListener("click", (e) => {
-            const estaAberta = buscaContainer.classList.contains("aberta");
+    const estaDeslogado =
+        (buscaContainer && buscaContainer.dataset.deslogado === "true") ||
+        document.body.dataset.autenticado === "false";
+    const cadastroUrl =
+        (buscaContainer && buscaContainer.dataset.cadastroUrl) ||
+        document.body.dataset.cadastroUrl ||
+        "/Cadastro/Index";
 
-            if (!estaAberta) {
-                e.preventDefault(); // Não envia o form ao abrir
-                buscaContainer.classList.add("aberta");
-                botaoBusca.setAttribute("aria-expanded", "true");
-                buscaInput.focus();
-            } else if (buscaInput.value.trim() !== "") {
-                // Se já está aberta e tem texto digitado, envia a pesquisa!
-                buscaContainer.submit();
-            } else {
-                // Se está aberta e vazia, fecha
-                buscaContainer.classList.remove("aberta");
-                botaoBusca.setAttribute("aria-expanded", "false");
-            }
-        });
+    function redirecionarParaCadastro(e) {
+        if (e) e.preventDefault();
+        window.location.href = cadastroUrl;
+    }
+
+    function abrirBarraCabecalho() {
+        if (!buscaContainer || !botaoBusca || !buscaInput) return;
+        buscaContainer.classList.add("aberta");
+        botaoBusca.setAttribute("aria-expanded", "true");
+        buscaInput.focus();
+    }
+
+    function fecharBarraCabecalho() {
+        if (!buscaContainer || !botaoBusca) return;
+        buscaContainer.classList.remove("aberta");
+        botaoBusca.setAttribute("aria-expanded", "false");
+    }
+
+    window.fecharBarraCabecalho = fecharBarraCabecalho;
+
+    if (botaoBusca && buscaContainer && buscaInput) {
+        // Se o usuário estiver deslogado, qualquer clique para pesquisar manda para Cadastro
+        if (estaDeslogado) {
+            buscaContainer.addEventListener("click", redirecionarParaCadastro);
+            buscaContainer.addEventListener("submit", redirecionarParaCadastro);
+            botaoBusca.addEventListener("click", redirecionarParaCadastro);
+            buscaInput.addEventListener("focus", redirecionarParaCadastro);
+        } else {
+            botaoBusca.addEventListener("click", (e) => {
+                e.preventDefault();
+                const estaAberta = buscaContainer.classList.contains("aberta");
+
+                if (!estaAberta) {
+                    abrirBarraCabecalho();
+                } else if (typeof window.abrirPopupBusca === "function") {
+                    window.abrirPopupBusca({
+                        termo: buscaInput.value,
+                        modo: "simples"
+                    });
+                }
+            });
+
+            // Ao digitar no campo aberto do cabeçalho, abre o pop-up simples automaticamente
+            buscaInput.addEventListener("input", () => {
+                if (typeof window.abrirPopupBusca === "function") {
+                    window.abrirPopupBusca({
+                        termo: buscaInput.value,
+                        modo: "simples"
+                    });
+                }
+            });
+
+            // Fecha a barra recolhível ao clicar fora dela (quando o popup não está aberto)
+            document.addEventListener("click", (e) => {
+                const popupOverlay = document.getElementById("popup-busca-overlay");
+                const popupAberto = popupOverlay && !popupOverlay.hidden;
+
+                if (!popupAberto && !buscaContainer.contains(e.target) && buscaInput.value.trim() === "") {
+                    fecharBarraCabecalho();
+                }
+            });
+        }
     }
 
     // --- 2. LÓGICA DO POP-UP DE PERFIL ---
@@ -35,7 +87,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!estaAberto) {
                 menuPerfil.hidden = false;
-                // Pequeno delay para o navegador processar o display antes da transição de opacidade
                 requestAnimationFrame(() => {
                     menuPerfil.classList.add("aberto");
                 });
@@ -45,7 +96,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Fecha ao clicar fora do menu
         document.addEventListener("click", (e) => {
             if (!menuPerfil.contains(e.target) && !botaoPerfil.contains(e.target)) {
                 if (menuPerfil.classList.contains("aberto")) {
@@ -58,7 +108,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function fecharMenuPerfil() {
         menuPerfil.classList.remove("aberto");
         botaoPerfil.setAttribute("aria-expanded", "false");
-        // Espera a animação de 0.2s do CSS terminar para aplicar o hidden
         setTimeout(() => {
             if (!menuPerfil.classList.contains("aberto")) {
                 menuPerfil.hidden = true;
