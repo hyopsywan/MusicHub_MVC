@@ -265,6 +265,7 @@ public partial class AppDbContext : DbContext
                 .HasDefaultValueSql("(getdate())", "DF_Playlist_Data")
                 .HasColumnType("datetime");
             entity.Property(e => e.NomePlaylist).HasMaxLength(100);
+            entity.Property(e => e.Privada).HasDefaultValue(false);
 
             entity.HasOne(d => d.IdOuvinteNavigation).WithMany(p => p.Playlist)
                 .HasForeignKey(d => d.IdOuvinte)
@@ -336,9 +337,9 @@ public partial class AppDbContext : DbContext
 
             entity.HasIndex(e => e.Email, "UQ_Usuario_Email").IsUnique();
 
-            entity.Property(e => e.CaminhoFoto)
-                .HasMaxLength(255)
-                .IsUnicode(false);
+        entity.Property(e => e.CaminhoFotoPerfil)
+            .HasMaxLength(255)
+            .IsUnicode(false);
 
             entity.Property(e => e.CaminhoFotoBanner)
                 .HasMaxLength(255)

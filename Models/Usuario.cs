@@ -17,7 +17,7 @@ public partial class Usuario
 
     public string? NomeCivil { get; set; }
 
-    public string? CaminhoFoto { get; set; }
+    public string? CaminhoFotoPerfil { get; set; }
 
     public string? CaminhoFotoBanner { get; set; }
 

@@ -12,5 +12,7 @@ public class CriarPlaylistViewModel
     [StringLength(100, ErrorMessage = "O nome da playlist deve ter no máximo 100 caracteres.")]
     public string NomePlaylist { get; set; } = string.Empty;
 
+    public bool Privada { get; set; }
+
     public IFormFile? Capa { get; set; }
 }

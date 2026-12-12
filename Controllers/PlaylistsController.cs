@@ -31,6 +31,7 @@ public class PlaylistsController(
                 ? PlaylistCapaHelper.CapaPadraoUrl
                 : playlist.CapaPlaylist,
             Favorita = playlist.Favorita,
+            Privada = playlist.Privada,
             DataCriacao = playlist.DataCriacao,
             QuantidadeFaixas = playlist.PlaylistMusica.Count
         };
@@ -45,6 +46,7 @@ public class PlaylistsController(
             return Challenge();
         }
 
+        // Suas playlists: mostra públicas e privadas do próprio usuário
         var playlistsDoUsuario = await context.Playlist
             .Include(p => p.PlaylistMusica)
             .Where(p => p.IdOuvinte == idOuvinte.Value)
@@ -52,8 +54,10 @@ public class PlaylistsController(
             .AsNoTracking()
             .ToListAsync();
 
+        // Vitrines gerais: exibe apenas playlists públicas (!p.Privada)
         var playlistsRecentes = await context.Playlist
             .Include(p => p.PlaylistMusica)
+            .Where(p => !p.Privada)
             .OrderByDescending(p => p.DataCriacao)
             .Take(10)
             .AsNoTracking()
@@ -61,6 +65,7 @@ public class PlaylistsController(
 
         var playlistsMaisOuvidas = await context.Playlist
             .Include(p => p.PlaylistMusica)
+            .Where(p => !p.Privada)
             .OrderByDescending(p => p.PlaylistMusica.Count)
             .ThenByDescending(p => p.Favorita)
             .ThenByDescending(p => p.DataCriacao)
@@ -128,6 +133,7 @@ public class PlaylistsController(
             NomePlaylist = model.NomePlaylist.Trim(),
             CapaPlaylist = caminhoCapa,
             Favorita = false,
+            Privada = model.Privada,
             DataCriacao = DateTime.Now,
             IdOuvinte = idOuvinte.Value
         };
@@ -135,10 +141,37 @@ public class PlaylistsController(
         context.Playlist.Add(novaPlaylist);
         await context.SaveChangesAsync();
 
-        TempData["Sucesso"] = $"Playlist \"{novaPlaylist.NomePlaylist}\" criada com sucesso!";
+        var visibilidadeTexto = novaPlaylist.Privada ? "privada" : "pública";
+        TempData["Sucesso"] = $"Playlist {visibilidadeTexto} \"{novaPlaylist.NomePlaylist}\" criada com sucesso!";
         TempData["PlaylistRecemCriadaId"] = novaPlaylist.IdPlaylist;
         TempData["PlaylistRecemCriadaNome"] = novaPlaylist.NomePlaylist;
 
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AlterarPrivacidade(int idPlaylist, bool privada)
+    {
+        var idOuvinte = ObterIdOuvinteLogado();
+        if (!idOuvinte.HasValue)
+        {
+            return Challenge();
+        }
+
+        var playlist = await context.Playlist
+            .FirstOrDefaultAsync(p => p.IdPlaylist == idPlaylist && p.IdOuvinte == idOuvinte.Value);
+
+        if (playlist == null)
+        {
+            TempData["Erro"] = "Playlist não encontrada ou sem permissão.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        playlist.Privada = privada;
+        await context.SaveChangesAsync();
+
+        TempData["Sucesso"] = $"A playlist \"{playlist.NomePlaylist}\" agora é {(privada ? "privada" : "pública")}.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -204,36 +237,53 @@ public class PlaylistsController(
         return Json(faixas);
     }
 
-    [HttpPost]
+    [HttpPost("/Playlists/AdicionarMusica")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> AdicionarMusica(int idPlaylist, int idMusica)
+    public async Task<IActionResult> AdicionarMusica([FromBody] AdicionarFaixaRequest request)
     {
         var idOuvinte = ObterIdOuvinteLogado();
         if (!idOuvinte.HasValue)
         {
-            return Unauthorized();
+            return Unauthorized(new { sucesso = false, mensagem = "Faça login para adicionar faixas." });
         }
 
         var playlist = await context.Playlist
-            .FirstOrDefaultAsync(p => p.IdPlaylist == idPlaylist && p.IdOuvinte == idOuvinte.Value);
+            .FirstOrDefaultAsync(p => p.IdPlaylist == request.IdPlaylist && p.IdOuvinte == idOuvinte.Value);
 
         if (playlist == null)
         {
             return NotFound(new { sucesso = false, mensagem = "Playlist não encontrada ou sem permissão." });
         }
 
-        var adicionada = await musicaCatalogoService.AdicionarFaixaNaPlaylistAsync(idPlaylist, idMusica);
-        if (!adicionada)
+        var musicaExiste = await context.Musica
+            .AnyAsync(m => m.IdMusica == request.IdMusica);
+
+        if (!musicaExiste)
         {
             return BadRequest(new { sucesso = false, mensagem = "Música não encontrada." });
+        }
+
+        var jaExiste = await context.PlaylistMusica
+            .AnyAsync(pm => pm.IdPlaylist == request.IdPlaylist && pm.IdMusica == request.IdMusica);
+
+        if (!jaExiste)
+        {
+            context.PlaylistMusica.Add(new PlaylistMusica
+            {
+                IdPlaylist = request.IdPlaylist,
+                IdMusica = request.IdMusica,
+                DataAdicao = DateTime.Now
+            });
+
+            await context.SaveChangesAsync();
         }
 
         return Json(new
         {
             sucesso = true,
             mensagem = $"Faixa adicionada à playlist \"{playlist.NomePlaylist}\".",
-            idPlaylist,
-            idMusica
+            idPlaylist = request.IdPlaylist,
+            idMusica = request.IdMusica
         });
     }
 
@@ -241,5 +291,11 @@ public class PlaylistsController(
     public IActionResult Error()
     {
         return View();
+    }
+
+    public class AdicionarFaixaRequest
+    {
+        public int IdPlaylist { get; set; }
+        public int IdMusica { get; set; }
     }
 }

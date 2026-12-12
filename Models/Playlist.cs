@@ -5,6 +5,8 @@ namespace MusicHub_MVC.Models;
 
 public partial class Playlist
 {
+    public bool Privada { get; set; }
+
     public int IdPlaylist { get; set; }
 
     public string NomePlaylist { get; set; } = null!;
