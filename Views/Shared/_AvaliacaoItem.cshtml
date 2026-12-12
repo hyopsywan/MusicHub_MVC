@@ -1,0 +1,24 @@
+@using MusicHub_MVC.ViewModels
+@model AvaliacaoItemViewModel
+
+<div class="avaliacoe">
+    <img src="@(Model.Foto ?? "/imgs/global/login2.png")" alt="">
+    <div class="review">
+        <div class="review-info">
+            <h1>@Model.Autor</h1>
+            @if (Model.Estrelas > 0)
+            {
+                <article class="estrela">
+                    @for (var i = 0; i < Model.Estrelas; i++)
+                    {
+                        <img src="~/imgs/conta/star.png" alt="">
+                    }
+                </article>
+            }
+        </div>
+        <div class="comentario">
+            <p>@Model.Comentario</p>
+        </div>
+        <partial name="_MusicaItem" model="Model.Musica" />
+    </div>
+</div>

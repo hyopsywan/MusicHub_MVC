@@ -1,0 +1,26 @@
+/* Mensagens das telas de configuração */
+
+.erro-campo {
+    color: #ff7b7b;
+    font-size: 0.9em;
+}
+
+.alerta-sucesso {
+    max-width: 820px;
+    margin: 0 auto 20px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #8fbfa5;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Mantém os campos escuros no preenchimento automático */
+.caixa-input input:-webkit-autofill,
+.caixa-input input:-webkit-autofill:hover,
+.caixa-input input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 1000px #2a2640 inset;
+    caret-color: #ffffff;
+    border-radius: 10px;
+}
