@@ -263,6 +263,7 @@ public partial class AppDbContext : DbContext
                 .HasDefaultValueSql("(getdate())", "DF_Playlist_Data")
                 .HasColumnType("datetime");
             entity.Property(e => e.NomePlaylist).HasMaxLength(100);
+            entity.Property(e => e.Privada).HasDefaultValue(false);
 
             entity.HasOne(d => d.IdOuvinteNavigation).WithMany(p => p.Playlist)
                 .HasForeignKey(d => d.IdOuvinte)
