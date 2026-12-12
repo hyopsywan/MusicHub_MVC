@@ -39,6 +39,7 @@ namespace MusicHub_MVC.Controllers
         public async Task<IActionResult> Pesquisar(string? q, string? tipos)
         {
             var termo = (q ?? string.Empty).Trim();
+            int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int idOuvinteLogado);
 
             var listaTipos = (tipos ?? string.Empty)
                 .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
@@ -106,7 +107,7 @@ namespace MusicHub_MVC.Controllers
                 }
             }
 
-            // 2. PLAYLISTS (busca pelo NomePlaylist)
+            // 2. PLAYLISTS (oculta playlists privadas de outros usuários)
             var playlists = new List<object>();
             if (incluirPlaylists)
             {
@@ -114,6 +115,7 @@ namespace MusicHub_MVC.Controllers
                 {
                     var queryPlaylists = _context.Playlist
                         .AsNoTracking()
+                        .Where(p => !p.Privada || p.IdOuvinte == idOuvinteLogado)
                         .AsQueryable();
 
                     if (!string.IsNullOrEmpty(termo))
@@ -135,6 +137,7 @@ namespace MusicHub_MVC.Controllers
                             p.IdPlaylist,
                             p.NomePlaylist,
                             p.CapaPlaylist,
+                            p.Privada,
                             Criador = p.IdOuvinteNavigation != null && p.IdOuvinteNavigation.IdOuvinteNavigation != null
                                 ? p.IdOuvinteNavigation.IdOuvinteNavigation.NomeUsuario
                                 : "MusicHub",
@@ -149,6 +152,7 @@ namespace MusicHub_MVC.Controllers
                         titulo = p.NomePlaylist,
                         subtitulo = $"{p.Criador ?? "MusicHub"} • {p.TotalMusicas} {(p.TotalMusicas == 1 ? "faixa" : "faixas")}",
                         capa = string.IsNullOrWhiteSpace(p.CapaPlaylist) ? "/imgs/playlist/playlist1.png" : p.CapaPlaylist,
+                        privada = p.Privada,
                         infoDireita = $"{p.TotalMusicas} {(p.TotalMusicas == 1 ? "faixa" : "faixas")}",
                         url = Url.Action("Index", "Playlists", new { id = p.IdPlaylist })
                     }));
@@ -243,12 +247,11 @@ namespace MusicHub_MVC.Controllers
 
             // 4. Playlists do usuário logado (para o botão "+")
             var minhasPlaylists = new List<object>();
-            if (User.Identity?.IsAuthenticated == true &&
-                int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int idOuvinte))
+            if (User.Identity?.IsAuthenticated == true && idOuvinteLogado > 0)
             {
                 var lista = await _context.Playlist
                     .AsNoTracking()
-                    .Where(p => p.IdOuvinte == idOuvinte)
+                    .Where(p => p.IdOuvinte == idOuvinteLogado)
                     .OrderBy(p => p.NomePlaylist)
                     .Select(p => new { id = p.IdPlaylist, nome = p.NomePlaylist })
                     .ToListAsync();
