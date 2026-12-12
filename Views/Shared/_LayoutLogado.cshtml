@@ -1,6 +1,7 @@
 @{
     var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+    var urlCadastro = Url.Action("Index", "Cadastro") ?? "/Cadastro/Index";
 }
 
 <!DOCTYPE html>
@@ -13,10 +14,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/cabecalho.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/popup-busca.css" asp-append-version="true" />
 
     @await RenderSectionAsync("Styles", required: false)
 </head>
-<body>
+<body data-autenticado="true" data-cadastro-url="@urlCadastro">
 
     <header class="cabecalho">
         <div class="cabecalho-esquerda">
@@ -36,9 +38,10 @@
         </div>
 
         <div class="cabecalho-direita">
-            <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca">
+            <!-- Campo de busca recolhível (expande para área maior ao abrir) -->
+            <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca" data-deslogado="false">
                 <input type="search" name="q" class="busca-input" id="busca-input" 
-                       placeholder="O que você quer ouvir?" aria-label="Buscar músicas">
+                       placeholder="O que você quer ouvir?" aria-label="Buscar músicas, playlists e artistas" autocomplete="off">
 
                 <button type="button" class="botao-busca" id="botao-busca" aria-label="Abrir busca" aria-expanded="false">
                     <img src="~/imgs/conta/PESQUISA.png" alt="Ícone de busca">
@@ -78,7 +81,11 @@
         @RenderBody()
     </main>
 
+    <!-- POP-UP DE PESQUISA GLOBAL -->
+    @await Html.PartialAsync("_PopupBusca")
+
     <script src="~/js/cabecalho.js" asp-append-version="true"></script>
+    <script src="~/js/popup-busca.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
