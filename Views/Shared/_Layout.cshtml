@@ -2,9 +2,11 @@
     // Captura o Controller e a Action atuais para deixar o link do menu verde (.ativo)
     var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+    bool estaLogado = User.Identity?.IsAuthenticated == true;
+    var urlCadastro = Url.Action("Index", "Cadastro") ?? "/Cadastro/Index";
 }
-
-
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,13 +18,14 @@
     <!-- CSS -->
     <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/cabecalho.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/popup-busca.css" asp-append-version="true" />
 
     <!-- Permissão para CSS extra serem carregados -->
     @await RenderSectionAsync("Styles", required: false)
 </head>
-<body>
+<body data-autenticado="@(estaLogado ? "true" : "false")" data-cadastro-url="@urlCadastro">
 
-    <!-- HEADER LOGADO -->
+    <!-- HEADER -->
     <header class="cabecalho">
         <!-- Lado Esquerdo -->
         <div class="cabecalho-esquerda">
@@ -33,25 +36,21 @@
             <span class="divisor"></span>
 
             <nav class="navegacao">
-                <!-- Adiciona a classe 'ativo' dinamicamente conforme a página atual -->
                 <a asp-controller="Home" asp-action="Index" 
                    class="@(currentController == "Home" ? "ativo" : "")">Home</a>
 
                 <a asp-controller="Playlists" asp-action="Index" 
                    class="@(currentController == "Playlists" ? "ativo" : "")">Playlists</a>
-
-
             </nav>
         </div>
 
         <!-- Lado Direito -->
         <div class="cabecalho-direita">
-            @if (User.Identity?.IsAuthenticated == true)
-            {
-            <!-- Formulário de Busca integrado ao MVC -->
-            <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca">
+            <!-- Campo de busca recolhível (se deslogado, redireciona para Cadastro) -->
+            <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca"
+                  data-deslogado="@(!estaLogado ? "true" : "false")" data-cadastro-url="@urlCadastro">
                 <input type="search" name="q" class="busca-input" id="busca-input" 
-                       placeholder="O que você quer ouvir?" aria-label="Buscar músicas">
+                       placeholder="O que você quer ouvir?" aria-label="Buscar músicas, playlists e artistas" autocomplete="off">
 
                 <button type="button" class="botao-busca" id="botao-busca" aria-label="Abrir busca" aria-expanded="false">
                     <img src="~/imgs/conta/PESQUISA.png" alt="Ícone de busca">
@@ -60,30 +59,30 @@
 
             <span class="divisor"></span>
 
-            <div class="perfil-wrapper">
-                <button type="button" class="perfil" id="botao-perfil" aria-haspopup="true" aria-expanded="false">
-                    <!-- Se usar autenticação real no futuro, troque "Patrick" por @User.Identity?.Name -->
-                    <span class="nome-usuario">@User.Identity?.Name</span>
-                    <img src="~/imgs/global/login.png" alt="Foto de perfil" class="avatar">
-                </button>
+            @if (estaLogado)
+            {
+                <div class="perfil-wrapper">
+                    <button type="button" class="perfil" id="botao-perfil" aria-haspopup="true" aria-expanded="false">
+                        <span class="nome-usuario">@User.Identity?.Name</span>
+                        <img src="~/imgs/global/login.png" alt="Foto de perfil" class="avatar">
+                    </button>
 
-                <!-- POP-UP -->
-                <div class="menu-perfil" id="menu-perfil" hidden>
-                    <a asp-controller="Conta" asp-action="Perfil" class="item-menu item-claro">
-                        Meu perfil <i class="fa-solid fa-chevron-right"></i>
-                    </a>
-                    <a asp-controller="Conta" asp-action="Configuracoes" class="item-menu item-claro">
-                        Configurações <i class="fa-solid fa-chevron-right"></i>
-                    </a>
-                    
-                    <!-- Sair como POST (usando a classe button.item-menu que você já preparou no CSS!) -->
-                    <form asp-controller="Login" asp-action="Logout" method="post">
-                        <button type="submit" class="item-menu item-sair">
-                            Sair <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </form>
+                    <!-- POP-UP PERFIL -->
+                    <div class="menu-perfil" id="menu-perfil" hidden>
+                        <a asp-controller="Conta" asp-action="Perfil" class="item-menu item-claro">
+                            Meu perfil <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                        <a asp-controller="Conta" asp-action="Configuracoes" class="item-menu item-claro">
+                            Configurações <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                        
+                        <form asp-controller="Login" asp-action="Logout" method="post">
+                            <button type="submit" class="item-menu item-sair">
+                                Sair <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </form>
+                    </div>
                 </div>
-            </div>
             }
             else
             {
@@ -94,7 +93,7 @@
             }
         </div>
 
-        <!-- Responsividade  -->
+        <!-- Responsividade -->
         <button type="button" class="botao-menu" id="menu">
             <i class="fa-solid fa-bars"></i>
         </button>
@@ -105,8 +104,12 @@
         @RenderBody()
     </main>
 
-    <!-- JS Global do Cabeçalho -->
+    <!-- POP-UP DE PESQUISA -->
+    @await Html.PartialAsync("_PopupBusca")
+
+    <!-- JS Global do Cabeçalho e do Pop-up de Busca -->
     <script src="~/js/cabecalho.js" asp-append-version="true"></script>
+    <script src="~/js/popup-busca.js" asp-append-version="true"></script>
 
     <!-- Permite que páginas específicas carreguem seus JS extras -->
     @await RenderSectionAsync("Scripts", required: false)
