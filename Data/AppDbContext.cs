@@ -308,7 +308,7 @@ public partial class AppDbContext : DbContext
 
     entity.HasIndex(e => e.Email, "UQ_Usuario_Email").IsUnique();
 
-    entity.Property(e => e.CaminhoFoto)
+    entity.Property(e => e.CaminhoFotoPerfil)
         .HasMaxLength(255)
         .IsUnicode(false);
 

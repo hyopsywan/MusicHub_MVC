@@ -112,7 +112,7 @@
                 {
                     <article class="comentario">
                         @* CaminhoFoto = Caminho foto de perfil; CaminhoFotoBanner = Caminho foto do banner. *@
-                        <img src="@Url.Content(item.IdOuvinteNavigation?.IdOuvinteNavigation?.CaminhoFoto ?? "~/imgs/musicas/usuario.png")" alt="Foto de perfil" class="avatar-comentario">
+                        <img src="@Url.Content(item.IdOuvinteNavigation?.IdOuvinteNavigation?.CaminhoFotoPerfil ?? "~/imgs/musicas/usuario.png")" alt="Foto de perfil" class="avatar-comentario">
                         <div class="comentario-texto">
                             <div class="comentario-cabecalho">
                                 <h3>@item.IdOuvinteNavigation?.IdOuvinteNavigation?.NomeUsuario</h3>
