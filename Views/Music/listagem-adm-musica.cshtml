@@ -1,57 +1,98 @@
-@*TODO: refazer listagem adm musica cshtml*@
+﻿@model List<MusicHub_MVC.Models.Musica>
 
 @{
-    ViewData["Title"] = "Listagem de Livros";
-    ViewData["BodyClass"] = "pagina-listagem";
+    ViewData["Title"] = "Listagem de Músicas";
+    ViewData["BodyClass"] = "pagina-listagem-admin";
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/listagem-musica-adm.css">
+    <link rel="stylesheet" href="~/css/listagem-usuarios-admin.css" />
 }
 
-<partial name="__"/>
+<style>
+    .botao-acao-admin { padding: 8px 14px; border: 1px solid #f25c3b; border-radius: 8px; background: transparent; color: #f25c3b; cursor: pointer; }
+    .botao-acao-admin:hover { background: #f25c3b; color: #fff; }
+</style>
 
-<main class="conteudo-lista">
-
-    <section class="cabecalho-pg">
-        <h1>Listar Música</h1>
-        <p>Gerencie e acompanhe as músicas cadastradas</p>
+<main class="conteudo-listagem-admin">
+    <section class="cabecalho-listagem-admin">
+        <h1>Listagem de músicas</h1>
+        <p>Consulte as músicas cadastradas no MusicHUB.</p>
     </section>
 
-    <section class="listagem">
-
-        <div class="cabecalho-ls">
-            <h2>Título</h2>
-            <h2>Artista</h2>
-            <h2>Álbum</h2>
-            <h2>Gênero</h2>
+    <section class="card-listagem-admin">
+        <div class="area-busca-admin">
+            <label class="campo-busca-admin" for="busca-musicas">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="busca-musicas" type="search" placeholder="Buscar por música, artista ou álbum..." autocomplete="off" />
+            </label>
         </div>
 
-        <div class="lista-music">
-            
-            <article class="music">
-
-                <p class="titulo-music"></p>
-                <p class="artista-music"></p>
-            </article>
+        <div class="cabecalho-usuarios-admin">
+            <span>Música</span><span>Artista</span><span>Álbum</span><span>Gênero</span><span>Ação</span>
         </div>
 
-        <div class="rodape-ls">
+        <div class="lista-usuarios-admin">
+            @foreach (var m in Model)
+            {
+                <article class="linha-usuario-admin linha-musica" data-busca="@m.NomeMusica @m.IdArtistaNavigation.NomeArtista @m.IdAlbumNavigation?.NomeAlbum">
+                    <div class="identificacao-usuario-admin">
+                        @if (!string.IsNullOrWhiteSpace(m.IdAlbumNavigation?.CapaAlbum))
+                        {
+                            <img src="@Url.Content(m.IdAlbumNavigation.CapaAlbum)" alt="Capa de @m.NomeMusica" />
+                        }
+                        else
+                        {
+                            <span class="iniciais-usuario-admin">♪</span>
+                        }
+                        <div><strong>@m.NomeMusica</strong><small>#@m.IdMusica</small></div>
+                    </div>
+                    <span class="dado-usuario-admin">@m.IdArtistaNavigation.NomeArtista</span>
+                    <span class="dado-usuario-admin">@(m.IdAlbumNavigation?.NomeAlbum ?? "Sem álbum")</span>
+                    <span class="tipo-usuario-admin">@string.Join(", ", m.IdCategoria.Select(c => c.NomeCategoria))</span>
+                    <form asp-controller="Admin" asp-action="ExcluirMusica" asp-route-id="@m.IdMusica" method="post"
+                          onsubmit="return confirm('Excluir esta música? Não dá para desfazer.');">
+                        <button type="submit" class="botao-acao-admin">Excluir</button>
+                    </form>
+                </article>
+            }
+        </div>
 
-            <p class="quantidade-music">Mostrando 1 de 1 músicas</p>
-
-            <div class="paginacao">
-
-                <button class="botao-pg" id="pg-anterior">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-
-                <span class="pagina-atual">1</span>
-
-                <button class="botao-pagina" id="proxima-pg">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
+        <div class="paginacao-admin">
+            <p id="info-musicas"></p>
+            <div class="controles-paginacao-admin">
+                <button type="button" id="musicas-anterior" aria-label="Página anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                <span id="musicas-pagina">1</span>
+                <button type="button" id="musicas-proxima" aria-label="Próxima página"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
         </div>
     </section>
 </main>
+
+@section Scripts {
+    <script>
+        const linhas = [...document.querySelectorAll('.linha-musica')];
+        const busca = document.getElementById('busca-musicas');
+        const anterior = document.getElementById('musicas-anterior');
+        const proxima = document.getElementById('musicas-proxima');
+        let pagina = 1;
+
+        function mostrar() {
+            const termo = busca.value.trim().toLowerCase();
+            const achadas = linhas.filter(l => l.dataset.busca.toLowerCase().includes(termo));
+            const total = Math.max(1, Math.ceil(achadas.length / 5));
+            pagina = Math.min(pagina, total);
+            const visiveis = achadas.slice((pagina - 1) * 5, pagina * 5);
+            linhas.forEach(l => l.style.display = visiveis.includes(l) ? '' : 'none');
+            document.getElementById('info-musicas').textContent = `Mostrando ${visiveis.length} de ${achadas.length} músicas`;
+            document.getElementById('musicas-pagina').textContent = pagina;
+            anterior.disabled = pagina === 1;
+            proxima.disabled = pagina === total;
+        }
+
+        busca.addEventListener('input', () => { pagina = 1; mostrar(); });
+        anterior.addEventListener('click', () => { pagina--; mostrar(); });
+        proxima.addEventListener('click', () => { pagina++; mostrar(); });
+        mostrar();
+    </script>
+}

@@ -7,6 +7,7 @@
     var urlCadastro = Url.Action("Index", "Cadastro") ?? "/Cadastro/Index";
 
     bool ehArtista = false;
+    bool ehAdmin = false;
     string? minhaFoto = null;
     int meuId = 0;
 
@@ -14,6 +15,7 @@
     {
         // Quem é artista vai para a página e a configuração de artista
         ehArtista = Db.Artista.Any(a => a.IdArtista == meuId);
+        ehAdmin = Db.Administrador.Any(a => a.IdAdministrador == meuId);
         minhaFoto = Db.Usuario
             .Where(u => u.IdUsuario == meuId)
             .Select(u => u.CaminhoFotoPerfil)
@@ -58,6 +60,18 @@
 
                 <a asp-controller="Playlists" asp-action="Index"
                    class="@(currentController == "Playlists" ? "ativo" : "")">Playlists</a>
+
+                @if (ehAdmin)
+                {
+                    <a asp-controller="Admin" asp-action="Usuarios"
+                       class="@(currentAction == "Usuarios" ? "ativo" : "")">Usuários</a>
+
+                    <a asp-controller="Admin" asp-action="Musicas"
+                       class="@(currentAction == "Musicas" ? "ativo" : "")">Músicas</a>
+
+                    <a asp-controller="Admin" asp-action="Cadastrar"
+                       class="@(currentAction == "Cadastrar" ? "ativo" : "")">Novo admin</a>
+                }
             </nav>
         </div>
 
@@ -86,6 +100,12 @@
 
                     <!-- POP-UP PERFIL -->
                     <div class="menu-perfil" id="menu-perfil" hidden>
+                        @if (ehAdmin)
+                        {
+                            <a asp-controller="Admin" asp-action="Usuarios" class="item-menu item-claro">Usuários</a>
+                            <a asp-controller="Admin" asp-action="Musicas" class="item-menu item-claro">Músicas</a>
+                            <a asp-controller="Admin" asp-action="Cadastrar" class="item-menu item-claro">Novo administrador</a>
+                        }
                         @if (ehArtista)
                         {
                             <a asp-controller="Artistas" asp-action="Detalhes" asp-route-id="@meuId" class="item-menu item-claro">
