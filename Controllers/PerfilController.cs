@@ -21,7 +21,7 @@ public class PerfilController(AppDbContext context) : Controller
 
         var usuario = await context.Usuario.AsNoTracking()
             .Where(u => u.IdUsuario == idUsuario && !u.Excluido)
-            .Select(u => new { u.NomeUsuario, u.NomeCivil,u.Localizacao, u.Pronomes, u.Bio, u.CaminhoFoto, u.CaminhoFotoBanner })
+            .Select(u => new { u.NomeUsuario, u.NomeCivil,u.Localizacao, u.Pronomes, u.Bio, u.CaminhoFotoPerfil, u.CaminhoFotoBanner })
             .SingleOrDefaultAsync();
         if (usuario is null) return NotFound();
 
@@ -33,7 +33,7 @@ public class PerfilController(AppDbContext context) : Controller
             Localizacao = usuario.Localizacao,
             Pronomes = usuario.Pronomes,
             Bio = usuario.Bio,
-            Foto = usuario.CaminhoFoto!,
+            Foto = usuario.CaminhoFotoPerfil!,
             Banner = usuario.CaminhoFotoBanner!
         };
         // Contadores (IdOuvinte == IdUsuario: PK compartilhada)
@@ -57,13 +57,29 @@ public class PerfilController(AppDbContext context) : Controller
             })
             .ToListAsync();
 
-        // Playlists (mais recentes)
-        model.PlaylistsFavoritas = await context.Playlist.AsNoTracking()
-            .Where(p => p.IdOuvinte == idUsuario && p.Favorita)
+        // Playlists favoritas (as privadas só aparecem para o dono)
+        var meuPerfil = idUsuario == IdUsuarioLogado;
+        var playlists = await context.Playlist.AsNoTracking()
+            .Where(p => p.IdOuvinte == idUsuario && p.Favorita && (meuPerfil || !p.Privada))
             .OrderByDescending(p => p.DataCriacao)
             .Take(6)
-            .Select(p => p.CapaPlaylist)
+            .Select(p => new
+            {
+                p.NomePlaylist,
+                p.CapaPlaylist,
+                Artistas = p.PlaylistMusica
+                    .Select(pm => pm.IdMusicaNavigation.IdArtistaNavigation.NomeArtista)
+                    .ToList()
+            })
             .ToListAsync();
+        model.PlaylistsFavoritas = playlists
+            .Select(p => new PlaylistCardViewModel
+            {
+                Nome = p.NomePlaylist,
+                Capa = p.CapaPlaylist,
+                Artistas = string.Join(", ", p.Artistas.Distinct())
+            })
+            .ToList();
 
         // Artistas mais tocados nos últimos 30 dias
         var desde = DateTime.Now.AddDays(-30);
@@ -81,7 +97,7 @@ public class PerfilController(AppDbContext context) : Controller
             {
                 Id = a.IdArtista,
                 Nome = a.NomeArtista,
-                Foto = a.IdArtistaNavigation.CaminhoFoto!
+                Foto = a.IdArtistaNavigation.CaminhoFotoPerfil!
             })
             .ToListAsync();
         model.ArtistasMaisTocados = idsTop
@@ -107,7 +123,7 @@ public class PerfilController(AppDbContext context) : Controller
             .Select(a => new AvaliacaoItemViewModel
             {
                 Autor = usuario.NomeUsuario,
-                Foto = usuario.CaminhoFoto!,
+                Foto = usuario.CaminhoFotoPerfil!,
                 Comentario = a.Comentario!,
                 Estrelas = a.Nota,
                 Musica = new MusicaItemViewModel { Titulo = a.Titulo, Artista = a.Artista, Capa = a.Capa! }

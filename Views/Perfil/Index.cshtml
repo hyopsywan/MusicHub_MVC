@@ -1,4 +1,4 @@
-@using MusicHub_MVC.ViewModels
+﻿@using MusicHub_MVC.ViewModels
 @model PerfilViewModel
 @{
     Layout = "_LayoutLogado";
@@ -11,13 +11,14 @@
 
 <section class="perfil-user">
     <div class="banner">
-        <img src="@(Model.Banner ?? "/imgs/global/login2.png")" alt="Banner do perfil">
+        <img src="@(string.IsNullOrWhiteSpace(Model.Banner) ? Avatar.Logo : Model.Banner)"
+             style="@(string.IsNullOrWhiteSpace(Model.Banner) ? Avatar.EstiloLogo : "")" alt="Banner do perfil">
     </div>
 
     <div class="info-perfil">
         <div class="info-esquerda">
             <div class="foto-de-perfil">
-                <img src="@(Model.Foto ?? "/imgs/global/login2.png")" alt="Foto de perfil">
+                <img src="@Avatar.Foto(Model.Foto, Model.NomeUsuario)" alt="Foto de perfil">
             </div>
 
             <div class="nomes">
@@ -49,9 +50,13 @@
 <section class="favoritas">
     <h1>Playlists favoritas</h1>
     <div class="playlists">
-        @foreach (var capa in Model.PlaylistsFavoritas)
+        @foreach (var playlist in Model.PlaylistsFavoritas)
         {
-            <img src="@(capa ?? "/imgs/global/login2.png")" alt="">
+            <div class="card">
+                <img src="@(playlist.Capa ?? "/imgs/global/login2.png")" alt="@playlist.Nome">
+                <strong>@playlist.Nome</strong>
+                <span>@playlist.Artistas</span>
+            </div>
         }
     </div>
 
@@ -61,7 +66,8 @@
         @foreach (var artista in Model.ArtistasMaisTocados)
         {
             <a asp-controller="Artistas" asp-action="Detalhes" asp-route-id="@artista.Id" title="@artista.Nome">
-                <img src="@(artista.Foto ?? "/imgs/global/login2.png")" alt="@artista.Nome">
+                <img src="@Avatar.Foto(artista.Foto, artista.Nome)" alt="@artista.Nome">
+                <span>@artista.Nome</span>
             </a>
         }
     </div>

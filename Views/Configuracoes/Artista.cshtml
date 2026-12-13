@@ -1,4 +1,4 @@
-@using MusicHub_MVC.ViewModels
+﻿@using MusicHub_MVC.ViewModels
 @model ConfigArtistaViewModel
 @{
     Layout = "_LayoutLogado";
@@ -19,6 +19,8 @@
     <h1 class="titulo-pagina">Editar perfil do artista</h1>
 
     <partial name="_MensagemSucesso" />
+
+    <p><a asp-controller="Configuracoes" asp-action="Conta" style="color: inherit;">Editar foto de perfil e dados da conta</a></p>
 
     <form asp-controller="Configuracoes" asp-action="Artista" method="post" enctype="multipart/form-data" class="form-config">
         <div asp-validation-summary="ModelOnly" class="erro-campo"></div>

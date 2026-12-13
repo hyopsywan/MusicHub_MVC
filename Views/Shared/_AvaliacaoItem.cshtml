@@ -1,8 +1,8 @@
-@using MusicHub_MVC.ViewModels
+﻿@using MusicHub_MVC.ViewModels
 @model AvaliacaoItemViewModel
 
 <div class="avaliacoe">
-    <img src="@(Model.Foto ?? "/imgs/global/login2.png")" alt="">
+    <img src="@MusicHub_MVC.ViewModels.Avatar.Foto(Model.Foto, Model.Autor)" alt="">
     <div class="review">
         <div class="review-info">
             <h1>@Model.Autor</h1>

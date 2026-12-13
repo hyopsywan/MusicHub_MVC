@@ -18,7 +18,7 @@ public class ArtistasController(AppDbContext context) : Controller
             {
                 a.NomeArtista,
                 Banner = a.IdArtistaNavigation.CaminhoFotoBanner,
-                Foto = a.IdArtistaNavigation.CaminhoFoto,
+                Foto = a.IdArtistaNavigation.CaminhoFotoPerfil,
                 Bio = a.IdArtistaNavigation.Bio
             })
             .SingleOrDefaultAsync();
@@ -107,7 +107,7 @@ public class ArtistasController(AppDbContext context) : Controller
                     a.Comentario,
                     a.Nota,
                     Autor = a.IdOuvinteNavigation.IdOuvinteNavigation.NomeUsuario,
-                    Foto = a.IdOuvinteNavigation.IdOuvinteNavigation.CaminhoFoto,
+                    Foto = a.IdOuvinteNavigation.IdOuvinteNavigation.CaminhoFotoPerfil,
                     Titulo = a.IdMusicaNavigation.NomeMusica,
                     Capa = a.IdMusicaNavigation.IdAlbumNavigation != null
                         ? a.IdMusicaNavigation.IdAlbumNavigation.CapaAlbum : null

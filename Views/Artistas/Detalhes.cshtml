@@ -1,4 +1,4 @@
-@using MusicHub_MVC.ViewModels
+﻿@using MusicHub_MVC.ViewModels
 @model ArtistaPerfilViewModel
 @{
     Layout = "_LayoutLogado";
@@ -22,7 +22,8 @@
 
 <section class="perfil-user">
     <div class="banner">
-        <img src="@(Model.Banner ?? "/imgs/global/login2.png")" alt="Banner do perfil">
+        <img src="@(string.IsNullOrWhiteSpace(Model.Banner) ? Avatar.Logo : Model.Banner)"
+             style="@(string.IsNullOrWhiteSpace(Model.Banner) ? Avatar.EstiloLogo : "")" alt="Banner do perfil">
     </div>
 
     <div class="info-perfil">
@@ -65,7 +66,8 @@
     <h1>Sobre</h1>
     <div class="sobre sobre-conteudo">
         <div class="sobre-esquerda">
-            <img src="@(Model.Foto ?? "/imgs/global/login2.png")" alt="@Model.Nome">
+            <img src="@(string.IsNullOrWhiteSpace(Model.Banner) ? Avatar.Logo : Model.Banner)"
+                 style="@(string.IsNullOrWhiteSpace(Model.Banner) ? Avatar.EstiloLogo : "")" alt="@Model.Nome">
             <div class="sobre-info">
                 <div class="ouvinte">
                     <h1>Ouvintes mensais</h1>

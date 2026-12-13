@@ -637,3 +637,8 @@ font-size: 0.7em ;
     }
 
 }
+
+/* Banner centralizado */
+.perfil-user { width: calc(100% - 80px); max-width: 1500px; margin: 20px auto 0; }
+.banner img { object-position: center; border-radius: 14px; }
+.sobre-esquerda img { object-position: center; }

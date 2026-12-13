@@ -429,3 +429,18 @@
     }
 
 }
+
+/* Banner centralizado */
+.perfil-user { width: calc(100% - 80px); max-width: 1500px; margin: 20px auto 0; }
+.banner img { object-position: center; border-radius: 14px; }
+@media (min-width: 769px) {
+    .banner img { height: 300px; }
+    .foto-de-perfil { top: 220px; }
+}
+/* Cartões com nome embaixo */
+.playlists, .artistas { justify-content: flex-start; flex-wrap: wrap; gap: 40px; }
+.playlists .card { display: flex; flex-direction: column; gap: 4px; width: 200px; }
+.playlists .card img { width: 200px; height: 200px; object-fit: cover; border-radius: 10px; }
+.card span { color: #999999; font-size: 0.85em; }
+.artistas a { display: flex; flex-direction: column; gap: 6px; width: 180px; color: #ffffff; text-decoration: none; text-align: center; }
+.artistas a img { width: 180px; height: 220px; object-fit: cover; border-radius: 10px; }

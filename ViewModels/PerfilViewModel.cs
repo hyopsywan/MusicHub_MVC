@@ -17,7 +17,14 @@ public class PerfilViewModel
     public int Comentarios { get; set; }
 
     public List<MusicaItemViewModel> FaixasRecentes { get; set; } = [];
-    public List<string?> PlaylistsFavoritas { get; set; } = [];
+    public List<PlaylistCardViewModel> PlaylistsFavoritas { get; set; } = [];
     public List<ArtistaCardViewModel> ArtistasMaisTocados { get; set; } = [];
     public List<AvaliacaoItemViewModel> UltimasAvaliacoes { get; set; } = [];
+}
+
+public class PlaylistCardViewModel
+{
+    public string Nome { get; set; } = string.Empty;
+    public string? Capa { get; set; }
+    public string Artistas { get; set; } = string.Empty;
 }

@@ -36,7 +36,7 @@ public class ConfiguracoesController(AppDbContext context, IWebHostEnvironment e
             Localizacao = u.Localizacao,
             Pronomes = u.Pronomes,
             Bio = u.Bio,
-            FotoAtual = u.CaminhoFoto,
+            FotoAtual = u.CaminhoFotoPerfil,
             BannerAtual = u.CaminhoFotoBanner
         });
     }
@@ -48,7 +48,7 @@ public class ConfiguracoesController(AppDbContext context, IWebHostEnvironment e
         var u = await context.Usuario.SingleOrDefaultAsync(x => x.IdUsuario == id && !x.Excluido);
         if (u is null) return NotFound();
 
-        model.FotoAtual = u.CaminhoFoto;
+        model.FotoAtual = u.CaminhoFotoPerfil;
         model.BannerAtual = u.CaminhoFotoBanner;
 
         AdicionarErroImagem(nameof(model.Foto), model.Foto);
@@ -62,7 +62,7 @@ public class ConfiguracoesController(AppDbContext context, IWebHostEnvironment e
             return View(model);
         }
 
-        string? fotoAntiga = u.CaminhoFoto, bannerAntigo = u.CaminhoFotoBanner;
+        string? fotoAntiga = u.CaminhoFotoPerfil, bannerAntigo = u.CaminhoFotoBanner;
         string? fotoNova = null, bannerNovo = null;
 
         u.NomeUsuario = model.NomeUsuario!.Trim();
@@ -73,7 +73,7 @@ public class ConfiguracoesController(AppDbContext context, IWebHostEnvironment e
         u.Bio = VazioParaNulo(model.Bio)!;
 
         if (model.Foto is { Length: > 0 })
-            u.CaminhoFoto = fotoNova = await SalvarImagemAsync(model.Foto, "perfil");
+            u.CaminhoFotoPerfil = fotoNova = await SalvarImagemAsync(model.Foto, "perfil");
         if (model.Banner is { Length: > 0 })
             u.CaminhoFotoBanner = bannerNovo = await SalvarImagemAsync(model.Banner, "banner");
 
@@ -249,7 +249,7 @@ public class ConfiguracoesController(AppDbContext context, IWebHostEnvironment e
             new Claim(ClaimTypes.NameIdentifier, u.IdUsuario.ToString()),
             new Claim(ClaimTypes.Name, u.NomeUsuario),
             new Claim(ClaimTypes.Email, u.Email),
-            new("FotoPerfil", u.CaminhoFoto ?? "")
+            new("FotoPerfil", u.CaminhoFotoPerfil ?? "")
         };
         var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
