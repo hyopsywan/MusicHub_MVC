@@ -1,9 +1,42 @@
 @model MusicHub_MVC.ViewModels.PlaylistsIndexViewModel
 
 @{
-    Layout = "_LayoutLogado";
+    Layout = "_Layout";
     ViewData["Title"] = "Minhas Playlists";
     const string capaPadrao = "/imgs/playlist/capa-padrao.svg";
+}
+
+@functions {
+    private static readonly Dictionary<string, string> CapasHomePorNome = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Old K-pop"] = "/imgs/home/playlist1.png",
+        ["Post Rock"] = "/imgs/home/playlist2.png",
+        ["Noise Rock"] = "/imgs/home/playlist3.png",
+        ["Hey_Jude"] = "/imgs/home/playlist4.png",
+        ["From the Crypt"] = "/imgs/home/playlist5.png",
+        ["Noir Synth"] = "/imgs/home/playlist6.png",
+        ["Be Humble"] = "/imgs/home/playlist7.png",
+        ["Metalcore"] = "/imgs/home/playlist8.png"
+    };
+
+    private static string ResolverCapaPlaylist(string? capaBanco, string? nomePlaylist)
+    {
+        const string capaPadraoLocal = "/imgs/playlist/capa-padrao.svg";
+
+        if (!string.IsNullOrWhiteSpace(capaBanco) &&
+            !string.Equals(capaBanco, capaPadraoLocal, StringComparison.OrdinalIgnoreCase))
+        {
+            return capaBanco;
+        }
+
+        if (!string.IsNullOrWhiteSpace(nomePlaylist) &&
+            CapasHomePorNome.TryGetValue(nomePlaylist.Trim(), out var capaHome))
+        {
+            return capaHome;
+        }
+
+        return capaPadraoLocal;
+    }
 }
 
 @section Styles {
@@ -46,13 +79,18 @@
                 <div class="carrossel-playlists">
                     @foreach (var playlist in Model.SuasPlaylists)
                     {
-                        var capaUrl = string.IsNullOrWhiteSpace(playlist.CapaPlaylist) ? capaPadrao : playlist.CapaPlaylist;
+                        var capaUrl = ResolverCapaPlaylist(playlist.CapaPlaylist, playlist.NomePlaylist);
 
                         <article class="card-playlist card-sua-playlist"
                                  data-playlist-id="@playlist.IdPlaylist"
                                  data-playlist-nome="@playlist.NomePlaylist">
                             <div class="card-playlist-capa-wrapper">
-                                <img src="@Url.Content(capaUrl)" alt="Capa @playlist.NomePlaylist" />
+                                <a asp-controller="Playlists"
+                                   asp-action="Detalhes"
+                                   asp-route-id="@playlist.IdPlaylist"
+                                   class="link-capa-playlist">
+                                    <img src="@Url.Content(capaUrl)" alt="Capa @playlist.NomePlaylist" />
+                                </a>
 
                                 @if (playlist.Privada)
                                 {
@@ -85,7 +123,10 @@
                                     <span>Adicionar faixas</span>
                                 </button>
                             </div>
-                            <p class="nome-playlist">@playlist.NomePlaylist</p>
+                            <a asp-controller="Playlists"
+                               asp-action="Detalhes"
+                               asp-route-id="@playlist.IdPlaylist"
+                               class="nome-playlist">@playlist.NomePlaylist</a>
                         </article>
                     }
                 </div>
@@ -116,13 +157,19 @@
                 <div class="carrossel-playlists">
                     @foreach (var playlist in Model.PlaylistsRecentes)
                     {
-                        var capaUrl = string.IsNullOrWhiteSpace(playlist.CapaPlaylist) ? capaPadrao : playlist.CapaPlaylist;
+                        var capaUrl = ResolverCapaPlaylist(playlist.CapaPlaylist, playlist.NomePlaylist);
 
                         <article class="card-playlist" data-playlist-id="@playlist.IdPlaylist">
-                            <div class="card-playlist-capa-wrapper">
+                            <a asp-controller="Playlists"
+                               asp-action="Detalhes"
+                               asp-route-id="@playlist.IdPlaylist"
+                               class="card-playlist-capa-wrapper">
                                 <img src="@Url.Content(capaUrl)" alt="Capa @playlist.NomePlaylist" />
-                            </div>
-                            <p class="nome-playlist">@playlist.NomePlaylist</p>
+                            </a>
+                            <a asp-controller="Playlists"
+                               asp-action="Detalhes"
+                               asp-route-id="@playlist.IdPlaylist"
+                               class="nome-playlist">@playlist.NomePlaylist</a>
                         </article>
                     }
                 </div>
@@ -152,13 +199,19 @@
                 <div class="carrossel-playlists">
                     @foreach (var playlist in Model.PlaylistsMaisOuvidas)
                     {
-                        var capaUrl = string.IsNullOrWhiteSpace(playlist.CapaPlaylist) ? capaPadrao : playlist.CapaPlaylist;
+                        var capaUrl = ResolverCapaPlaylist(playlist.CapaPlaylist, playlist.NomePlaylist);
 
                         <article class="card-playlist" data-playlist-id="@playlist.IdPlaylist">
-                            <div class="card-playlist-capa-wrapper">
+                            <a asp-controller="Playlists"
+                               asp-action="Detalhes"
+                               asp-route-id="@playlist.IdPlaylist"
+                               class="card-playlist-capa-wrapper">
                                 <img src="@Url.Content(capaUrl)" alt="Capa @playlist.NomePlaylist" />
-                            </div>
-                            <p class="nome-playlist">@playlist.NomePlaylist</p>
+                            </a>
+                            <a asp-controller="Playlists"
+                               asp-action="Detalhes"
+                               asp-route-id="@playlist.IdPlaylist"
+                               class="nome-playlist">@playlist.NomePlaylist</a>
                         </article>
                     }
                 </div>

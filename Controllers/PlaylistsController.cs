@@ -86,6 +86,37 @@ public class PlaylistsController(
         return View(viewModel);
     }
 
+    [HttpGet]
+    public async Task<IActionResult> Detalhes(int id)
+    {
+        var idOuvinte = ObterIdOuvinteLogado();
+
+        var playlist = await context.Playlist
+            .Include(p => p.IdOuvinteNavigation)
+                .ThenInclude(o => o.IdOuvinteNavigation)
+            .Include(p => p.PlaylistMusica)
+                .ThenInclude(pm => pm.IdMusicaNavigation)
+                    .ThenInclude(m => m.IdArtistaNavigation)
+            .Include(p => p.PlaylistMusica)
+                .ThenInclude(pm => pm.IdMusicaNavigation)
+                    .ThenInclude(m => m.IdAlbumNavigation)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.IdPlaylist == id);
+
+        if (playlist == null)
+        {
+            return NotFound();
+        }
+
+        if (playlist.Privada && (!idOuvinte.HasValue || playlist.IdOuvinte != idOuvinte.Value))
+        {
+            TempData["Erro"] = "Esta playlist é privada.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        return View(playlist);
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Criar(CriarPlaylistViewModel model)

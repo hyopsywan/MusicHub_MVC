@@ -1,17 +1,26 @@
 ﻿@using System.Security.Claims
 @inject MusicHub_MVC.Data.AppDbContext Db
 @{
-    // Quem é artista vai para a página e a configuração de artista
-    var ehArtista = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var meuId)
-        && Db.Artista.Any(a => a.IdArtista == meuId);
-    var minhaFoto = Db.Usuario.Where(u => u.IdUsuario == meuId).Select(u => u.CaminhoFotoPerfil).FirstOrDefault();
-}
-@{
-    // Captura o Controller e a Action atuais para deixar o link do menu verde (.ativo)
     var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
     bool estaLogado = User.Identity?.IsAuthenticated == true;
     var urlCadastro = Url.Action("Index", "Cadastro") ?? "/Cadastro/Index";
+
+    bool ehArtista = false;
+    string? minhaFoto = null;
+    int meuId = 0;
+
+    if (estaLogado && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out meuId))
+    {
+        // Quem é artista vai para a página e a configuração de artista
+        ehArtista = Db.Artista.Any(a => a.IdArtista == meuId);
+        minhaFoto = Db.Usuario
+            .Where(u => u.IdUsuario == meuId)
+            .Select(u => u.CaminhoFotoPerfil)
+            .FirstOrDefault();
+    }
+
+    var homeAction = estaLogado ? "HomeLogada" : "Index";
 }
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -37,17 +46,17 @@
     <header class="cabecalho">
         <!-- Lado Esquerdo -->
         <div class="cabecalho-esquerda">
-            <a asp-controller="Home" asp-action="Index" class="logo">
-                <img id="logo-cabecalho" src="~/imgs/global/logo.svg" alt="Logo do site">
+            <a asp-controller="Home" asp-action="@homeAction" class="logo">
+                <img id="logo-cabecalho" src="~/imgs/global/logo.svg" alt="Logo MusicHUB">
             </a>
 
             <span class="divisor"></span>
 
             <nav class="navegacao">
-                <a asp-controller="Home" asp-action="Index" 
+                <a asp-controller="Home" asp-action="@homeAction"
                    class="@(currentController == "Home" ? "ativo" : "")">Home</a>
 
-                <a asp-controller="Playlists" asp-action="Index" 
+                <a asp-controller="Playlists" asp-action="Index"
                    class="@(currentController == "Playlists" ? "ativo" : "")">Playlists</a>
             </nav>
         </div>
@@ -57,7 +66,7 @@
             <!-- Campo de busca recolhível (se deslogado, redireciona para Cadastro) -->
             <form asp-controller="Busca" asp-action="Index" method="get" class="busca" id="busca"
                   data-deslogado="@(!estaLogado ? "true" : "false")" data-cadastro-url="@urlCadastro">
-                <input type="search" name="q" class="busca-input" id="busca-input" 
+                <input type="search" name="q" class="busca-input" id="busca-input"
                        placeholder="O que você quer ouvir?" aria-label="Buscar músicas, playlists e artistas" autocomplete="off">
 
                 <button type="button" class="botao-busca" id="botao-busca" aria-label="Abrir busca" aria-expanded="false">
@@ -82,26 +91,20 @@
                             <a asp-controller="Artistas" asp-action="Detalhes" asp-route-id="@meuId" class="item-menu item-claro">
                                 Meu perfil <i class="fa-solid fa-chevron-right"></i>
                             </a>
-                        }
-                        else
-                        {
-                            <a asp-controller="Perfil" asp-action="Index" class="item-menu item-claro">
-                                Meu perfil <i class="fa-solid fa-chevron-right"></i>
-                            </a>
-                        }
-                        @if (ehArtista)
-                        {
                             <a asp-controller="Configuracoes" asp-action="Artista" class="item-menu item-claro">
                                 Configurações <i class="fa-solid fa-chevron-right"></i>
                             </a>
                         }
                         else
                         {
+                            <a asp-controller="Perfil" asp-action="Index" class="item-menu item-claro">
+                                Meu perfil <i class="fa-solid fa-chevron-right"></i>
+                            </a>
                             <a asp-controller="Configuracoes" asp-action="Conta" class="item-menu item-claro">
                                 Configurações <i class="fa-solid fa-chevron-right"></i>
                             </a>
                         }
-                        
+
                         <form asp-controller="Login" asp-action="Logout" method="post">
                             <button type="submit" class="item-menu item-sair">
                                 Sair <i class="fa-solid fa-chevron-right"></i>
@@ -130,7 +133,7 @@
         @RenderBody()
     </main>
 
-    <!-- POP-UP DE PESQUISA -->
+    <!-- POP-UP DE PESQUISA GLOBAL -->
     @await Html.PartialAsync("_PopupBusca")
 
     <!-- JS Global do Cabeçalho e do Pop-up de Busca -->

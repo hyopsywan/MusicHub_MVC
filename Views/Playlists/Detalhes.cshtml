@@ -1,0 +1,72 @@
+@model MusicHub_MVC.Models.Playlist
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = Model.NomePlaylist;
+    var capaUrl = ResolverCapaPlaylist(Model.CapaPlaylist, Model.NomePlaylist);
+    var nomeCriador = Model.IdOuvinteNavigation?.IdOuvinteNavigation?.NomeUsuario ?? "Ouvinte";
+    var faixas = Model.PlaylistMusica
+        .OrderByDescending(pm => pm.DataAdicao)
+        .Select(pm => pm.IdMusicaNavigation)
+        .Where(m => m != null)
+        .ToList();
+}
+
+@functions {
+    private static readonly Dictionary<string, string> CapasHomePorNome = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Old K-pop"] = "/imgs/home/playlist1.png",
+        ["Post Rock"] = "/imgs/home/playlist2.png",
+        ["Noise Rock"] = "/imgs/home/playlist3.png",
+        ["Hey_Jude"] = "/imgs/home/playlist4.png",
+        ["From the Crypt"] = "/imgs/home/playlist5.png",
+        ["Noir Synth"] = "/imgs/home/playlist6.png",
+        ["Be Humble"] = "/imgs/home/playlist7.png",
+        ["Metalcore"] = "/imgs/home/playlist8.png"
+    };
+
+    private static string ResolverCapaPlaylist(string? capaBanco, string? nomePlaylist)
+    {
+        const string capaPadrao = "/imgs/playlist/capa-padrao.svg";
+
+        if (!string.IsNullOrWhiteSpace(capaBanco) &&
+            !string.Equals(capaBanco, capaPadrao, StringComparison.OrdinalIgnoreCase))
+        {
+            return capaBanco;
+        }
+
+        if (!string.IsNullOrWhiteSpace(nomePlaylist) &&
+            CapasHomePorNome.TryGetValue(nomePlaylist.Trim(), out var capaHome))
+        {
+            return capaHome;
+        }
+
+        return capaPadrao;
+    }
+}
+
+<section class="pagina-playlist-detalhes">
+    <a asp-controller="Playlists" asp-action="Index">← Voltar para Playlists</a>
+
+    <header>
+        <img src="@Url.Content(capaUrl)" alt="Capa @Model.NomePlaylist" />
+        <h1>@Model.NomePlaylist</h1>
+        <p>Criada por @nomeCriador • @faixas.Count música(s)</p>
+    </header>
+
+    @if (!faixas.Any())
+    {
+        <p>Esta playlist ainda não possui músicas.</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var musica in faixas)
+            {
+                <li>
+                    <strong>@musica!.NomeMusica</strong>
+                    <span>— @musica.IdArtistaNavigation?.NomeArtista</span>
+                </li>
+            }
+        </ul>
+    }
+</section>

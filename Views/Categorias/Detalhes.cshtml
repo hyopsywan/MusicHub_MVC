@@ -1,0 +1,33 @@
+@model MusicHub_MVC.Models.Categoria
+@{
+    ViewData["Title"] = Model.NomeCategoria;
+    var musicas = Model.IdMusica.ToList();
+}
+
+<section class="pagina-categoria">
+    <header class="cabecalho-categoria">
+        @if (!string.IsNullOrEmpty(Model.CaminhoImagem))
+        {
+            <img src="@Model.CaminhoImagem" alt="@Model.NomeCategoria" class="capa-categoria" />
+        }
+        <h1>@Model.NomeCategoria</h1>
+        <p>@musicas.Count música(s) encontrada(s)</p>
+    </header>
+
+    @if (!musicas.Any())
+    {
+        <p>Ainda não há músicas cadastradas neste gênero.</p>
+    }
+    else
+    {
+        <div class="lista-musicas">
+            @foreach (var musica in musicas)
+            {
+                <div class="item-musica">
+                    <strong>@musica.NomeMusica</strong>
+                    <span>— @musica.IdArtistaNavigation?.NomeArtista</span>
+                </div>
+            }
+        </div>
+    }
+</section>
