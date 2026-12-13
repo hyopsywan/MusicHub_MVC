@@ -36,10 +36,12 @@ public class DenunciaController : Controller
         denuncia.UsuarioId = usuarioId;
 
         // Verifica se o comentário existe na tabela Avaliacao
-        bool comentarioExiste = await _context.Avaliacao
-            .AnyAsync(a => a.IdAvaliacao == denuncia.ComentarioId && a.Comentario != null);
+        var idMusica = await _context.Avaliacao
+            .Where(a => a.IdAvaliacao == denuncia.ComentarioId && a.Comentario != null)
+            .Select(a => (int?)a.IdMusica)
+            .FirstOrDefaultAsync();
 
-        if (!comentarioExiste)
+        if (idMusica is null)
         {
             return NotFound();
         }
@@ -56,6 +58,6 @@ public class DenunciaController : Controller
         TempData["Sucesso"] =
             "Denúncia enviada com sucesso!";
 
-        return RedirectToAction("Index", "Musica");
+        return RedirectToAction("Exibir", "Musicas", new { id = idMusica });
     }
 }

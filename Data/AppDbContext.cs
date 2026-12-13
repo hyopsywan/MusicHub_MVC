@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using MusicHub_MVC.Models;
@@ -19,6 +19,8 @@ public partial class AppDbContext : DbContext
     public virtual DbSet<Amizade> Amizade { get; set; }
 
     public virtual DbSet<Artista> Artista { get; set; }
+
+    public virtual DbSet<ArtistaRedeSocial> ArtistaRedeSocial { get; set; }
 
     public virtual DbSet<Avaliacao> Avaliacao { get; set; }
 
@@ -99,23 +101,23 @@ public partial class AppDbContext : DbContext
             entity.HasIndex(e => e.NomeArtista, "UQ_Artista_Nome")
                 .IsUnique();
 
-            entity.HasIndex(e => e.IdUsuario, "UQ_Artista_Usuario")
-                .IsUnique()
-                .HasFilter("[IdUsuario] IS NOT NULL");
+            // IdArtista é o mesmo valor de Usuario.IdUsuario
+            entity.Property(e => e.IdArtista).ValueGeneratedNever();
+            entity.Property(e => e.NomeArtista).HasMaxLength(100);
 
-            entity.Property(e => e.IdArtista)
-                .ValueGeneratedOnAdd()
-                .HasDefaultValueSql(
-                    "NEXT VALUE FOR dbo.Seq_Artista_IdArtista");
+            entity.HasOne(d => d.IdArtistaNavigation).WithOne(p => p.Artista)
+                .HasForeignKey<Artista>(d => d.IdArtista)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
 
-            entity.Property(e => e.NomeArtista)
-                .HasMaxLength(100);
+        modelBuilder.Entity<ArtistaRedeSocial>(entity =>
+        {
+            entity.HasKey(e => e.IdRedeSocial);
 
-            entity.HasOne(d => d.IdUsuarioNavigation)
-                .WithOne(p => p.Artista)
-                .HasForeignKey<Artista>(d => d.IdUsuario)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Artista_Usuario");
+            entity.ToTable("ArtistaRedeSocial");
+
+            entity.HasOne(d => d.IdArtistaNavigation).WithMany(p => p.ArtistaRedeSocial)
+                .HasForeignKey(d => d.IdArtista);
         });
 
         modelBuilder.Entity<Avaliacao>(entity =>

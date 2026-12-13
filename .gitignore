@@ -499,3 +499,4 @@ obj/
 #Configurações locais do VSCode 
 .vs/
 .vscode/
+wwwroot/uploads/

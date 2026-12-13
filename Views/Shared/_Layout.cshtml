@@ -1,4 +1,12 @@
-﻿@{
+﻿@using System.Security.Claims
+@inject MusicHub_MVC.Data.AppDbContext Db
+@{
+    // Quem é artista vai para a página e a configuração de artista
+    var ehArtista = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var meuId)
+        && Db.Artista.Any(a => a.IdArtista == meuId);
+    var minhaFoto = Db.Usuario.Where(u => u.IdUsuario == meuId).Select(u => u.CaminhoFotoPerfil).FirstOrDefault();
+}
+@{
     // Captura o Controller e a Action atuais para deixar o link do menu verde (.ativo)
     var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
@@ -64,17 +72,35 @@
                 <div class="perfil-wrapper">
                     <button type="button" class="perfil" id="botao-perfil" aria-haspopup="true" aria-expanded="false">
                         <span class="nome-usuario">@User.Identity?.Name</span>
-                        <img src="~/imgs/global/login.png" alt="Foto de perfil" class="avatar">
+                        <img src="@MusicHub_MVC.ViewModels.Avatar.Foto(minhaFoto, User.Identity?.Name)" alt="Foto de perfil" class="avatar" style="object-fit: cover; border-radius: 50%;">
                     </button>
 
                     <!-- POP-UP PERFIL -->
                     <div class="menu-perfil" id="menu-perfil" hidden>
-                        <a asp-controller="Conta" asp-action="Perfil" class="item-menu item-claro">
-                            Meu perfil <i class="fa-solid fa-chevron-right"></i>
-                        </a>
-                        <a asp-controller="Conta" asp-action="Configuracoes" class="item-menu item-claro">
-                            Configurações <i class="fa-solid fa-chevron-right"></i>
-                        </a>
+                        @if (ehArtista)
+                        {
+                            <a asp-controller="Artistas" asp-action="Detalhes" asp-route-id="@meuId" class="item-menu item-claro">
+                                Meu perfil <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Perfil" asp-action="Index" class="item-menu item-claro">
+                                Meu perfil <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        }
+                        @if (ehArtista)
+                        {
+                            <a asp-controller="Configuracoes" asp-action="Artista" class="item-menu item-claro">
+                                Configurações <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Configuracoes" asp-action="Conta" class="item-menu item-claro">
+                                Configurações <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        }
                         
                         <form asp-controller="Login" asp-action="Logout" method="post">
                             <button type="submit" class="item-menu item-sair">

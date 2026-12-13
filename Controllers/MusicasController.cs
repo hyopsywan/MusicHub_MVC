@@ -83,20 +83,15 @@ namespace MusicHub_MVC.Controllers
             // aq usa uma função do c# para nao comparar o nome das musicas, artistas e album e nao deixar ficar igual o erro de cima e ter musicas igual soq escrito diferente
             var textInfo = new CultureInfo("pt-BR", false).TextInfo;
             string nomeMusicaFormatado = textInfo.ToTitleCase(vm.NomeMusica.Trim().ToLower());
-            string nomeArtistaFormatado = textInfo.ToTitleCase(vm.NomeArtista.Trim().ToLower());
             string nomeAlbumFormatado = textInfo.ToTitleCase(vm.NomeAlbum.Trim().ToLower());
 
-            // esse bloco checa se existe artista se nao existir ele ja cria para a musica poder ser vinculada nele se nao existir o vinculo entre artista e musica a musica n cria
-            var artista = await _context.Artista.FirstOrDefaultAsync(a => a.NomeArtista == vm.NomeArtista);
+            // O artista precisa já existir: IdArtista é o IdUsuario de uma conta,
+            // então não dá para criar um artista só com o nome.
+            var artista = await _context.Artista.FirstOrDefaultAsync(a => a.NomeArtista == vm.NomeArtista.Trim());
             if (artista is null)
             {
-                Artista novoArtista = new Artista
-                {
-                    NomeArtista = nomeArtistaFormatado
-                };
-                _context.Artista.Add(novoArtista);
-                await _context.SaveChangesAsync();
-                artista = novoArtista;
+                ModelState.AddModelError("NomeArtista", "Artista não cadastrado.");
+                return View(vm);
             }
 
 
