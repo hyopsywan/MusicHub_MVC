@@ -1,1 +1,111 @@
-@*TODO: comecar listagem user cshtml*@
+﻿@model List<MusicHub_MVC.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Listagem de Usuários";
+    ViewData["BodyClass"] = "pagina-listagem-admin";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/listagem-usuarios-admin.css" />
+}
+
+<style>
+    @@media (min-width: 900px) {
+        .cabecalho-usuarios-admin, .linha-usuario-admin { grid-template-columns: 2fr 1.3fr 2fr 1.1fr 1fr 1fr !important; }
+    }
+    .botao-acao-admin { padding: 8px 14px; border: 1px solid #f25c3b; border-radius: 8px; background: transparent; color: #f25c3b; cursor: pointer; }
+    .botao-acao-admin:hover { background: #f25c3b; color: #fff; }
+</style>
+
+<main class="conteudo-listagem-admin">
+    <section class="cabecalho-listagem-admin">
+        <h1>Listagem de usuários</h1>
+        <p>Consulte as contas cadastradas no MusicHUB.</p>
+    </section>
+
+    <section class="card-listagem-admin">
+        <div class="area-busca-admin">
+            <label class="campo-busca-admin" for="busca-usuarios">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="busca-usuarios" type="search" placeholder="Buscar por usuário, nome civil ou e-mail..." autocomplete="off" />
+            </label>
+            <label class="campo-filtro-admin" for="filtro-tipo-usuario">
+                <span>Tipo de conta</span>
+                <select id="filtro-tipo-usuario">
+                    <option value="">Todos</option>
+                    <option value="ouvinte">Ouvinte</option>
+                    <option value="artista">Artista</option>
+                    <option value="administrador">Administrador</option>
+                    <option value="sem-perfil">Sem perfil associado</option>
+                </select>
+            </label>
+            <label class="campo-filtro-admin" for="filtro-status-usuario">
+                <span>Status</span>
+                <select id="filtro-status-usuario">
+                    <option value="">Todos</option>
+                    <option value="ativo">Ativo</option>
+                    <option value="excluido">Conta excluída</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="cabecalho-usuarios-admin">
+            <span>Usuário</span><span>Nome civil</span><span>E-mail</span><span>Tipo</span><span>Status</span><span>Ação</span>
+        </div>
+
+        <div class="lista-usuarios-admin" id="lista-usuarios-admin">
+            @foreach (var usuario in Model)
+            {
+                var tipo = usuario.Administrador != null ? "Administrador" :
+                    usuario.Artista != null ? "Artista" :
+                    usuario.Ouvinte != null ? "Ouvinte" : "Sem perfil associado";
+                var tipoFiltro = usuario.Administrador != null ? "administrador" :
+                    usuario.Artista != null ? "artista" :
+                    usuario.Ouvinte != null ? "ouvinte" : "sem-perfil";
+                var statusFiltro = usuario.Excluido ? "excluido" : "ativo";
+                var iniciais = string.Concat((usuario.NomeUsuario ?? "?")
+                    .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                    .Take(2).Select(n => n[0])).ToUpper();
+                var textoBusca = $"{usuario.NomeUsuario} {usuario.NomeCivil} {usuario.Email}";
+
+                <article class="linha-usuario-admin" data-busca="@textoBusca" data-tipo="@tipoFiltro" data-status="@statusFiltro">
+                    <div class="identificacao-usuario-admin">
+                        @if (!string.IsNullOrWhiteSpace(usuario.CaminhoFotoPerfil))
+                        {
+                            <img src="@Url.Content(usuario.CaminhoFotoPerfil)" alt="Foto de @usuario.NomeUsuario" />
+                        }
+                        else
+                        {
+                            <span class="iniciais-usuario-admin">@iniciais</span>
+                        }
+                        <div><strong>@usuario.NomeUsuario</strong><small>#@usuario.IdUsuario</small></div>
+                    </div>
+                    <span class="dado-usuario-admin">@(string.IsNullOrWhiteSpace(usuario.NomeCivil) ? "Não informado" : usuario.NomeCivil)</span>
+                    <span class="dado-usuario-admin email-usuario-admin">@usuario.Email</span>
+                    <span class="tipo-usuario-admin">@tipo</span>
+                    <span><span class="status-usuario-admin @(usuario.Excluido ? "excluido" : "ativo")">@(usuario.Excluido ? "Conta excluída" : "Ativo")</span></span>
+                    <form asp-controller="Admin" asp-action="AlternarUsuario" asp-route-id="@usuario.IdUsuario" method="post">
+                        @if (usuario.NomeUsuario != User.Identity?.Name)
+                        {
+                            <button type="submit" class="botao-acao-admin">@(usuario.Excluido ? "Reativar" : "Desativar")</button>
+                        }
+                    </form>
+                </article>
+            }
+        </div>
+
+        <p class="mensagem-vazia-admin" id="mensagem-vazia-usuarios">Nenhum usuário encontrado.</p>
+        <div class="paginacao-admin">
+            <p id="info-paginacao-usuarios"></p>
+            <div class="controles-paginacao-admin">
+                <button type="button" id="usuarios-anterior" aria-label="Página anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                <span id="usuarios-pagina-atual">1</span>
+                <button type="button" id="usuarios-proxima" aria-label="Próxima página"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/listagem-usuarios-admin.js"></script>
+}

@@ -1,0 +1,28 @@
+﻿@model MusicHub_MVC.ViewModels.CadastroAdminViewModel
+@{ ViewData["Title"] = "Cadastrar administrador"; }
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cadastrar-admin.css" asp-append-version="true" />
+}
+
+<main class="cadastro-admin">
+    <h1>Cadastrar administrador</h1>
+    <form asp-controller="Admin" asp-action="Cadastrar" method="post">
+        <label asp-for="NomeUsuario">Nome de usuário</label>
+        <input asp-for="NomeUsuario" />
+        <span asp-validation-for="NomeUsuario"></span>
+        <label asp-for="NomeCivil">Nome civil</label>
+        <input asp-for="NomeCivil" />
+        <span asp-validation-for="NomeCivil"></span>
+        <label asp-for="Email">E-mail</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+        <label asp-for="Senha">Senha</label>
+        <input asp-for="Senha" />
+        <span asp-validation-for="Senha"></span>
+        <label asp-for="ConfirmarSenha">Confirmar senha</label>
+        <input asp-for="ConfirmarSenha" />
+        <span asp-validation-for="ConfirmarSenha"></span>
+        <button type="submit">Cadastrar</button>
+    </form>
+</main>
