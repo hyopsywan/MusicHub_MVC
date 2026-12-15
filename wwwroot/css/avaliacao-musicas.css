@@ -573,7 +573,13 @@ dialog::backdrop {
   color: var(--branco);
 }
 
-
+.avatar-comentario {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
 
 
 /* =========================================
@@ -682,6 +688,9 @@ dialog::backdrop {
   .avatar-comentario {
     width: 40px;
     height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
   }
 
   .paginacao {
