@@ -11,10 +11,12 @@
 
 <style>
     @@media (min-width: 900px) {
-        .cabecalho-usuarios-admin, .linha-usuario-admin { grid-template-columns: 2fr 1.3fr 2fr 1.1fr 1fr 1fr !important; }
+        .cabecalho-usuarios-admin, .linha-usuario-admin { grid-template-columns: 2fr 1.2fr 1.8fr 1fr 1fr 1.5fr !important; }
     }
-    .botao-acao-admin { padding: 8px 14px; border: 1px solid #f25c3b; border-radius: 8px; background: transparent; color: #f25c3b; cursor: pointer; }
+    .botao-acao-admin { padding: 8px 14px; border: 1px solid #f25c3b; border-radius: 8px; background: transparent; color: #f25c3b; cursor: pointer; font-size: 0.85rem; }
     .botao-acao-admin:hover { background: #f25c3b; color: #fff; }
+    .botao-editar-admin { border-color: #f59e0b; color: #f59e0b; text-decoration: none; display: inline-block; }
+    .botao-editar-admin:hover { background: #f59e0b; color: #161822; }
 </style>
 
 <main class="conteudo-listagem-admin">
@@ -84,12 +86,21 @@
                     <span class="dado-usuario-admin email-usuario-admin">@usuario.Email</span>
                     <span class="tipo-usuario-admin">@tipo</span>
                     <span><span class="status-usuario-admin @(usuario.Excluido ? "excluido" : "ativo")">@(usuario.Excluido ? "Conta excluída" : "Ativo")</span></span>
-                    <form asp-controller="Admin" asp-action="AlternarUsuario" asp-route-id="@usuario.IdUsuario" method="post">
-                        @if (usuario.NomeUsuario != User.Identity?.Name)
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        @if (usuario.Artista != null)
                         {
-                            <button type="submit" class="botao-acao-admin">@(usuario.Excluido ? "Reativar" : "Desativar")</button>
+                            <a asp-controller="Admin" asp-action="EditarArtista" asp-route-id="@usuario.IdUsuario"
+                               class="botao-acao-admin botao-editar-admin">
+                                Editar
+                            </a>
                         }
-                    </form>
+                        <form asp-controller="Admin" asp-action="AlternarUsuario" asp-route-id="@usuario.IdUsuario" method="post" style="margin:0;">
+                            @if (usuario.NomeUsuario != User.Identity?.Name)
+                            {
+                                <button type="submit" class="botao-acao-admin">@(usuario.Excluido ? "Reativar" : "Desativar")</button>
+                            }
+                        </form>
+                    </div>
                 </article>
             }
         </div>

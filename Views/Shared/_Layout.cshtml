@@ -71,6 +71,9 @@
 
                     <a asp-controller="Admin" asp-action="Cadastrar"
                        class="@(currentAction == "Cadastrar" ? "ativo" : "")">Novo admin</a>
+
+                    <a asp-controller="Admin" asp-action="CadastrarArtista"
+                       class="@(currentAction == "CadastrarArtista" ? "ativo" : "")">Novo artista</a>
                 }
             </nav>
         </div>
@@ -105,6 +108,7 @@
                             <a asp-controller="Admin" asp-action="Usuarios" class="item-menu item-claro">Usuários</a>
                             <a asp-controller="Admin" asp-action="Musicas" class="item-menu item-claro">Músicas</a>
                             <a asp-controller="Admin" asp-action="Cadastrar" class="item-menu item-claro">Novo administrador</a>
+                            <a asp-controller="Admin" asp-action="CadastrarArtista" class="item-menu item-claro">Novo artista</a>
                         }
                         @if (ehArtista)
                         {

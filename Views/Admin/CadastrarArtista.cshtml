@@ -1,0 +1,135 @@
+@model MusicHub_MVC.ViewModels.CadastroArtistaAdminViewModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Cadastrar artista";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/config.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/config-artista.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/config-comum.css" asp-append-version="true" />
+}
+
+<div class="configuracoes">
+    <h1 class="titulo-pagina">Cadastrar novo artista</h1>
+
+    <form asp-controller="Admin" asp-action="CadastrarArtista" method="post" enctype="multipart/form-data" class="form-config">
+        <div asp-validation-summary="ModelOnly" class="erro-campo"></div>
+
+        <div class="imagens-perfil">
+            <div class="foto-config">
+                <label for="Foto" id="preview-foto" class="foto-vazia" title="Escolher foto de perfil do artista">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Foto de perfil</span>
+                </label>
+                <input asp-for="Foto" id="Foto" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+            </div>
+
+            <div class="banner-config">
+                <label for="Banner" id="preview-banner" class="banner-vazio" title="Escolher banner do artista">
+                    <i class="fa-solid fa-image"></i>
+                    <span>Clique aqui para escolher o banner</span>
+                </label>
+                <input asp-for="Banner" id="Banner" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+            </div>
+        </div>
+
+        <div class="campos">
+            <span asp-validation-for="Foto" class="erro-campo"></span>
+            <span asp-validation-for="Banner" class="erro-campo"></span>
+
+            <div class="campo">
+                <label asp-for="NomeArtista">Nome do artista</label>
+                <div class="caixa-input">
+                    <input asp-for="NomeArtista" placeholder="Ex: Charlie Brown Jr." required />
+                </div>
+                <span asp-validation-for="NomeArtista" class="erro-campo"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Bio">Bio <span class="dica">Máximo de 500 caracteres</span></label>
+                <div class="caixa-input caixa-bio">
+                    <textarea asp-for="Bio" rows="4" maxlength="500" placeholder="Conte um pouco sobre o artista ou banda..."></textarea>
+                </div>
+                <span asp-validation-for="Bio" class="erro-campo"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Instagram">Instagram</label>
+                <div class="caixa-input">
+                    <input asp-for="Instagram" type="url" placeholder="https://instagram.com/..." />
+                </div>
+                <span asp-validation-for="Instagram" class="erro-campo"></span>
+            </div>
+
+            <details class="mais-redes">
+                <summary>
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Adicionar outras redes (Spotify, YouTube, X, Facebook)</span>
+                </summary>
+
+                <div class="redes-extras">
+                    <div class="campo">
+                        <label asp-for="Spotify">Spotify</label>
+                        <div class="caixa-input">
+                            <input asp-for="Spotify" type="url" placeholder="https://open.spotify.com/artist/..." />
+                        </div>
+                        <span asp-validation-for="Spotify" class="erro-campo"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label asp-for="YouTube">YouTube</label>
+                        <div class="caixa-input">
+                            <input asp-for="YouTube" type="url" placeholder="https://youtube.com/..." />
+                        </div>
+                        <span asp-validation-for="YouTube" class="erro-campo"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label asp-for="X">X (Twitter)</label>
+                        <div class="caixa-input">
+                            <input asp-for="X" type="url" placeholder="https://x.com/..." />
+                        </div>
+                        <span asp-validation-for="X" class="erro-campo"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label asp-for="Facebook">Facebook</label>
+                        <div class="caixa-input">
+                            <input asp-for="Facebook" type="url" placeholder="https://facebook.com/..." />
+                        </div>
+                        <span asp-validation-for="Facebook" class="erro-campo"></span>
+                    </div>
+                </div>
+            </details>
+
+            <div class="acoes">
+                <button type="submit" class="botao-salvar">Cadastrar artista</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<partial name="_Footer" />
+
+@section Scripts {
+    <script>
+        function aplicarPreview(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            if (!input || !preview) return;
+
+            input.addEventListener('change', () => {
+                const arquivo = input.files && input.files[0];
+                if (!arquivo) return;
+                const url = URL.createObjectURL(arquivo);
+                preview.style.backgroundImage = `url('${url}')`;
+                preview.style.backgroundSize = 'cover';
+                preview.style.backgroundPosition = 'center';
+            });
+        }
+
+        aplicarPreview('Foto', 'preview-foto');
+        aplicarPreview('Banner', 'preview-banner');
+    </script>
+}

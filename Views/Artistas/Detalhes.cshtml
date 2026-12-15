@@ -1,10 +1,18 @@
-﻿@using MusicHub_MVC.ViewModels
+﻿@using System.Security.Claims
+@using MusicHub_MVC.ViewModels
+@inject MusicHub_MVC.Data.AppDbContext Db
 @model ArtistaPerfilViewModel
 @{
     Layout = "_Layout";
     ViewData["Title"] = Model.Nome;
 
-    // Ícone da rede conforme o domínio do link
+    bool ehAdmin = false;
+    if (User.Identity?.IsAuthenticated == true &&
+        int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int meuId))
+    {
+        ehAdmin = Db.Administrador.Any(a => a.IdAdministrador == meuId);
+    }
+
     string IconeRede(string url) => url switch
     {
         _ when url.Contains("instagram.com") => "/imgs/global/instagram.png",
@@ -27,29 +35,48 @@
     </div>
 
     <div class="info-perfil">
-        <div class="info-esquerda">
+        <div class="info-esquerda" style="display:flex; align-items:center; gap:1.5rem;">
+            <div class="foto-de-perfil">
+                <img src="@Avatar.Foto(Model.Foto, Model.Nome)" alt="Foto de @Model.Nome"
+                     style="width:140px; height:140px; border-radius:50%; object-fit:cover; border:4px solid #161822;">
+            </div>
+
             <div class="nomes">
                 <h1 class="nome-perfil">@Model.Nome</h1>
+                @if (ehAdmin)
+                {
+                    <a asp-controller="Admin" asp-action="EditarArtista" asp-route-id="@Model.IdArtista"
+                       style="display:inline-block; margin-top:8px; padding:6px 14px; border-radius:8px; border:1px solid #f59e0b; color:#f59e0b; text-decoration:none; font-size:0.9rem;">
+                        <i class="fa-solid fa-pen"></i> Editar perfil do artista
+                    </a>
+                }
             </div>
         </div>
 
         <div class="info-direita">
             <article class="status"><h5>Seguidores</h5><h4>@Model.Seguidores.ToString("N0")</h4></article>
             <article class="status"><h5>Ouvintes mensais</h5><h4>@Model.OuvintesMensais.ToString("N0")</h4></article>
-            <article class="status"><h5>avaliações</h5><h4>@Model.TotalAvaliacoes.ToString("N0")</h4></article>
+            <article class="status"><h5>Avaliações</h5><h4>@Model.TotalAvaliacoes.ToString("N0")</h4></article>
         </div>
     </div>
 </section>
 
 <section class="faixas-recentes">
     <h1>Músicas populares</h1>
-    <partial name="_ListaMusicas" model="Model.MusicasPopulares" />
+    @if (Model.MusicasPopulares.Count > 0)
+    {
+        <partial name="_ListaMusicas" model="Model.MusicasPopulares" />
+    }
+    else
+    {
+        <p style="opacity:0.7;">Nenhuma música cadastrada para este artista ainda.</p>
+    }
 </section>
 
-@if (Model.Lancamentos.Count > 0)
-{
-    <section class="favoritas">
-        <h1>Lançamentos populares</h1>
+<section class="favoritas">
+    <h1>Lançamentos (Álbuns, EPs e Singles)</h1>
+    @if (Model.Lancamentos.Count > 0)
+    {
         <div class="playlists">
             @foreach (var l in Model.Lancamentos)
             {
@@ -59,15 +86,19 @@
                 </div>
             }
         </div>
-    </section>
-}
+    }
+    else
+    {
+        <p style="opacity:0.7;">Nenhum lançamento cadastrado para este artista ainda.</p>
+    }
+</section>
 
 <section class="sobre">
     <h1>Sobre</h1>
     <div class="sobre sobre-conteudo">
         <div class="sobre-esquerda">
-            <img src="@(string.IsNullOrWhiteSpace(Model.Banner) ? Avatar.Logo : Model.Banner)"
-                 style="@(string.IsNullOrWhiteSpace(Model.Banner) ? Avatar.EstiloLogo : "")" alt="@Model.Nome">
+            <img src="@(string.IsNullOrWhiteSpace(Model.Foto) ? (string.IsNullOrWhiteSpace(Model.Banner) ? Avatar.Logo : Model.Banner) : Model.Foto)"
+                 style="@(string.IsNullOrWhiteSpace(Model.Foto) && string.IsNullOrWhiteSpace(Model.Banner) ? Avatar.EstiloLogo : "")" alt="@Model.Nome">
             <div class="sobre-info">
                 <div class="ouvinte">
                     <h1>Ouvintes mensais</h1>
