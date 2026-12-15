@@ -61,6 +61,9 @@
                 <a asp-controller="Playlists" asp-action="Index"
                    class="@(currentController == "Playlists" ? "ativo" : "")">Playlists</a>
 
+                <a asp-controller="Musicas" asp-action="Criar"
+                   class="@(currentController == "Musicas" ? "ativo" : "")">Criar Musica</a>
+
                 @if (ehAdmin)
                 {
                     <a asp-controller="Admin" asp-action="Usuarios"
