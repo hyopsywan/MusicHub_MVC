@@ -63,11 +63,11 @@ namespace MusicHub_MVC.Controllers
 
                 string[] extensoesPermitidas =
                 {
-                ".jpg",
-                ".jpeg",
-                ".png",
-                ".webp"
-                };
+                    ".jpg",
+                    ".jpeg",
+                    ".png",
+                    ".webp"
+                    };
 
                 // chechando se a extensao q foi mandada nao esta contida na nossas extensoes permitidas se estiver contida ou seja permitida, nao cai nesse if!!
                 if (!extensoesPermitidas.Contains(extensao))
@@ -111,7 +111,7 @@ namespace MusicHub_MVC.Controllers
                 };
                 _context.Album.Add(album);
             }
-            
+
             await _context.SaveChangesAsync();
 
             // dps de validar se artista e album existem e se todos tem foto ou nao, aqui cria a musica em si
@@ -316,6 +316,91 @@ namespace MusicHub_MVC.Controllers
             return RedirectToAction("Exibir", new { id });
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Denunciar(
+[Bind(Prefix = "Denuncia")] Denuncia denuncia)
+        {
+            // Verifica se o identificador da avaliação foi informado.
+            if (denuncia.ComentarioId <= 0)
+            {
+                return BadRequest("Avaliação inválida.");
+            }
+
+            // Busca a avaliação que o usuário está tentando denunciar.
+            var avaliacao = await _context.Avaliacao
+                .AsNoTracking()
+                .FirstOrDefaultAsync(a =>
+                    a.IdAvaliacao == denuncia.ComentarioId);
+
+            if (avaliacao == null)
+            {
+                return NotFound("A avaliação não existe.");
+            }
+
+            // Normaliza os textos recebidos.
+            denuncia.Motivo = denuncia.Motivo?.Trim() ?? string.Empty;
+
+            denuncia.Descricao = string.IsNullOrWhiteSpace(denuncia.Descricao)
+                ? null
+                : denuncia.Descricao.Trim();
+
+            // Define os motivos que o sistema aceita.
+            string[] motivosPermitidos =
+            {
+        "Spam",
+        "Ofensa ou assédio",
+        "Discurso de ódio",
+        "Conteúdo impróprio",
+        "Informação falsa",
+        "Outro"
+    };
+
+            bool motivoPermitido =
+                motivosPermitidos.Contains(denuncia.Motivo);
+
+            bool descricaoValida =
+                denuncia.Descricao == null ||
+                denuncia.Descricao.Length <= 500;
+
+            // Valida os dados também no servidor.
+            if (!ModelState.IsValid || !motivoPermitido || !descricaoValida)
+            {
+                TempData["MensagemErroReportar"] =
+                    "Selecione um motivo válido e informe uma descrição de até 500 caracteres.";
+
+                return RedirectToAction(
+                    nameof(Exibir),
+                    new { id = avaliacao.IdMusica });
+            }
+
+            // Obtém o identificador do usuário autenticado.
+            var usuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrWhiteSpace(usuarioId))
+            {
+                return Challenge();
+            }
+
+            // Define no servidor os dados que o usuário não pode escolher.
+            denuncia.Id = 0;
+            denuncia.UsuarioId = usuarioId;
+            denuncia.DataDenuncia = DateTime.Now;
+            denuncia.Status = "Pendente";
+
+            // Registra a denúncia no banco.
+            _context.Denuncia.Add(denuncia);
+
+            await _context.SaveChangesAsync();
+
+            TempData["MensagemSucesso"] =
+                "Denúncia enviada com sucesso! Ela será analisada.";
+
+            // Retorna para a música à qual a avaliação pertence.
+            return RedirectToAction(
+                nameof(Exibir),
+                new { id = avaliacao.IdMusica });
+        }
 
         // criei essa funcao para nao ter q ficar toda hora buscando a musica completa 
         private async Task<Musica?> BuscarMusicaCompleta(int id)

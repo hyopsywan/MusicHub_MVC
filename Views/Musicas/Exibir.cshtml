@@ -5,8 +5,8 @@
     Layout = "_Layout";
     ViewData["Title"] = "Review Musica";
     // variavel q transforma em url a concatenacao do nome da musica e do usuario isso serve pra conseugir jogar na url do spotify pra ficar tipo isso
-    // https://open.spotify.com/search/californication%20red%20hot%20chill%20pepers
-    var termoBusca = Uri.EscapeDataString($"{Model.Musica?.NomeMusica} {Model.Musica?.IdArtistaNavigation?.NomeArtista}");
+        // https://open.spotify.com/search/californication%20red%20hot%20chill%20pepers
+        var termoBusca = Uri.EscapeDataString($"{Model.Musica?.NomeMusica} {Model.Musica?.IdArtistaNavigation?.NomeArtista}");
 }
 
 
@@ -24,11 +24,20 @@
 
 }
 
+@if (TempData["MensagemErroReportar"] != null)
+{
+    <div class="mensagem-erro">
+        @TempData["MensagemErroReportar"]
+    </div>
+}
+
 <main class="conteudo">
 
     <!-- COLUNA ESQUERDA -->
     <section class="coluna-esquerda">
-        <img class="card-album" src="@Url.Content(Model.Musica?.IdAlbumNavigation?.CapaAlbum ?? "~/imgs/musicas/teste.png")" alt="Foto do album">
+        <img class="card-album"
+             src="@Url.Content(Model.Musica?.IdAlbumNavigation?.CapaAlbum ?? "~/imgs/musicas/teste.png")"
+             alt="Foto do album">
         <div class="estatisticas">
             <span> <img src="~/imgs/musicas/favorite2.png" alt="">@(Model.TotalCurtidas)</span>
             <span><i class="fa-solid fa-star"></i> @Model.Musica?.Avaliacao.Count()</span>
@@ -112,7 +121,8 @@
                 {
                     <article class="comentario">
                         @* CaminhoFoto = Caminho foto de perfil; CaminhoFotoBanner = Caminho foto do banner. *@
-                        <img src="@Url.Content(item.IdOuvinteNavigation?.IdOuvinteNavigation?.CaminhoFotoPerfil ?? "~/imgs/musicas/usuario.png")" alt="Foto de perfil" class="avatar-comentario">
+                        <img src="@Url.Content(item.IdOuvinteNavigation?.IdOuvinteNavigation?.CaminhoFotoPerfil ?? "~/imgs/musicas/usuario.png")"
+                             alt="Foto de perfil" class="avatar-comentario">
                         <div class="comentario-texto">
                             <div class="comentario-cabecalho">
                                 <h3>@item.IdOuvinteNavigation?.IdOuvinteNavigation?.NomeUsuario</h3>
@@ -132,6 +142,10 @@
                             </div>
                             <p>@item.Comentario</p>
                         </div>
+                        <button type="button" class="btn-reportar-comentario" data-id-avaliacao="@item.IdAvaliacao"
+                                title="Reportar comentário" aria-label="Reportar comentário" onclick="abrirPopupReportar(this)">
+                            <i class="fa-solid fa-flag"></i>
+                        </button>
                     </article>
                     <span class="linha-comentario"></span>
 
@@ -166,7 +180,7 @@
     </section>
 </main>
 
-<partial name="_Footer" />  
+<partial name="_Footer" />
 
 
 <dialog id="pop-up-avaliar">
@@ -203,6 +217,70 @@
     </div>
 </dialog>
 
+<dialog id="pop-up-reportar">
+    <div class="pop-up-cabecalho">
+
+        <div class="cabecalho-X cabecalho-reportar">
+            <h2>REPORTAR</h2>
+
+            <button type="button"
+                    class="btn-fechar-reportar"
+                    aria-label="Fechar"
+                    onclick="document.getElementById('pop-up-reportar').close()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <span class="divisoria-pop-up"></span>
+
+        <form id="form-reportar"
+              asp-controller="Musicas"
+              asp-action="Denunciar"
+              method="post">
+
+            <input type="hidden" asp-for="Denuncia.ComentarioId"
+                   id="Denuncia_ComentarioId" />
+
+            <div class="campo-comentario">
+                <label for="motivo-reportar">Motivo da denúncia</label>
+
+                <select asp-for="Denuncia.Motivo"
+                        id="motivo-reportar"
+                        required>
+
+                    <option value="">Selecione um motivo</option>
+                    <option value="Spam">Spam ou conteúdo repetitivo</option>
+                    <option value="Ofensa ou assédio">Ofensas ou assédio</option>
+                    <option value="Discurso de ódio">Discurso de ódio</option>
+                    <option value="Conteúdo impróprio">Conteúdo impróprio</option>
+                    <option value="Informação falsa">Informação falsa</option>
+                    <option value="Outro">Outro</option>
+
+                </select>
+
+                <span asp-validation-for="Denuncia.Motivo"
+                      class="mensagem-erro"></span>
+            </div>
+
+            <div class="campo-comentario">
+                <label for="descricao-reportar">
+                    Descrição (opcional)
+                </label>
+
+                <textarea asp-for="Denuncia.Descricao"
+                          id="descricao-reportar"
+                          placeholder="Explique o ocorrido, se necessário."
+                          maxlength="500"></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar-avaliacao">
+                Enviar denúncia
+            </button>
+
+        </form>
+    </div>
+</dialog>
+
 @section Scripts
 {
     <script src="~/js/avaliacao-musicas.js"></script>
@@ -212,5 +290,16 @@
         <script>
             document.querySelector("#pop-up-avaliar").showModal();
         </script>
+    }]
+
+   <script>
+    function abrirPopupReportar(botao) {
+        const idAvaliacao = botao.dataset.idAvaliacao;
+
+        document.getElementById("Denuncia_ComentarioId").value =
+            idAvaliacao;
+
+        document.getElementById("pop-up-reportar").showModal();
     }
+</script>
 }
