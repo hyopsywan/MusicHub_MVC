@@ -41,6 +41,8 @@
 
     <!-- Permissão para CSS extra serem carregados -->
     @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="~/css/detalhes.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/generos-detalhes.css" asp-append-version="true" />
 </head>
 <body data-autenticado="@(estaLogado ? "true" : "false")" data-cadastro-url="@urlCadastro">
 

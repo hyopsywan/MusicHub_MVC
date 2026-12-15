@@ -1,0 +1,266 @@
+/* Página de detalhes da playlist */
+
+.pagina-playlist-detalhes {
+    width: 100%;
+    min-height: 80vh;
+    padding: 30px 45px 60px;
+    color: #f5f5f5;
+}
+
+/* Botão voltar */
+
+.btn-voltar-playlist {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #b5b5c0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 35px;
+    transition: color 0.2s ease;
+}
+
+.btn-voltar-playlist:hover {
+    color: #1ed760;
+}
+
+/* Cabeçalho */
+
+.playlist-detalhes-header {
+    display: flex;
+    align-items: end;
+    gap: 30px;
+    padding: 30px;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        #292936 0%,
+        #1c1c27 55%,
+        #15151d 100%
+    );
+    margin-bottom: 40px;
+}
+
+/* Capa */
+
+.playlist-capa-container {
+    flex-shrink: 0;
+    width: 220px;
+    height: 220px;
+}
+
+.playlist-capa-detalhes {
+    width: 480px;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Informações da playlist */
+
+.playlist-info-detalhes {
+    min-width: 0;
+    padding-bottom: 8px;
+}
+
+.playlist-tipo {
+    display: block;
+    color: #1ed760;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.playlist-info-detalhes h1 {
+    color: #fff;
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 20px;
+    overflow-wrap: anywhere;
+}
+
+.playlist-metadados {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #b9b9c5;
+    font-size: 14px;
+}
+
+.playlist-criador {
+    color: #fff;
+    font-weight: 600;
+}
+
+.playlist-criador i {
+    color: #1ed760;
+    margin-right: 5px;
+}
+
+.playlist-separador {
+    color: #777;
+}
+
+/* Seção de músicas */
+
+.playlist-musicas-container {
+    width: 100%;
+}
+
+.playlist-musicas-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #30303b;
+    margin-bottom: 10px;
+}
+
+.playlist-musicas-titulo h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.playlist-musicas-titulo span {
+    color: #9999a8;
+    font-size: 13px;
+}
+
+/* Lista de músicas */
+
+.lista-musicas-playlist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.musica-playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 72px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background 0.2s ease;
+}
+
+.musica-playlist-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.musica-numero {
+    width: 25px;
+    flex-shrink: 0;
+    text-align: center;
+    color: #858591;
+    font-size: 14px;
+}
+
+.musica-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+}
+
+.musica-info strong {
+    color: #f5f5f5;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.musica-info span {
+    color: #9999a8;
+    font-size: 13px;
+}
+
+.musica-icone {
+    color: #777783;
+    font-size: 16px;
+    margin-right: 8px;
+    transition: color 0.2s ease;
+}
+
+.musica-playlist-item:hover .musica-icone {
+    color: #1ed760;
+}
+
+/* Playlist vazia */
+
+.playlist-vazia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 20px;
+    text-align: center;
+    background: #1b1b25;
+    border-radius: 12px;
+}
+
+.playlist-vazia i {
+    color: #1ed760;
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.playlist-vazia h3 {
+    color: #fff;
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.playlist-vazia p {
+    color: #9999a8;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Responsividade */
+
+@media (max-width: 700px) {
+
+    .pagina-playlist-detalhes {
+        padding: 20px 16px 40px;
+    }
+
+    .playlist-detalhes-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 25px 18px;
+        gap: 22px;
+    }
+
+    .playlist-capa-container {
+        width: 190px;
+        height: 190px;
+    }
+
+    .playlist-info-detalhes {
+        width: 100%;
+        padding: 0;
+    }
+
+    .playlist-info-detalhes h1 {
+        font-size: 32px;
+    }
+
+    .playlist-metadados {
+        justify-content: center;
+    }
+
+    .musica-playlist-item {
+        gap: 12px;
+        padding: 12px 8px;
+    }
+}

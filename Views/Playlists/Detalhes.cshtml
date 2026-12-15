@@ -45,24 +45,29 @@
 }
 
 <section class="pagina-playlist-detalhes">
-    <a asp-controller="Playlists" asp-action="Index">← Voltar para Playlists</a>
+    <a asp-controller="Playlists" asp-action="Index" class="btn-voltar-playlist">
+        ← Voltar para Playlists
+    </a>
 
-    <header>
-        <img src="@Url.Content(capaUrl)" alt="Capa @Model.NomePlaylist" />
-        <h1>@Model.NomePlaylist</h1>
-        <p>Criada por @nomeCriador • @faixas.Count música(s)</p>
+    <header class="playlist-detalhes-header">
+        <img src="@Url.Content(capaUrl)" alt="Capa @Model.NomePlaylist" class="playlist-capa-detalhes" />
+
+        <div class="playlist-info-detalhes">
+            <h1>@Model.NomePlaylist</h1>
+            <p>Criada por @nomeCriador • @faixas.Count música(s)</p>
+        </div>
     </header>
 
     @if (!faixas.Any())
     {
-        <p>Esta playlist ainda não possui músicas.</p>
+        <p class="playlist-sem-musicas">Esta playlist ainda não possui músicas.</p>
     }
     else
     {
-        <ul>
+        <ul class="lista-musicas-playlist">
             @foreach (var musica in faixas)
             {
-                <li>
+                <li class="musica-playlist-item">
                     <strong>@musica!.NomeMusica</strong>
                     <span>— @musica.IdArtistaNavigation?.NomeArtista</span>
                 </li>
