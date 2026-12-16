@@ -23,6 +23,7 @@ No MusicHub, seus dados contam a história da sua relação com a primeira arte.
 - [Pedro Leonel](https://www.github.com/ppedroleonel)
 - [Fabricio Azevedo](https://www.github.com/FabricioAzevedoAlmeida)
 - [Heloisa T.](https://github.com/hyopsywan)
+- [Pedro Z.](https://github.com/pedrozcosta-hue)
 ## Style Guide
 
 | Color             | Hex                                                                |
